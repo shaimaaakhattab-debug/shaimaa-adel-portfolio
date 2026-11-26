@@ -4,8 +4,8 @@
   "description": "Portfolio of Shaimaa Adel, Senior Backend Engineer and Team Lead.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#FAF8F5",
-  "theme_color": "#FAF8F5",
+  "background_color": "#F4EFE6",
+  "theme_color": "#F4EFE6",
   "icons": [
     {
       "src": "/icon-192.png",

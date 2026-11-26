@@ -1,45 +1,125 @@
 ---
 import { leadership } from '../../data';
-import Section from '../ui/Section.astro';
-import SectionHeading from '../ui/SectionHeading.astro';
+import Icon from '../ui/Icon.astro';
+
+const icons = ['users', 'git', 'compass', 'layers', 'chat'] as const;
 ---
 
-<Section id="leadership" headingId="leadership-title">
-  <SectionHeading index="05" label="Leadership" title="Leading engineering teams" id="leadership-title" />
-  <ol class="list">
-    {
-      leadership.map((l, i) => (
-        <li class="item reveal">
-          <span class="num mono muted">{String(i + 1).padStart(2, '0')}</span>
-          <h3>{l.title}</h3>
-          <p class="muted">{l.text}</p>
-        </li>
-      ))
-    }
-  </ol>
-</Section>
+<section id="leadership" aria-labelledby="leadership-title" class="band-inverse band">
+  <div class="container inner">
+    <header class="head reveal">
+      <p class="mono span"><span class="idx">05</span> <span class="sr-only">Section: </span>span / leadership</p>
+      <h2 id="leadership-title">Leadership</h2>
+    </header>
+    <div class="scroller" tabindex="0" role="region" aria-label="Leadership highlights">
+    <ol class="strip">
+      {
+        leadership.map((l, i) => (
+          <li class="pt reveal" style={`--i:${i}`}>
+            <span class="num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <span class="ic"><Icon name={icons[i % icons.length]} size={26} /></span>
+            <h3>{l.title}</h3>
+            <p>{l.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+    </div>
+  </div>
+</section>
 
 <style>
-  .list {
-    display: grid;
-    border-top: 1px solid var(--hairline-strong);
+  .band {
+    position: relative;
+    z-index: 1;
+    padding-block: var(--space-9);
   }
-  .item {
+  .head {
     display: grid;
-    gap: var(--space-2) var(--space-5);
-    padding-block: var(--space-5);
-    border-bottom: 1px solid var(--hairline);
+    gap: var(--space-3);
+    margin-bottom: var(--space-7);
+    padding-left: var(--space-4);
+    border-left: 3px solid var(--accent);
+  }
+  .span {
+    color: var(--muted);
+  }
+  .idx {
+    color: var(--accent);
+    margin-right: 0.5em;
+  }
+  h2 {
+    font-size: var(--step-4);
+    letter-spacing: -0.03em;
+  }
+  .scroller {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: var(--space-4);
+    margin-inline: calc(-1 * var(--gutter));
+    padding-inline: var(--gutter);
+  }
+  .strip {
+    display: flex;
+    gap: var(--space-4);
+    width: max-content;
+  }
+  .pt {
+    flex: 0 0 min(80%, 320px);
+    scroll-snap-align: start;
+    display: grid;
+    gap: var(--space-3);
+    align-content: start;
+    padding: var(--space-5);
+    background: var(--surface);
+    border-top: 3px solid var(--accent);
+    border-radius: 0 0 var(--radius) var(--radius);
+    position: relative;
+  }
+  .num {
+    font-family: var(--font-display);
+    font-size: var(--step-4);
+    font-weight: 800;
+    line-height: 1;
+    color: var(--accent);
+    letter-spacing: -0.04em;
+  }
+  .ic {
+    display: inline-flex;
+    color: var(--signal);
   }
   h3 {
-    font-size: var(--step-2);
+    font-size: var(--step-1);
+    letter-spacing: -0.015em;
   }
-  .item p {
-    max-width: 60ch;
+  .pt p {
+    color: var(--muted);
+    font-size: 0.95rem;
   }
-  @media (min-width: 900px) {
-    .item {
-      grid-template-columns: 3rem minmax(0, 1fr) minmax(0, 1.4fr);
-      align-items: baseline;
+  @media (min-width: 1024px) {
+    .head {
+      padding-left: 0;
+      border-left: 0;
+    }
+    .inner {
+      padding-inline-start: 48px;
+    }
+    .strip {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      width: auto;
+    }
+    .scroller {
+      overflow: visible;
+      margin-inline: 0;
+      padding-inline: 0;
+    }
+    .pt {
+      grid-column: span 2;
+      flex: none;
+    }
+    .pt:nth-child(n + 4) {
+      grid-column: span 3;
     }
   }
 </style>

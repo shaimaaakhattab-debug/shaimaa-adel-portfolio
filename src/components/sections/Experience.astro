@@ -1,162 +1,293 @@
 ---
-import { experience } from '../../data';
+import { experience, profile, projects } from '../../data';
 import Section from '../ui/Section.astro';
 import SectionHeading from '../ui/SectionHeading.astro';
+import Waterfall from '../ui/Waterfall.astro';
+import TeamGlyphs from '../ui/TeamGlyphs.astro';
 import Tag from '../ui/Tag.astro';
+import Icon from '../ui/Icon.astro';
+
+const dxc = experience.find((e) => e.id === 'dxc')!;
+const smart = experience.find((e) => e.id === 'smartlink')!;
+const lead = profile.quickFacts[1];
+const openGroups = new Set(['Leadership & Team Management', 'Architecture & System Design']);
+const lloyds = projects.find((p) => p.slug === 'lloyds-london-market');
 ---
 
 <Section id="experience" headingId="experience-title">
-  <SectionHeading index="02" label="Experience" title="Where I have worked" id="experience-title" />
-  <ol class="timeline">
-    {
-      experience.map((job) => (
-        <li class={`job reveal ${job.featured ? 'featured' : 'compact'}`}>
-          <div class="when mono muted">
-            {job.start} &ndash; {job.end}
-          </div>
-          <div class="what">
-            <h3>{job.role}</h3>
-            <p class="company">
-              {job.company} <span class="muted">&middot; {job.location}</span>
-            </p>
-            {job.featured ? (
-              <>
-                <p class="highlight">
-                  Enterprise insurance platform work for the Lloyd&rsquo;s London Market.{' '}
-                  <a href="/projects/lloyds-london-market/">Read the case study</a>
-                </p>
-                <div class="groups">
-                  {job.groups.map((g) => (
-                    <div class="group">
-                      <h4 class="mono">{g.title}</h4>
-                      <ul>
-                        {g.points.map((p) => (
-                          <li>{p}</li>
-                        ))}
-                      </ul>
-                    </div>
-                  ))}
-                </div>
-              </>
-            ) : (
-              <ul class="points">
-                {job.groups.flatMap((g) => g.points).map((p) => <li>{p}</li>)}
-              </ul>
-            )}
-            <ul class="env" aria-label={`${job.company} environment`}>
-              {job.environment.map((e) => (
-                <li>
-                  <Tag>{e}</Tag>
-                </li>
-              ))}
+  <SectionHeading index="02" label="experience" title="Experience" id="experience-title" />
+  <Waterfall />
+
+  <article class="panel dxc reveal" aria-labelledby="dxc-role">
+    <header class="top">
+      <div>
+        <h3 id="dxc-role">{dxc.role}</h3>
+        <p class="co">{dxc.company}</p>
+      </div>
+      <p class="mono when">{dxc.start} &ndash; {dxc.end}<br /><span class="muted">{dxc.location}</span></p>
+    </header>
+
+    <div class="lead-band">
+      <div class="big">
+        <span class="val">{lead.value}</span>
+        <span class="lbl mono">{lead.label}</span>
+      </div>
+      <TeamGlyphs />
+    </div>
+
+    <div class="groups">
+      {
+        dxc.groups.map((g) => (
+          <details class={`group ${g.title.startsWith('Leadership') ? 'is-lead' : ''}`} open={openGroups.has(g.title)}>
+            <summary>
+              <span class="gt">{g.title}</span>
+              <span class="mono count muted">{g.points.length} points</span>
+            </summary>
+            <ul>
+              {g.points.map((p) => <li>{p}</li>)}
             </ul>
-          </div>
-        </li>
+          </details>
+        ))
+      }
+    </div>
+
+    <div class="env">
+      <p class="mono muted">Environment</p>
+      <ul class="chips">
+        {dxc.environment.map((t) => <li><Tag>{t}</Tag></li>)}
+      </ul>
+    </div>
+    {
+      lloyds && (
+        <a class="case" href={`/projects/${lloyds.slug}/`}>
+          Read the Lloyd&rsquo;s case study <Icon name="arrow" size={16} />
+        </a>
+      )
+    }
+  </article>
+
+  <article class="panel smart reveal" aria-labelledby="smart-role">
+    <header class="top">
+      <div>
+        <h3 id="smart-role">{smart.role}</h3>
+        <p class="co">{smart.company}</p>
+      </div>
+      <p class="mono when">{smart.start} &ndash; {smart.end}<br /><span class="muted">{smart.location}</span></p>
+    </header>
+    {
+      smart.groups.map((g) => (
+        <div class="sl-group">
+          <p class="gt">{g.title}</p>
+          <ul class="plain">
+            {g.points.map((p) => <li>{p}</li>)}
+          </ul>
+        </div>
       ))
     }
-  </ol>
+    <ul class="chips">
+      {smart.environment.map((t) => <li><Tag>{t}</Tag></li>)}
+    </ul>
+  </article>
 </Section>
 
 <style>
-  .timeline {
+  .panel {
     position: relative;
     display: grid;
-    gap: var(--space-8);
-    padding-left: var(--space-5);
-    border-left: 1px solid var(--hairline-strong);
+    gap: var(--space-5);
+    padding: var(--space-5);
+    padding-left: calc(var(--space-5) + 6px);
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
   }
-  .job {
-    position: relative;
-    display: grid;
-    gap: var(--space-3);
-  }
-  .job::before {
+  .panel::before {
     content: '';
     position: absolute;
-    left: calc(var(--space-5) * -1 - 5px);
-    top: 0.5rem;
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    background: var(--bg);
-    border: 1.5px solid var(--muted);
-  }
-  .job.featured::before {
+    inset: 0 auto 0 0;
+    width: 6px;
     background: var(--accent);
-    border-color: var(--accent);
   }
-  .when {
-    padding-top: 0.2rem;
+  .smart {
+    margin-top: var(--space-5);
+  }
+  .smart::before {
+    background: var(--signal);
+  }
+  .top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-3) var(--space-5);
   }
   h3 {
-    font-size: var(--step-3);
-  }
-  .compact h3 {
     font-size: var(--step-2);
+    letter-spacing: -0.025em;
+    max-width: 24ch;
   }
-  .company {
+  .co {
     font-size: var(--step-1);
-    margin-top: var(--space-2);
-  }
-  .highlight {
-    margin-top: var(--space-5);
-    padding: var(--space-4) var(--space-5);
-    background: var(--surface);
-    border-left: 2px solid var(--accent);
-  }
-  .highlight a {
     color: var(--accent);
-    white-space: nowrap;
+    font-weight: 600;
+    margin-top: 0.3rem;
+  }
+  .smart .co {
+    color: var(--signal);
+  }
+  .when {
+    text-align: left;
+  }
+  @media (min-width: 640px) {
+    .when {
+      text-align: right;
+    }
+  }
+  .lead-band {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4) var(--space-6);
+    padding: var(--space-5);
+    background: var(--tint);
+    border-radius: var(--radius);
+  }
+  .big {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-3);
+    flex-wrap: wrap;
+  }
+  .val {
+    font-family: var(--font-display);
+    font-size: var(--step-4);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    color: var(--accent);
+  }
+  .lbl {
+    color: var(--ink);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
   }
   .groups {
     display: grid;
-    gap: var(--space-6);
-    margin-top: var(--space-6);
+    gap: var(--space-3);
+    align-items: start;
   }
-  .group h4 {
-    font-family: var(--font-mono);
+  .group {
+    padding: var(--space-4) var(--space-5);
+    background: var(--bg);
+    border-radius: var(--radius);
+  }
+  .group.is-lead {
+    background: var(--tint);
+  }
+  summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-2) var(--space-3);
+    cursor: pointer;
+    list-style: none;
+    min-height: 44px;
+    align-content: center;
+    padding-right: 24px;
+    position: relative;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary::after {
+    content: '';
+    position: absolute;
+    right: 2px;
+    top: 50%;
+    width: 9px;
+    height: 9px;
+    margin-top: -7px;
+    border-right: 2px solid var(--ink);
+    border-bottom: 2px solid var(--ink);
+    transform: rotate(45deg);
+    transition: transform 0.25s var(--ease);
+  }
+  details[open] > summary::after {
+    transform: rotate(-135deg);
+    margin-top: -2px;
+  }
+  .gt {
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    line-height: 1.2;
+  }
+  .count {
     font-size: var(--step--1);
-    font-weight: 500;
-    color: var(--accent);
-    margin-bottom: var(--space-3);
+  }
+  .group ul {
+    display: grid;
+    gap: 12px;
+    margin-top: var(--space-3);
   }
   .group li,
-  .points li {
+  .plain li {
     position: relative;
-    padding-left: 1.1rem;
-    margin-bottom: var(--space-3);
-    max-width: 70ch;
+    padding-left: 22px;
+    max-width: 62ch;
+    line-height: 1.6;
   }
   .group li::before,
-  .points li::before {
+  .plain li::before {
     content: '';
     position: absolute;
     left: 0;
-    top: 0.75em;
+    top: 0.62em;
     width: 6px;
-    height: 1px;
-    background: var(--muted);
+    height: 6px;
+    background: var(--accent);
   }
-  .points {
-    margin-top: var(--space-4);
-    color: var(--muted);
+  .plain li::before {
+    background: var(--signal);
   }
-  .env {
+  .plain {
+    display: grid;
+    gap: 12px;
+    margin-top: var(--space-3);
+  }
+  .sl-group .gt {
+    display: block;
+  }
+  .chips {
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-2);
-    margin-top: var(--space-5);
   }
-  @media (min-width: 900px) {
-    .timeline {
-      padding-left: var(--space-7);
+  .env {
+    display: grid;
+    gap: var(--space-3);
+  }
+  .case {
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    font-weight: 600;
+    color: var(--accent);
+    text-decoration-thickness: 2px;
+  }
+  .case:hover {
+    color: var(--ink);
+  }
+  @media (min-width: 1024px) {
+    .panel {
+      padding: var(--space-6);
+      padding-left: calc(var(--space-6) + 6px);
     }
-    .job {
-      grid-template-columns: 9rem minmax(0, 1fr);
-      gap: var(--space-6);
-    }
-    .job::before {
-      left: calc(var(--space-7) * -1 - 5px);
+    .groups {
+      grid-template-columns: 1fr 1fr;
     }
   }
 </style>

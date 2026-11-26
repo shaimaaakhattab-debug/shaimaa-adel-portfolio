@@ -23,15 +23,6 @@ const year = new Date().getFullYear();
         )
       }
       {
-        socials.github && (
-          <li>
-            <a href={socials.github} target="_blank" rel="noopener noreferrer">
-              <Icon name="github" size={16} /> GitHub
-            </a>
-          </li>
-        )
-      }
-      {
         socials.email && (
           <li>
             <a href={`mailto:${socials.email}`}>
@@ -61,6 +52,9 @@ const year = new Date().getFullYear();
   .site-footer {
     border-top: 1px solid var(--hairline);
     padding-block: var(--space-7);
+    background: var(--bg);
+    position: relative;
+    z-index: 1;
   }
   .inner {
     display: grid;
@@ -70,6 +64,7 @@ const year = new Date().getFullYear();
   .name {
     font-family: var(--font-display);
     font-size: var(--step-1);
+    font-weight: 700;
   }
   .small {
     font-size: var(--step--1);
@@ -87,6 +82,7 @@ const year = new Date().getFullYear();
     min-height: 44px;
     text-decoration: none;
     font-size: 0.95rem;
+    font-weight: 500;
   }
   .links a:hover,
   .top:hover {

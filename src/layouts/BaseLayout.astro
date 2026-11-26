@@ -30,14 +30,16 @@ const ogImage = ogImageUrl();
       (function () {
         var d = document.documentElement;
         d.classList.add('js');
-        var t = null;
+        var t = null, m = null;
         try {
           t = localStorage.getItem('theme');
+          m = localStorage.getItem('motion');
         } catch (e) {}
         if (t !== 'light' && t !== 'dark') {
           t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
         }
         d.setAttribute('data-theme', t);
+        if (m === 'on' || m === 'off') d.setAttribute('data-motion', m);
       })();
     </script>
     <title>{fullTitle}</title>
@@ -45,8 +47,8 @@ const ogImage = ogImageUrl();
     <link rel="canonical" href={canonical} />
     <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow'} />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#faf8f5" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0e0f13" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f4efe6" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b1317" media="(prefers-color-scheme: dark)" />
 
     <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content={SITE_NAME} />
@@ -69,7 +71,7 @@ const ogImage = ogImageUrl();
     <link rel="manifest" href="/site.webmanifest" />
 
     <link rel="preload" href="/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/fraunces-var.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/bricolage-var.woff2" as="font" type="font/woff2" crossorigin />
 
     {jsonLd.map((data) => <script type="application/ld+json" set:html={JSON.stringify(data)} />)}
   </head>
@@ -82,6 +84,8 @@ const ogImage = ogImageUrl();
     <Footer />
     <script>
       import '../scripts/reveal';
+      import '../scripts/motion';
+      import '../scripts/spine';
     </script>
   </body>
 </html>

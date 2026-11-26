@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
 <style>
-.i{stroke:#14151A}.a{stroke:#2F5D7C}.b{fill:#FAF8F5}
-@media (prefers-color-scheme: dark){.i{stroke:#ECE9E3}.a{stroke:#8FB4D6}.b{fill:#0E0F13}}
+.i{stroke:#16202B}.a{stroke:#AE3418}.b{fill:#F4EFE6}
+@media (prefers-color-scheme: dark){.i{stroke:#E9E4D8}.a{stroke:#FF8A5B}.b{fill:#0B1317}}
 </style>
-<rect class="b" width="64" height="64" rx="12"/>
+<rect class="b" width="64" height="64" rx="14"/>
 <path class="i" d="M28 21C28 15 12 15 12 24C12 33 29 31 29 40C29 49 12 49 12 43" stroke-width="5.5" fill="none"/>
 <path class="i" d="M34 48L46 16L58 48" stroke-width="5.5" fill="none"/>
 <path class="a" d="M38.5 38H53.5" stroke-width="4.5" fill="none"/>

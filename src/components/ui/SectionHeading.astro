@@ -9,7 +9,7 @@ const { index, label, title, id } = Astro.props;
 ---
 
 <header class="section-heading reveal">
-  <p class="mono muted index">{index} / {label}</p>
+  <p class="mono span"><span class="idx">{index}</span> <span class="sr-only">Section: </span>span / {label}</p>
   <h2 id={id} set:html={title} />
 </header>
 
@@ -18,13 +18,26 @@ const { index, label, title, id } = Astro.props;
     margin-bottom: var(--space-7);
     display: grid;
     gap: var(--space-3);
+    padding-left: var(--space-4);
+    border-left: 3px solid var(--accent);
   }
-  .index {
+  @media (min-width: 1024px) {
+    .section-heading {
+      padding-left: 0;
+      border-left: 0;
+    }
+  }
+  .span {
+    color: var(--muted);
+  }
+  .idx {
     color: var(--accent);
-    text-transform: none;
+    margin-right: 0.5em;
   }
   h2 {
     font-size: var(--step-4);
-    max-width: 22ch;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    max-width: 18ch;
   }
 </style>

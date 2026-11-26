@@ -1,0 +1,111 @@
+---
+// Generic, high-level view only.
+interface Props {
+  label: string;
+}
+const { label } = Astro.props;
+---
+
+<figure class="arch">
+  <svg class="land" viewBox="0 0 1000 360" role="img" aria-label={label} data-animated preserveAspectRatio="xMidYMid meet">
+    <defs>
+      <marker id="net-ah" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto-start-reverse">
+        <path d="M0 0L10 5L0 10z" fill="var(--accent)"></path>
+      </marker>
+      <marker id="net-as" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto-start-reverse">
+        <path d="M0 0L10 5L0 10z" fill="var(--signal)"></path>
+      </marker>
+    </defs>
+    <path id="net-e1" class="dg-edge dg-edge--accent" d="M245 230H405" marker-end="url(#net-ah)" pathLength="1"></path>
+    <path id="net-e2" class="dg-edge dg-edge--accent" d="M595 230H755" marker-end="url(#net-ah)" pathLength="1"></path>
+    <path id="net-e3" class="dg-edge dg-edge--signal" d="M150 198C150 20 500 20 500 198" marker-start="url(#net-as)" marker-end="url(#net-as)" pathLength="1"></path>
+    <rect x="285" y="76" width="80" height="30" rx="8" fill="var(--bg)"></rect>
+    <text class="dg-label" x="325" y="92" font-size="19">SignalR</text>
+    <text class="dg-sub" x="325" y="214" font-size="17">REST</text>
+    {[
+      { t: 'Angular', x: 150, w: 190, on: true },
+      { t: 'ASP.NET Core', x: 500, w: 190, on: true },
+      { t: 'Data store', x: 850, w: 190, on: false },
+    ].map((p) => (
+      <g class="dg-plate-g">
+        <rect class={`dg-plate ${p.on ? 'dg-plate--accent' : ''}`} x={p.x - p.w / 2} y="198" width={p.w} height="64" rx="14"></rect>
+        <text class="dg-label" x={p.x} y="231" font-size="20">{p.t}</text>
+      </g>
+    ))}
+    <circle class="dg-packet dg-packet--accent" r="6" cx="325" cy="230">
+      <animateMotion data-packet dur="2.5s" repeatCount="indefinite" begin="indefinite"><mpath href="#net-e1"></mpath></animateMotion>
+    </circle>
+    <circle class="dg-packet dg-packet--accent" r="6" cx="675" cy="230">
+      <animateMotion data-packet dur="3s" repeatCount="indefinite" begin="indefinite"><mpath href="#net-e2"></mpath></animateMotion>
+    </circle>
+    <circle class="dg-packet" r="6" cx="325" cy="62">
+      <animateMotion data-packet dur="4s" repeatCount="indefinite" begin="indefinite" keyPoints="0;1;0" keyTimes="0;0.5;1" calcMode="linear"><mpath href="#net-e3"></mpath></animateMotion>
+    </circle>
+  </svg>
+
+  <svg class="port" viewBox="0 0 360 480" role="img" aria-label={label} data-animated preserveAspectRatio="xMidYMid meet">
+    <defs>
+      <marker id="net-m-ah" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto-start-reverse">
+        <path d="M0 0L10 5L0 10z" fill="var(--accent)"></path>
+      </marker>
+      <marker id="net-m-as" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto-start-reverse">
+        <path d="M0 0L10 5L0 10z" fill="var(--signal)"></path>
+      </marker>
+    </defs>
+    <path id="net-m-e1" class="dg-edge dg-edge--accent" d="M120 84V176" marker-end="url(#net-m-ah)" pathLength="1"></path>
+    <path id="net-m-e2" class="dg-edge dg-edge--accent" d="M120 224V316" marker-end="url(#net-m-ah)" pathLength="1"></path>
+    <path id="net-m-e3" class="dg-edge dg-edge--signal" d="M195 60C345 60 345 200 195 200" marker-start="url(#net-m-as)" marker-end="url(#net-m-as)" pathLength="1"></path>
+    <rect x="262" y="118" width="84" height="26" rx="7" fill="var(--bg)"></rect>
+    <text class="dg-label" x="304" y="131" font-size="15">SignalR</text>
+    <text class="dg-sub" x="84" y="136" font-size="13" text-anchor="end">REST</text>
+    {[
+      { t: 'Angular', y: 60, on: true },
+      { t: 'ASP.NET Core', y: 200, on: true },
+      { t: 'Data store', y: 340, on: false },
+    ].map((p) => (
+      <g class="dg-plate-g">
+        <rect class={`dg-plate ${p.on ? 'dg-plate--accent' : ''}`} x="45" y={p.y - 24} width="150" height="48" rx="13"></rect>
+        <text class="dg-label" x="120" y={p.y + 1} font-size="16">{p.t}</text>
+      </g>
+    ))}
+    <circle class="dg-packet dg-packet--accent" r="5" cx="120" cy="130">
+      <animateMotion data-packet dur="2.5s" repeatCount="indefinite" begin="indefinite"><mpath href="#net-m-e1"></mpath></animateMotion>
+    </circle>
+    <circle class="dg-packet dg-packet--accent" r="5" cx="120" cy="270">
+      <animateMotion data-packet dur="3s" repeatCount="indefinite" begin="indefinite"><mpath href="#net-m-e2"></mpath></animateMotion>
+    </circle>
+    <circle class="dg-packet" r="5" cx="304" cy="100">
+      <animateMotion data-packet dur="4s" repeatCount="indefinite" begin="indefinite" keyPoints="0;1;0" keyTimes="0;0.5;1" calcMode="linear"><mpath href="#net-m-e3"></mpath></animateMotion>
+    </circle>
+  </svg>
+  <figcaption class="dg-caption mono">Generic, high-level view</figcaption>
+</figure>
+
+<style>
+  .arch {
+    margin: 0;
+  }
+  svg {
+    width: 100%;
+    height: auto;
+  }
+  .land {
+    display: none;
+  }
+  .port {
+    display: block;
+    max-width: 400px;
+    margin-inline: auto;
+  }
+  .dg-caption {
+    margin-top: var(--space-3);
+  }
+  @media (min-width: 800px) {
+    .land {
+      display: block;
+    }
+    .port {
+      display: none;
+    }
+  }
+</style>

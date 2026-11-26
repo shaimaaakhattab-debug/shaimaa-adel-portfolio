@@ -1,33 +1,101 @@
-/* Design tokens: Quiet Precision. Flat colors only, no gradients. */
-:root {
+/* "Trace" design tokens. Themes switch with html[data-theme]; no attribute falls back to the OS setting. */
+:root,
+:root[data-theme='light'] {
+  --bg: #f4efe6;
+  --surface: #eae3d6;
+  --tint: #ede3cf;
+  --chip: #ddd5c4;
+  --ink: #16202b;
+  --muted: #4b5563;
+  --accent: #ae3418;
+  --signal: #0f6b73;
+  --on-accent: #ffffff;
+  --ui: #7a7467;
+  --hairline: rgb(22 32 43 / 0.14);
+  --glow: rgb(174 52 24 / 0.16);
+  --shadow: rgb(22 32 43 / 0.12);
+  --band-bg: #16202b;
+  --band-ink: #f4efe6;
+  --band-muted: #b8c0c7;
+  --band-accent: #ff8a5b;
+  --band-signal: #4fd1c5;
+  --band-ui: #7f8f99;
   color-scheme: light;
+}
 
-  /* Light theme */
-  --bg: #faf8f5;
-  --surface: #f2efea;
-  --ink: #14151a;
-  --muted: #565a66;
-  --accent: #2f5d7c;
-  --accent-ink: #faf8f5;
-  --border-ui: #8a8d96;
-  --hairline: color-mix(in srgb, var(--ink) 14%, transparent);
-  --hairline-strong: color-mix(in srgb, var(--ink) 28%, transparent);
-  --focus-ring: var(--accent);
+:root[data-theme='dark'] {
+  --bg: #0b1317;
+  --surface: #121d23;
+  --tint: #1b2d33;
+  --chip: #1a2830;
+  --ink: #e9e4d8;
+  --muted: #9daab0;
+  --accent: #ff8a5b;
+  --signal: #4fd1c5;
+  --on-accent: #0b1317;
+  --ui: #5f7480;
+  --hairline: rgb(233 228 216 / 0.14);
+  --glow: rgb(255 138 91 / 0.18);
+  --shadow: rgb(0 0 0 / 0.4);
+  --band-bg: #162a31;
+  --band-ink: #e9e4d8;
+  --band-muted: #9daab0;
+  --band-accent: #ff8a5b;
+  --band-signal: #4fd1c5;
+  --band-ui: #6f8691;
+  color-scheme: dark;
+}
 
-  /* Type */
-  --font-display: 'Fraunces', 'Fraunces Fallback', Georgia, 'Times New Roman', serif;
-  --font-body: 'Inter', 'Inter Fallback', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
-  --font-mono: 'JetBrains Mono', 'JetBrains Mono Fallback', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --bg: #0b1317;
+    --surface: #121d23;
+    --tint: #1b2d33;
+    --chip: #1a2830;
+    --ink: #e9e4d8;
+    --muted: #9daab0;
+    --accent: #ff8a5b;
+    --signal: #4fd1c5;
+    --on-accent: #0b1317;
+    --ui: #5f7480;
+    --hairline: rgb(233 228 216 / 0.14);
+    --glow: rgb(255 138 91 / 0.18);
+    --shadow: rgb(0 0 0 / 0.4);
+    --band-bg: #162a31;
+    --band-ink: #e9e4d8;
+    --band-muted: #9daab0;
+    --band-ui: #6f8691;
+    color-scheme: dark;
+  }
+}
+
+/* Inverted bands re-point the normal tokens so components need no special cases. */
+.band-inverse {
+  --ink: var(--band-ink);
+  --muted: var(--band-muted);
+  --accent: var(--band-accent);
+  --signal: var(--band-signal);
+  --ui: var(--band-ui);
+  --hairline: rgb(244 239 230 / 0.18);
+  --on-accent: #0b1317;
+  --surface: rgb(255 255 255 / 0.05);
+  background: var(--band-bg);
+  color: var(--band-ink);
+}
+
+:root {
+  --font-display: 'Bricolage', 'Bricolage Fallback', system-ui, sans-serif;
+  --font-body: 'Inter', 'Inter Fallback', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'JetBrains Mono Fallback', ui-monospace, monospace;
 
   --step--1: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem);
-  --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
-  --step-1: clamp(1.15rem, 1.08rem + 0.35vw, 1.3rem);
-  --step-2: clamp(1.35rem, 1.2rem + 0.75vw, 1.7rem);
-  --step-3: clamp(1.7rem, 1.4rem + 1.5vw, 2.4rem);
-  --step-4: clamp(2.1rem, 1.6rem + 2.5vw, 3.4rem);
-  --step-5: clamp(2.6rem, 1.8rem + 4vw, 4.6rem);
+  --step-0: clamp(1rem, 0.97rem + 0.15vw, 1.0625rem);
+  --step-1: clamp(1.2rem, 1.1rem + 0.5vw, 1.4rem);
+  --step-2: clamp(1.5rem, 1.2rem + 1.5vw, 2rem);
+  --step-3: clamp(2rem, 1.5rem + 2.5vw, 3rem);
+  --step-4: clamp(2.5rem, 1.6rem + 4vw, 4.5rem);
+  --step-5: clamp(3.25rem, 1.8rem + 7.2vw, 7.5rem);
 
-  /* Space */
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
@@ -36,34 +104,39 @@
   --space-6: 2rem;
   --space-7: 3rem;
   --space-8: 4.5rem;
-  --space-9: clamp(4.5rem, 3rem + 6vw, 8rem);
+  --space-9: clamp(3.5rem, 2.5rem + 4vw, 6rem);
 
-  --container: 1120px;
-  --gutter: clamp(1.25rem, 0.5rem + 3vw, 2rem);
-  --radius: 6px;
-  --header-h: 4.25rem;
+  --radius: 12px;
+  --radius-lg: 20px;
+  --ease: cubic-bezier(0.22, 0.8, 0.24, 1);
+  --header-h: 72px;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --container: min(1240px, 100% - 2 * var(--gutter));
+  --container-left: calc((100% - var(--container)) / 2);
+  --content-left: calc(var(--container-left) + 48px);
 }
 
-:root[data-theme='dark'] {
-  color-scheme: dark;
-  --bg: #0e0f13;
-  --surface: #16181e;
-  --ink: #ece9e3;
-  --muted: #a3a6b0;
-  --accent: #8fb4d6;
-  --accent-ink: #0e0f13;
-  --border-ui: #6b6f7a;
+@font-face {
+  font-family: 'Bricolage Fallback';
+  src: local('Arial');
+  size-adjust: 104%;
+  ascent-override: 92%;
+  descent-override: 24%;
+  line-gap-override: 0%;
 }
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) {
-    color-scheme: dark;
-    --bg: #0e0f13;
-    --surface: #16181e;
-    --ink: #ece9e3;
-    --muted: #a3a6b0;
-    --accent: #8fb4d6;
-    --accent-ink: #0e0f13;
-    --border-ui: #6b6f7a;
-  }
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Arial');
+  size-adjust: 107%;
+  ascent-override: 90%;
+  descent-override: 22%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'JetBrains Mono Fallback';
+  src: local('Courier New');
+  size-adjust: 99%;
+  ascent-override: 102%;
+  descent-override: 30%;
+  line-gap-override: 0%;
 }

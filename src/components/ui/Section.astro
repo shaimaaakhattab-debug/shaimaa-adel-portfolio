@@ -8,14 +8,22 @@ const { id, headingId, class: className = '' } = Astro.props;
 ---
 
 <section id={id} aria-labelledby={headingId} class={`section ${className}`}>
-  <div class="container">
+  <div class="container inner">
     <slot />
   </div>
 </section>
 
 <style>
   .section {
+    position: relative;
     padding-block: var(--space-9);
-    border-top: 1px solid var(--hairline);
+  }
+  .inner {
+    position: relative;
+  }
+  @media (min-width: 1024px) {
+    .inner {
+      padding-inline-start: 48px;
+    }
   }
 </style>

@@ -1,0 +1,25 @@
+<svg class="lines" viewBox="0 0 1200 400" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false">
+  <g fill="none" stroke="var(--ui)" stroke-width="2" stroke-linecap="round" opacity="0.55">
+    <path d="M0 80H300V200H520V120H760"></path>
+    <path d="M0 320H240V260H480V340H820"></path>
+    <path d="M520 200H1200" stroke="var(--accent)" stroke-width="3" opacity="0.8"></path>
+    <path d="M760 120H900V60H1200"></path>
+    <path d="M820 340H960V280H1200"></path>
+  </g>
+  <g fill="var(--accent)">
+    <circle cx="520" cy="200" r="6"></circle>
+    <circle cx="900" cy="60" r="5" fill="var(--signal)"></circle>
+    <circle cx="960" cy="280" r="5" fill="var(--signal)"></circle>
+  </g>
+</svg>
+
+<style>
+  .lines {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.45;
+    pointer-events: none;
+  }
+</style>

@@ -1,15 +1,18 @@
 ---
 import { CV_PATH, socials } from '../../config/site';
 import { profile } from '../../data';
-import Section from '../ui/Section.astro';
-import SectionHeading from '../ui/SectionHeading.astro';
 import Button from '../ui/Button.astro';
 import Icon from '../ui/Icon.astro';
+import ClosingLines from '../ui/ClosingLines.astro';
 ---
 
-<Section id="contact" headingId="contact-title">
-  <SectionHeading index="07" label="Contact" title="Let&rsquo;s talk" id="contact-title" />
-  <div class="grid-12 body">
+<section id="contact" aria-labelledby="contact-title" class="band-inverse band">
+  <ClosingLines />
+  <div class="container inner">
+    <header class="head reveal">
+      <p class="mono span"><span class="idx">07</span> <span class="sr-only">Section: </span>span / contact</p>
+      <h2 id="contact-title">Let&rsquo;s talk</h2>
+    </header>
     <p class="lead reveal">
       I am open to conversations about senior backend and team lead roles. Reach me by email, phone or LinkedIn.
     </p>
@@ -32,7 +35,7 @@ import Icon from '../ui/Icon.astro';
       }
       <li>
         <span class="mono muted">Location</span>
-        <span>{profile.location}</span>
+        <span class="loc">{profile.location}</span>
       </li>
     </ul>
     <div class="actions reveal">
@@ -50,33 +53,51 @@ import Icon from '../ui/Icon.astro';
           </Button>
         )
       }
-      {
-        socials.github && (
-          <Button href={socials.github} variant="secondary" external>
-            <Icon name="github" /> GitHub
-          </Button>
-        )
-      }
       <Button href={CV_PATH} variant="secondary" download>
         <Icon name="download" /> Download CV
       </Button>
     </div>
   </div>
-</Section>
+</section>
 
 <style>
-  .body {
-    row-gap: var(--space-6);
+  .band {
+    position: relative;
+    z-index: 1;
+    padding-block: var(--space-9);
+    overflow: hidden;
+  }
+  .inner {
+    position: relative;
+    display: grid;
+    gap: var(--space-6);
+  }
+  .head {
+    display: grid;
+    gap: var(--space-3);
+    padding-left: var(--space-4);
+    border-left: 3px solid var(--accent);
+  }
+  .span {
+    color: var(--muted);
+  }
+  .idx {
+    color: var(--accent);
+    margin-right: 0.5em;
+  }
+  h2 {
+    font-size: var(--step-4);
+    letter-spacing: -0.03em;
   }
   .lead {
-    grid-column: 1 / -1;
     font-family: var(--font-display);
     font-size: var(--step-3);
-    line-height: 1.3;
-    max-width: 30ch;
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    max-width: 24ch;
   }
   .details {
-    grid-column: 1 / -1;
     display: grid;
     gap: var(--space-4);
   }
@@ -87,23 +108,40 @@ import Icon from '../ui/Icon.astro';
   .details a {
     display: inline-block;
     min-height: 44px;
-    padding-block: 0.6rem;
-    font-size: var(--step-1);
+    padding-block: 0.4rem;
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    font-weight: 600;
+    letter-spacing: -0.02em;
     overflow-wrap: anywhere;
     text-decoration-color: var(--accent);
+    text-decoration-thickness: 3px;
   }
   .details a:hover {
     color: var(--accent);
   }
+  .loc {
+    font-size: var(--step-1);
+  }
   .actions {
-    grid-column: 1 / -1;
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-3);
   }
+  @media (min-width: 1024px) {
+    .head {
+      padding-left: 0;
+      border-left: 0;
+    }
+    .inner {
+      padding-inline-start: 48px;
+    }
+  }
   @media (min-width: 900px) {
-    .lead {
-      grid-column: 1 / 9;
+    .details {
+      grid-template-columns: repeat(3, auto);
+      justify-content: start;
+      gap: var(--space-8);
     }
   }
 </style>

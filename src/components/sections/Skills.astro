@@ -2,72 +2,144 @@
 import { skills } from '../../data';
 import Section from '../ui/Section.astro';
 import SectionHeading from '../ui/SectionHeading.astro';
+import Icon from '../ui/Icon.astro';
+
+const icon: Record<string, 'api' | 'compass' | 'cloud' | 'database' | 'check' | 'shield' | 'git' | 'chat'> = {
+  'Backend Engineering': 'api',
+  'Architecture & Design': 'compass',
+  'Cloud & DevOps': 'cloud',
+  Databases: 'database',
+  'Testing & Engineering Practices': 'check',
+  Security: 'shield',
+  'API & Documentation': 'git',
+  'Frontend (Supporting)': 'chat',
+};
+const core = skills.filter((s) => !s.extra);
+const extra = skills.filter((s) => s.extra);
 ---
 
 <Section id="skills" headingId="skills-title">
-  <SectionHeading index="04" label="Skills" title="Technical skills" id="skills-title" />
-  <div class="groups">
+  <SectionHeading index="04" label="skills" title="Skills" id="skills-title" />
+  <div class="lanes">
     {
-      skills.map((g) => (
-        <div class={`group reveal ${g.extra ? 'extra' : ''}`}>
-          <h3 class="mono">{g.title}</h3>
-          <ul>
-            {g.items.map((item) => (
-              <li class={item === 'ABP Framework' ? 'low' : ''}>{item}</li>
-            ))}
+      core.map((g, i) => (
+        <section class={`lane reveal ${i < 2 ? 'big' : ''}`} aria-labelledby={`sk-${i}`}>
+          <h3 id={`sk-${i}`}>
+            <span class="ic"><Icon name={icon[g.title] ?? 'check'} size={22} /></span>
+            {g.title}
+          </h3>
+          <ul class="items">
+            {g.items.map((it) => <li>{it}</li>)}
           </ul>
-        </div>
+        </section>
       ))
     }
+  </div>
+  <div class="also">
+    <p class="mono muted divider"><span>Also</span></p>
+    <div class="lanes small">
+      {
+        extra.map((g, i) => (
+          <section class="lane reveal" aria-labelledby={`sx-${i}`}>
+            <h3 id={`sx-${i}`}>
+              <span class="ic"><Icon name={icon[g.title] ?? 'check'} size={20} /></span>
+              {g.title}
+            </h3>
+            <ul class="items">
+              {g.items.map((it) => <li>{it}</li>)}
+            </ul>
+          </section>
+        ))
+      }
+    </div>
   </div>
 </Section>
 
 <style>
-  .groups {
+  .lanes {
     display: grid;
-    gap: var(--space-6) var(--space-7);
-    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+    grid-template-columns: 1fr;
   }
-  .group {
-    padding-top: var(--space-4);
-    border-top: 1px solid var(--hairline-strong);
+  .lane {
+    display: grid;
+    gap: var(--space-4);
+    align-content: start;
+    padding: var(--space-5);
+    border-top: 3px solid var(--ink);
+    background: var(--surface);
+    border-radius: 0 0 var(--radius) var(--radius);
   }
-  .group h3 {
-    font-family: var(--font-mono);
-    font-size: var(--step--1);
-    font-weight: 500;
+  .lane.big {
+    border-top-color: var(--accent);
+  }
+  .lane h3 {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    font-size: var(--step-1);
+    letter-spacing: -0.015em;
+  }
+  .ic {
+    display: inline-flex;
     color: var(--accent);
-    margin-bottom: var(--space-4);
   }
-  .group ul {
+  .items {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-2) var(--space-4);
+    gap: 0.4rem 0.5rem;
   }
-  .group li {
-    font-size: var(--step-0);
+  .items li {
+    padding: 0.25rem 0.7rem;
+    background: var(--chip);
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: var(--ink);
   }
-  .group li:not(:last-child)::after {
-    content: '/';
-    margin-left: var(--space-4);
-    color: var(--muted);
-    opacity: 0.6;
+  .big .items li {
+    font-size: 0.9rem;
+    padding: 0.35rem 0.85rem;
   }
-  .extra li {
-    font-size: 0.95rem;
-    color: var(--muted);
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    margin: var(--space-7) 0 var(--space-4);
   }
-  li.low {
-    color: var(--muted);
+  .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--hairline);
   }
-  @media (min-width: 700px) {
-    .groups {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+  .small .lane {
+    border-top-color: var(--signal);
+  }
+  @media (min-width: 720px) {
+    .lanes {
+      grid-template-columns: repeat(6, 1fr);
+    }
+    .lane {
+      grid-column: span 3;
+    }
+    .lane.big {
+      grid-column: span 3;
+    }
+    .lanes:not(.small) .lane:nth-child(n + 3) {
+      grid-column: span 2;
+    }
+    .lanes.small .lane {
+      grid-column: span 2;
     }
   }
-  @media (min-width: 1000px) {
-    .groups {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+  @media (min-width: 720px) and (max-width: 1023px) {
+    .lanes:not(.small) .lane:nth-child(n + 3) {
+      grid-column: span 3;
+    }
+    .lanes.small .lane {
+      grid-column: span 3;
     }
   }
 </style>

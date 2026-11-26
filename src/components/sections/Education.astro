@@ -2,80 +2,114 @@
 import { education, languages } from '../../data';
 import Section from '../ui/Section.astro';
 import SectionHeading from '../ui/SectionHeading.astro';
-
-const kindLabel = { degree: 'Degree', diploma: 'Diploma', certification: 'Certification' } as const;
 ---
 
 <Section id="education" headingId="education-title">
-  <SectionHeading index="06" label="Education" title="Education &amp; certifications" id="education-title" />
-  <ul class="list">
-    {
-      education.map((e) => (
-        <li class="item reveal">
-          <span class="kind mono muted">{kindLabel[e.kind]}</span>
-          <div>
-            <h3>{e.title}</h3>
-            <p class="muted">
-              {e.institution}
-              {e.detail && <> &middot; {e.detail}</>}
-            </p>
-          </div>
-          <span class="period mono muted">{e.period}</span>
-        </li>
-      ))
-    }
-  </ul>
-  <div class="langs reveal">
-    <h3 class="mono muted">Languages</h3>
-    <ul>
+  <SectionHeading index="06" label="education" title="Education" id="education-title" />
+  <div class="grid">
+    <ol class="timeline">
       {
-        languages.map((l) => (
-          <li>
-            {l.name} <span class="muted">({l.level})</span>
+        education.map((e) => (
+          <li class="item reveal">
+            <p class="mono when">{e.period}</p>
+            <div>
+              <h3>{e.title}</h3>
+              <p class="inst">{e.institution}</p>
+              {e.detail && <p class="muted">{e.detail}</p>}
+            </div>
           </li>
         ))
       }
-    </ul>
+    </ol>
+    <div class="lang reveal">
+      <h3 class="lh">Languages</h3>
+      <ul>
+        {
+          languages.map((l) => (
+            <li>
+              <span class="n">{l.name}</span>
+              <span class="mono lv">{l.level}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
   </div>
 </Section>
 
 <style>
-  .list {
-    border-top: 1px solid var(--hairline-strong);
+  .grid {
+    display: grid;
+    gap: var(--space-7);
+  }
+  .timeline {
+    position: relative;
+    display: grid;
+    gap: var(--space-5);
+    padding-left: var(--space-5);
+    border-left: 2px solid var(--ui);
   }
   .item {
+    position: relative;
     display: grid;
-    gap: var(--space-2) var(--space-5);
-    padding-block: var(--space-5);
-    border-bottom: 1px solid var(--hairline);
+    gap: var(--space-2);
+  }
+  .item::before {
+    content: '';
+    position: absolute;
+    left: calc(-1 * var(--space-5) - 7px);
+    top: 0.3rem;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 3px solid var(--accent);
+  }
+  .when {
+    color: var(--accent);
   }
   h3 {
-    font-size: var(--step-2);
+    font-size: var(--step-1);
+    letter-spacing: -0.015em;
+    max-width: 30ch;
+  }
+  .inst {
+    font-weight: 600;
+  }
+  .lang {
+    align-self: start;
+    padding: var(--space-5);
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    display: grid;
+    gap: var(--space-4);
+  }
+  .lang ul {
+    display: grid;
+    gap: var(--space-3);
+  }
+  .lang li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding-bottom: var(--space-3);
+    border-bottom: 1px solid var(--hairline);
+  }
+  .n {
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+    font-weight: 700;
+  }
+  .lv {
+    padding: 0.2rem 0.7rem;
+    background: var(--chip);
+    border-radius: 999px;
   }
   @media (min-width: 900px) {
-    .item {
-      grid-template-columns: 9rem minmax(0, 1fr) 9rem;
-      align-items: baseline;
+    .grid {
+      grid-template-columns: 7fr 4fr;
+      gap: var(--space-8);
     }
-    .period {
-      text-align: right;
-    }
-  }
-  .langs {
-    margin-top: var(--space-7);
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: var(--space-3) var(--space-6);
-  }
-  .langs h3 {
-    font-family: var(--font-mono);
-    font-size: var(--step--1);
-    font-weight: 400;
-  }
-  .langs ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-5);
   }
 </style>

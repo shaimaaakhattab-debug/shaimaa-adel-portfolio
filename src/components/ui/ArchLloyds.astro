@@ -1,0 +1,158 @@
+---
+// Generic, high-level view only. Labels come from the published technology list.
+interface Props {
+  label: string;
+}
+const { label } = Astro.props;
+
+const bandsD = [
+  { t: 'Client', x: 20 },
+  { t: 'API Gateway', x: 240 },
+  { t: 'Services', x: 460 },
+  { t: 'Messaging', x: 680 },
+  { t: 'Data', x: 900 },
+];
+const platesD = [
+  { t: 'Client', x: 110, y: 300, on: true },
+  { t: 'API Gateway', x: 330, y: 300, on: true },
+  { t: 'ASP.NET Core', x: 550, y: 230, on: true },
+  { t: 'AWS Lambda', x: 550, y: 370, on: true },
+  { t: 'SQS', x: 770, y: 230 },
+  { t: 'SNS', x: 770, y: 370 },
+  { t: 'DynamoDB', x: 990, y: 200 },
+  { t: 'ElastiCache', x: 990, y: 300 },
+  { t: 'SQL Server', x: 990, y: 400 },
+];
+const bandsM = [
+  { t: 'Client', y: 10 },
+  { t: 'API Gateway', y: 120 },
+  { t: 'Services', y: 230 },
+  { t: 'Messaging', y: 340 },
+  { t: 'Data', y: 450, h: 140 },
+];
+const platesM = [
+  { t: 'Client', x: 180, y: 66, w: 170, on: true },
+  { t: 'API Gateway', x: 180, y: 176, w: 170, on: true },
+  { t: 'ASP.NET Core', x: 100, y: 286, w: 150, on: true },
+  { t: 'AWS Lambda', x: 260, y: 286, w: 150, on: true },
+  { t: 'SQS', x: 100, y: 396, w: 150 },
+  { t: 'SNS', x: 260, y: 396, w: 150 },
+  { t: 'DynamoDB', x: 100, y: 502, w: 150 },
+  { t: 'ElastiCache', x: 260, y: 502, w: 150 },
+  { t: 'SQL Server', x: 180, y: 556, w: 150 },
+];
+---
+
+<figure class="arch">
+  <svg class="land" viewBox="0 0 1100 560" role="img" aria-label={label} data-animated preserveAspectRatio="xMidYMid meet">
+    <defs>
+      <marker id="lloyds-ah" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto-start-reverse">
+        <path d="M0 0L10 5L0 10z" fill="var(--accent)"></path>
+      </marker>
+      <marker id="lloyds-as" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto-start-reverse">
+        <path d="M0 0L10 5L0 10z" fill="var(--signal)"></path>
+      </marker>
+    </defs>
+    {bandsD.map((b) => (
+      <g>
+        <rect class="dg-band" x={b.x} y="70" width="180" height="440" rx="18"></rect>
+        <text class="dg-band-label" x={b.x + 16} y="104" font-size="18">{b.t}</text>
+      </g>
+    ))}
+    <path id="lloyds-e1" class="dg-edge dg-edge--accent" d="M185 300H255" marker-end="url(#lloyds-ah)" pathLength="1"></path>
+    <path id="lloyds-e2" class="dg-edge dg-edge--accent" d="M405 300H430V230H475" marker-end="url(#lloyds-ah)" pathLength="1"></path>
+    <path class="dg-edge dg-edge--accent" d="M430 300V370H475" marker-end="url(#lloyds-ah)" pathLength="1"></path>
+    <path id="lloyds-e3" class="dg-edge dg-edge--signal" d="M625 230H695" marker-start="url(#lloyds-as)" marker-end="url(#lloyds-as)" pathLength="1"></path>
+    <path class="dg-edge dg-edge--signal" d="M625 370H695" marker-start="url(#lloyds-as)" marker-end="url(#lloyds-as)" pathLength="1"></path>
+    <path id="lloyds-e4" class="dg-edge" d="M550 402V478H990V432" marker-end="url(#lloyds-ah)" pathLength="1"></path>
+    {platesD.map((p) => (
+      <g class="dg-plate-g">
+        <rect class={`dg-plate ${p.on ? 'dg-plate--accent' : ''}`} x={p.x - 75} y={p.y - 32} width="150" height="64" rx="14"></rect>
+        <text class="dg-label" x={p.x} y={p.y + 1} font-size="19">{p.t}</text>
+      </g>
+    ))}
+    <circle class="dg-packet dg-packet--accent" r="6" cx="220" cy="300">
+      <animateMotion data-packet dur="2.5s" repeatCount="indefinite" begin="indefinite"><mpath href="#lloyds-e1"></mpath></animateMotion>
+    </circle>
+    <circle class="dg-packet dg-packet--accent" r="6" cx="430" cy="265">
+      <animateMotion data-packet dur="3s" repeatCount="indefinite" begin="indefinite"><mpath href="#lloyds-e2"></mpath></animateMotion>
+    </circle>
+    <circle class="dg-packet" r="6" cx="660" cy="230">
+      <animateMotion data-packet dur="3.5s" repeatCount="indefinite" begin="indefinite" keyPoints="0;1;0" keyTimes="0;0.5;1" calcMode="linear"><mpath href="#lloyds-e3"></mpath></animateMotion>
+    </circle>
+    <circle class="dg-packet dg-packet--accent" r="6" cx="770" cy="478">
+      <animateMotion data-packet dur="5s" repeatCount="indefinite" begin="indefinite"><mpath href="#lloyds-e4"></mpath></animateMotion>
+    </circle>
+  </svg>
+
+  <svg class="port" viewBox="0 0 360 610" role="img" aria-label={label} data-animated preserveAspectRatio="xMidYMid meet">
+    <defs>
+      <marker id="lloyds-m-ah" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto-start-reverse">
+        <path d="M0 0L10 5L0 10z" fill="var(--accent)"></path>
+      </marker>
+      <marker id="lloyds-m-as" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto-start-reverse">
+        <path d="M0 0L10 5L0 10z" fill="var(--signal)"></path>
+      </marker>
+    </defs>
+    {bandsM.map((b) => (
+      <g>
+        <rect class="dg-band" x="8" y={b.y} width="344" height={b.h ?? 100} rx="16"></rect>
+        <text class="dg-band-label" x="22" y={b.y + 20} font-size="13">{b.t}</text>
+      </g>
+    ))}
+    <path id="lloyds-m-e1" class="dg-edge dg-edge--accent" d="M180 88V154" marker-end="url(#lloyds-m-ah)" pathLength="1"></path>
+    <path id="lloyds-m-e2" class="dg-edge dg-edge--accent" d="M180 198V220H100V264" marker-end="url(#lloyds-m-ah)" pathLength="1"></path>
+    <path class="dg-edge dg-edge--accent" d="M180 220H260V264" marker-end="url(#lloyds-m-ah)" pathLength="1"></path>
+    <path id="lloyds-m-e3" class="dg-edge dg-edge--signal" d="M100 308V374" marker-start="url(#lloyds-m-as)" marker-end="url(#lloyds-m-as)" pathLength="1"></path>
+    <path class="dg-edge dg-edge--signal" d="M260 308V374" marker-start="url(#lloyds-m-as)" marker-end="url(#lloyds-m-as)" pathLength="1"></path>
+    <path id="lloyds-m-e4" class="dg-edge" d="M25 286H14V502H25" marker-end="url(#lloyds-m-ah)" pathLength="1"></path>
+    {platesM.map((p) => (
+      <g class="dg-plate-g">
+        <rect class={`dg-plate ${p.on ? 'dg-plate--accent' : ''}`} x={p.x - p.w / 2} y={p.y - 22} width={p.w} height="44" rx="12"></rect>
+        <text class="dg-label" x={p.x} y={p.y + 1} font-size="15">{p.t}</text>
+      </g>
+    ))}
+    <circle class="dg-packet dg-packet--accent" r="5" cx="180" cy="120">
+      <animateMotion data-packet dur="2.5s" repeatCount="indefinite" begin="indefinite"><mpath href="#lloyds-m-e1"></mpath></animateMotion>
+    </circle>
+    <circle class="dg-packet dg-packet--accent" r="5" cx="140" cy="220">
+      <animateMotion data-packet dur="3s" repeatCount="indefinite" begin="indefinite"><mpath href="#lloyds-m-e2"></mpath></animateMotion>
+    </circle>
+    <circle class="dg-packet" r="5" cx="100" cy="340">
+      <animateMotion data-packet dur="3.5s" repeatCount="indefinite" begin="indefinite" keyPoints="0;1;0" keyTimes="0;0.5;1" calcMode="linear"><mpath href="#lloyds-m-e3"></mpath></animateMotion>
+    </circle>
+    <circle class="dg-packet dg-packet--accent" r="5" cx="14" cy="400">
+      <animateMotion data-packet dur="4.5s" repeatCount="indefinite" begin="indefinite"><mpath href="#lloyds-m-e4"></mpath></animateMotion>
+    </circle>
+  </svg>
+  <figcaption class="dg-caption mono">Generic, high-level view</figcaption>
+</figure>
+
+<style>
+  .arch {
+    margin: 0;
+  }
+  svg {
+    width: 100%;
+    height: auto;
+  }
+  .land {
+    display: none;
+  }
+  .port {
+    display: block;
+    max-width: 440px;
+    margin-inline: auto;
+  }
+  .dg-caption {
+    margin-top: var(--space-3);
+  }
+  @media (min-width: 800px) {
+    .land {
+      display: block;
+    }
+    .port {
+      display: none;
+    }
+  }
+</style>

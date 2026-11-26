@@ -1,0 +1,85 @@
+/* Shared SVG diagram styling. Base state is the final state; draw-in only runs once motion is confirmed. */
+.dg-plate {
+  fill: var(--surface);
+  stroke: var(--ui);
+  stroke-width: 2;
+}
+.dg-plate--accent {
+  stroke: var(--accent);
+}
+.dg-plate--signal {
+  stroke: var(--signal);
+}
+.dg-label {
+  fill: var(--ink);
+  font-family: var(--font-mono);
+  font-weight: 600;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+.dg-sub {
+  fill: var(--muted);
+  font-family: var(--font-mono);
+  font-weight: 500;
+  text-anchor: middle;
+}
+.dg-band {
+  fill: var(--surface);
+  stroke: var(--hairline);
+  stroke-width: 1.5;
+}
+.dg-band-label {
+  fill: var(--muted);
+  font-family: var(--font-mono);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.dg-edge {
+  fill: none;
+  stroke: var(--ui);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.dg-edge--accent {
+  stroke: var(--accent);
+  stroke-width: 4;
+}
+.dg-edge--signal {
+  stroke: var(--signal);
+}
+.dg-edge--dash {
+  stroke-dasharray: 6 7;
+}
+.dg-packet {
+  fill: var(--signal);
+}
+.dg-packet--accent {
+  fill: var(--accent);
+}
+.dg-dot {
+  fill: var(--hairline);
+}
+.dg-caption {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  color: var(--muted);
+}
+
+/* Edges draw in once, when their diagram first scrolls into view (motion.ts adds .drawn). */
+.motion-ready svg[data-animated].drawn .dg-edge {
+  animation: dg-in 0.8s var(--ease) both;
+  animation-delay: var(--d, 0.1s);
+}
+@keyframes dg-in {
+  from {
+    opacity: 0;
+  }
+}
+.dg-plate-g {
+  transition: transform 0.4s var(--ease);
+}
+.dg-plate-g:hover {
+  transform: translateY(-3px);
+}

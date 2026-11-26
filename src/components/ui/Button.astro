@@ -35,24 +35,30 @@ const cls = `btn btn--${variant} ${className}`;
     align-items: center;
     justify-content: center;
     gap: 0.6rem;
-    min-height: 44px;
-    padding: 0.65rem 1.25rem;
-    border: 1px solid var(--accent);
-    border-radius: var(--radius);
+    min-height: 48px;
+    padding: 0.7rem 1.4rem;
+    border: 2px solid var(--accent);
+    border-radius: 999px;
     font-family: var(--font-body);
     font-size: 0.95rem;
-    font-weight: 500;
+    font-weight: 600;
     line-height: 1.2;
     text-decoration: none;
     cursor: pointer;
     transition:
-      background-color 0.2s ease,
-      color 0.2s ease,
-      border-color 0.2s ease;
+      background-color 0.25s var(--ease),
+      color 0.25s var(--ease),
+      transform 0.25s var(--ease);
+  }
+  .btn svg {
+    transition: transform 0.25s var(--ease);
+  }
+  .btn:hover svg {
+    transform: translateX(2px);
   }
   .btn--primary {
     background: var(--accent);
-    color: var(--accent-ink);
+    color: var(--on-accent);
   }
   .btn--primary:hover {
     background: transparent;
@@ -60,10 +66,14 @@ const cls = `btn btn--${variant} ${className}`;
   }
   .btn--secondary {
     background: transparent;
-    color: var(--accent);
+    color: var(--ink);
+    border-color: var(--ink);
   }
   .btn--secondary:hover {
-    background: var(--accent);
-    color: var(--accent-ink);
+    background: var(--ink);
+    color: var(--bg);
+  }
+  .band-inverse .btn--secondary:hover {
+    color: var(--band-bg);
   }
 </style>

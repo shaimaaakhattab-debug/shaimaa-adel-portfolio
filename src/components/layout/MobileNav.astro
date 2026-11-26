@@ -22,10 +22,11 @@ const { links } = Astro.props;
   <nav id="mobile-menu" class="panel" aria-label="Mobile" data-menu-panel>
     <ul>
       {
-        links.map((l) => (
+        links.map((l, i) => (
           <li>
             <a href={l.href} data-nav-link>
-              {l.label}
+              <span class="n mono">{String(i + 1).padStart(2, '0')}</span>
+              <span>{l.label}</span>
             </a>
           </li>
         ))
@@ -41,8 +42,8 @@ const { links } = Astro.props;
     justify-content: center;
     width: 44px;
     height: 44px;
-    border: 1px solid var(--hairline-strong);
-    border-radius: var(--radius);
+    border: 1.5px solid var(--ui);
+    border-radius: 999px;
     background: transparent;
     cursor: pointer;
   }
@@ -62,6 +63,7 @@ const { links } = Astro.props;
   .menu-btn[aria-expanded='true'] .i-close {
     display: inline-flex;
   }
+  /* Without JS the panel is a normal, wrapping link list below the bar. */
   .panel {
     position: absolute;
     left: 0;
@@ -69,7 +71,16 @@ const { links } = Astro.props;
     top: 100%;
     background: var(--bg);
     border-bottom: 1px solid var(--hairline);
-    padding: var(--space-3) var(--gutter) var(--space-5);
+    padding: var(--space-3) var(--gutter);
+  }
+  :global(.js) .panel {
+    position: fixed;
+    top: var(--header-h);
+    bottom: 0;
+    left: 0;
+    right: 0;
+    overflow-y: auto;
+    padding: var(--space-5) var(--gutter) var(--space-7);
   }
   .panel[hidden] {
     display: none;
@@ -81,12 +92,20 @@ const { links } = Astro.props;
   }
   .panel a {
     display: flex;
-    align-items: center;
-    min-height: 48px;
+    align-items: baseline;
+    gap: var(--space-4);
+    min-height: 56px;
+    padding-block: 0.5rem;
     text-decoration: none;
     border-bottom: 1px solid var(--hairline);
-    font-size: var(--step-1);
+    font-size: var(--step-2);
     font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .n {
+    color: var(--accent);
+    font-size: var(--step--1);
   }
   .panel a[aria-current='true'] {
     color: var(--accent);
@@ -108,6 +127,7 @@ const { links } = Astro.props;
       btn.setAttribute('aria-expanded', String(open));
       btn.setAttribute('aria-label', open ? 'Close menu' : 'Menu');
       panel.hidden = !open;
+      document.body.style.overflow = open ? 'hidden' : '';
       if (open) {
         panel.querySelector<HTMLAnchorElement>('a')?.focus();
       } else if (restoreFocus) {
@@ -121,9 +141,6 @@ const { links } = Astro.props;
     });
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') setOpen(false, true);
-    });
-    document.addEventListener('click', (e) => {
-      if (btn.getAttribute('aria-expanded') === 'true' && !root.contains(e.target as Node)) setOpen(false);
     });
     const mq = window.matchMedia('(min-width: 1000px)');
     mq.addEventListener('change', () => {

@@ -2,7 +2,7 @@
 import Icon from '../ui/Icon.astro';
 ---
 
-<button type="button" class="theme-toggle" aria-pressed="false" aria-label="Dark theme" data-theme-toggle>
+<button type="button" class="theme-toggle" aria-pressed="false" aria-label="Toggle dark theme" data-theme-toggle>
   <span class="icon-sun"><Icon name="sun" /></span>
   <span class="icon-moon"><Icon name="moon" /></span>
 </button>
@@ -14,8 +14,8 @@ import Icon from '../ui/Icon.astro';
     justify-content: center;
     width: 44px;
     height: 44px;
-    border: 1px solid var(--hairline-strong);
-    border-radius: var(--radius);
+    border: 1.5px solid var(--ui);
+    border-radius: 999px;
     background: transparent;
     cursor: pointer;
     transition: border-color 0.2s ease;

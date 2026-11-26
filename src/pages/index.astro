@@ -8,12 +8,14 @@ import Skills from '../components/sections/Skills.astro';
 import Leadership from '../components/sections/Leadership.astro';
 import Education from '../components/sections/Education.astro';
 import Contact from '../components/sections/Contact.astro';
+import Spine from '../components/ui/Spine.astro';
 import { SITE_DESCRIPTION } from '../config/site';
 import { personJsonLd, websiteJsonLd } from '../utils/jsonld';
 ---
 
 <BaseLayout description={SITE_DESCRIPTION} nav="home" jsonLd={[personJsonLd(), websiteJsonLd()]}>
   <Hero />
+  <Spine />
   <About />
   <Experience />
   <Projects />

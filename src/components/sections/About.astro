@@ -1,59 +1,105 @@
 ---
 import { profile } from '../../data';
+import { sentences } from '../../utils/trace';
 import Section from '../ui/Section.astro';
 import SectionHeading from '../ui/SectionHeading.astro';
+import Icon from '../ui/Icon.astro';
+
+const s = sentences(profile.summary);
+const icons = ['layers', 'cloud', 'check', 'users'] as const;
 ---
 
 <Section id="about" headingId="about-title">
-  <SectionHeading index="01" label="About" title="Engineering background" id="about-title" />
-  <div class="grid-12 body">
-    <div class="text reveal">
-      <p>{profile.summary}</p>
-      <p class="muted">{profile.background}</p>
+  <SectionHeading index="01" label="about" title="Backend systems and the teams behind them" id="about-title" />
+  <div class="grid">
+    <div class="story reveal">
+      <p class="pull">{s[1]}</p>
+      <p class="muted">{s[2]}</p>
+      <p class="bg">{profile.background}</p>
     </div>
-    <div class="strengths reveal">
-      <h3 class="mono muted">Technical strengths</h3>
-      <ul>
-        {profile.strengths.map((s) => <li>{s}</li>)}
-      </ul>
-    </div>
+    <ul class="strengths">
+      {
+        profile.strengths.map((t, i) => (
+          <li class="tile reveal" style={`--i:${i}`}>
+            <span class="tile-top">
+              <span class="mono idx">{String(i + 1).padStart(2, '0')}</span>
+              <Icon name={icons[i % icons.length]} size={22} />
+            </span>
+            <p>{t}</p>
+          </li>
+        ))
+      }
+    </ul>
   </div>
 </Section>
 
 <style>
-  .body {
-    row-gap: var(--space-7);
-  }
-  .text {
-    grid-column: 1 / -1;
+  .grid {
     display: grid;
-    gap: var(--space-5);
-    font-size: var(--step-1);
-    line-height: 1.65;
+    gap: var(--space-7);
+  }
+  .story {
+    display: grid;
+    gap: var(--space-4);
+    align-content: start;
+  }
+  .pull {
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    max-width: 30ch;
+  }
+  .muted {
     max-width: 62ch;
   }
-  .strengths {
-    grid-column: 1 / -1;
-  }
-  .strengths h3 {
-    font-family: var(--font-mono);
-    font-size: var(--step--1);
-    font-weight: 400;
-    margin-bottom: var(--space-4);
-  }
-  .strengths li {
-    padding-block: var(--space-3);
+  .bg {
+    max-width: 62ch;
+    padding-top: var(--space-4);
     border-top: 1px solid var(--hairline);
   }
-  .strengths li:last-child {
-    border-bottom: 1px solid var(--hairline);
+  .strengths {
+    display: grid;
+    gap: var(--space-3);
+    grid-template-columns: 1fr;
   }
-  @media (min-width: 900px) {
-    .text {
-      grid-column: 1 / 8;
-    }
+  .tile {
+    display: grid;
+    gap: var(--space-4);
+    padding: var(--space-5);
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    transition-delay: calc(var(--i) * 80ms);
+  }
+  .tile:nth-child(2n) {
+    transform: none;
+  }
+  .tile-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--accent);
+  }
+  .idx {
+    color: var(--muted);
+  }
+  .tile p {
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+  @media (min-width: 560px) {
     .strengths {
-      grid-column: 9 / -1;
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (min-width: 1024px) {
+    .grid {
+      grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+      gap: var(--space-8);
     }
   }
 </style>

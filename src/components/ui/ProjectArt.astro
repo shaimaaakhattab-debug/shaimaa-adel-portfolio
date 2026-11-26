@@ -1,0 +1,125 @@
+---
+// Decorative cover art for the case studies. No text; key content sits in the centre safe area
+// (x 90-550, y 85-255) so `slice` cropping at any aspect ratio keeps it intact.
+interface Props {
+  variant: 'lloyds' | 'networking';
+}
+const { variant } = Astro.props;
+const id = `art-${variant === 'lloyds' ? 'lloyds' : 'net'}`;
+
+const ICON: Record<string, string> = {
+  screen: 'M3 5h18v11H3zM8 20h8M12 16v4',
+  shield: 'M12 3l8 3v6c0 4.5-3.3 8-8 9-4.7-1-8-4.5-8-9V6z',
+  api: 'M8 7l-5 5 5 5M16 7l5 5-5 5M14 5l-4 14',
+  bolt: 'M13 2L4 14h7l-1 8 9-12h-7z',
+  queue: 'M3 7h5v10H3zM10 7h5v10h-5zM17 9h4M17 12h4M17 15h4',
+  bell: 'M6 16V11a6 6 0 0112 0v5l2 2H4zM10 21h4',
+  db: 'M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3',
+  user: 'M12 11a4 4 0 100-8 4 4 0 000 8zM4 21a8 8 0 0116 0',
+  chat: 'M4 5h16v11H9l-5 4z',
+};
+
+type P = { x: number; y: number; icon: string; tone?: 'accent' | 'signal' };
+const lloyds: P[] = [
+  { x: 120, y: 170, icon: 'screen', tone: 'accent' },
+  { x: 220, y: 170, icon: 'shield', tone: 'accent' },
+  { x: 320, y: 120, icon: 'api', tone: 'accent' },
+  { x: 320, y: 220, icon: 'bolt', tone: 'accent' },
+  { x: 420, y: 120, icon: 'queue', tone: 'signal' },
+  { x: 420, y: 220, icon: 'bell', tone: 'signal' },
+  { x: 520, y: 100, icon: 'db' },
+  { x: 520, y: 170, icon: 'db' },
+  { x: 520, y: 240, icon: 'db' },
+];
+const lloydsEdges = [
+  { d: 'M150 170H190', c: 'accent' },
+  { d: 'M250 170H270V120H290', c: 'accent' },
+  { d: 'M270 170V220H290', c: 'accent' },
+  { d: 'M350 120H390', c: 'signal' },
+  { d: 'M350 220H390', c: 'signal' },
+  { d: 'M450 120H470V100H490', c: 'ui' },
+  { d: 'M450 220H470V240H490', c: 'ui' },
+  { d: 'M470 120V170H490', c: 'ui' },
+];
+const net: P[] = [
+  { x: 140, y: 110, icon: 'user' },
+  { x: 140, y: 230, icon: 'user' },
+  { x: 320, y: 170, icon: 'api', tone: 'accent' },
+  { x: 500, y: 110, icon: 'db' },
+  { x: 500, y: 230, icon: 'chat', tone: 'signal' },
+];
+const netEdges = [
+  { d: 'M170 110C240 110 250 170 290 170', c: 'accent' },
+  { d: 'M170 230C240 230 250 170 290 170', c: 'ui' },
+  { d: 'M350 170C390 170 400 110 470 110', c: 'ui' },
+  { d: 'M350 170C390 170 400 230 470 230', c: 'signal' },
+];
+const plates = variant === 'lloyds' ? lloyds : net;
+const edges = variant === 'lloyds' ? lloydsEdges : netEdges;
+const pk = variant === 'lloyds'
+  ? [
+      { x: 170, y: 170, c: 'accent' },
+      { x: 270, y: 145, c: 'accent' },
+      { x: 370, y: 220, c: 'signal' },
+      { x: 470, y: 150, c: 'signal' },
+    ]
+  : [
+      { x: 241, y: 140, c: 'accent' },
+      { x: 399, y: 200, c: 'signal' },
+    ];
+---
+
+<svg viewBox="0 0 640 340" aria-hidden="true" focusable="false" class="art" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <pattern id={`${id}-dots`} width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.1" class="dg-dot"></circle>
+    </pattern>
+    <radialGradient id={`${id}-glow`} cx="0.5" cy="0.5" r="0.55">
+      <stop offset="0" stop-color="var(--accent)" stop-opacity="0.22"></stop>
+      <stop offset="1" stop-color="var(--accent)" stop-opacity="0"></stop>
+    </radialGradient>
+  </defs>
+  <rect x="-200" y="-200" width="1040" height="740" fill="var(--surface)"></rect>
+  <rect x="-200" y="-200" width="1040" height="740" fill={`url(#${id}-dots)`}></rect>
+  <ellipse cx="320" cy="170" rx="330" ry="200" fill={`url(#${id}-glow)`}></ellipse>
+  {
+    variant === 'networking' && (
+      <g fill="none" stroke="var(--signal)" stroke-width="1.5" opacity="0.5">
+        <circle cx="320" cy="170" r="62"></circle>
+        <circle cx="320" cy="170" r="96" stroke-dasharray="3 7"></circle>
+      </g>
+    )
+  }
+  {
+    variant === 'lloyds' && (
+      <g fill="none" stroke="var(--hairline)" stroke-width="1.5">
+        {[120, 220, 320, 420, 520].map((x) => (
+          <rect x={x - 44} y="62" width="88" height="216" rx="14"></rect>
+        ))}
+      </g>
+    )
+  }
+  <g fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    {edges.map((e) => <path d={e.d} stroke={e.c === 'ui' ? 'var(--ui)' : `var(--${e.c})`}></path>)}
+  </g>
+  {
+    plates.map((p) => (
+      <g transform={`translate(${p.x - 30} ${p.y - 30})`}>
+        <rect width="60" height="60" rx="16" fill="var(--bg)" stroke={p.tone ? `var(--${p.tone})` : 'var(--ui)'} stroke-width="2.5"></rect>
+        <g transform="translate(15 15) scale(1.25)">
+          <path d={ICON[p.icon]} fill="none" stroke={p.tone ? `var(--${p.tone})` : 'var(--ink)'} stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path>
+        </g>
+      </g>
+    ))
+  }
+  {pk.map((p) => <circle cx={p.x} cy={p.y} r="5" fill={`var(--${p.c})`}></circle>)}
+</svg>
+
+<style>
+  .art {
+    width: 100%;
+    height: 100%;
+    min-height: 200px;
+    display: block;
+  }
+</style>

@@ -1,7 +1,9 @@
 ---
 import type { GetStaticPaths } from 'astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import ArchDiagram from '../../components/ui/ArchDiagram.astro';
+import ArchLloyds from '../../components/ui/ArchLloyds.astro';
+import ArchNetworking from '../../components/ui/ArchNetworking.astro';
+import ProjectArt from '../../components/ui/ProjectArt.astro';
 import Tag from '../../components/ui/Tag.astro';
 import Icon from '../../components/ui/Icon.astro';
 import { projects } from '../../data';
@@ -20,6 +22,7 @@ interface Props {
   other: Project;
 }
 const { project, other } = Astro.props;
+const scopeIcons = ['api', 'users', 'layers', 'queue'] as const;
 ---
 
 <BaseLayout
@@ -56,25 +59,49 @@ const { project, other } = Astro.props;
           }
         </dl>
       </header>
+    </div>
 
-      <section class="block" aria-labelledby="ctx">
+    <div class="hero-art" aria-hidden="true">
+      <ProjectArt variant={project.diagram} />
+    </div>
+
+    <div class="container">
+      <section class="block ctx" aria-labelledby="ctx">
         <h2 id="ctx" class="mono label">Context</h2>
         <p class="lead">{project.context}</p>
       </section>
 
       <section class="block" aria-labelledby="scope">
         <h2 id="scope" class="mono label">Problem and scope</h2>
-        <ul class="bullets">
-          {project.scope.map((s) => <li>{s}</li>)}
+        <ul class="scope">
+          {
+            project.scope.map((s, i) => (
+              <li class="reveal">
+                <span class="ic"><Icon name={scopeIcons[i % scopeIcons.length]} size={22} /></span>
+                <span>{s}</span>
+              </li>
+            ))
+          }
         </ul>
       </section>
 
       <section class="block" aria-labelledby="arch">
         <h2 id="arch" class="mono label">Architecture</h2>
-        <div class="arch">
-          <p>{project.architectureNote}</p>
-          <ArchDiagram kind={project.diagram} label={project.diagramLabel} uid="case" />
+        <p class="note-text">{project.architectureNote}</p>
+        <div class="diagram">
+          {project.diagram === 'lloyds' ? <ArchLloyds label={project.diagramLabel} /> : <ArchNetworking label={project.diagramLabel} />}
         </div>
+        <details class="textdesc">
+          <summary>Text description of this diagram</summary>
+          <p>{project.diagramLabel}</p>
+        </details>
+        {
+          project.confidentialityNote && (
+            <p class="conf">
+              <Icon name="shield" size={18} /> <span>{project.confidentialityNote}</span>
+            </p>
+          )
+        }
       </section>
 
       <section class="block" aria-labelledby="tech">
@@ -92,9 +119,16 @@ const { project, other } = Astro.props;
 
       <section class="block" aria-labelledby="contrib">
         <h2 id="contrib" class="mono label">My contribution</h2>
-        <ul class="bullets">
-          {project.contribution.map((c) => <li>{c}</li>)}
-        </ul>
+        <ol class="rail">
+          {
+            project.contribution.map((c, i) => (
+              <li class="reveal">
+                <span class="n mono" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                <span>{c}</span>
+              </li>
+            ))
+          }
+        </ol>
       </section>
 
       {
@@ -107,8 +141,14 @@ const { project, other } = Astro.props;
       }
 
       <nav class="pager" aria-label="Case studies">
-        <a href="/#projects"><Icon name="arrow-left" size={16} /> Back to projects</a>
-        <a href={`/projects/${other.slug}/`}>Next: {other.shortTitle} <Icon name="arrow" size={16} /></a>
+        <a class="back" href="/#projects"><Icon name="arrow-left" size={16} /> Back to projects</a>
+        <a class="next" href={`/projects/${other.slug}/`}>
+          <span class="nm">
+            <span class="mono muted">Next case study</span>
+            <span class="nt">{other.shortTitle} <Icon name="arrow" size={18} /></span>
+          </span>
+          <span class="tease" aria-hidden="true"><ProjectArt variant={other.diagram} /></span>
+        </a>
       </nav>
     </div>
   </article>
@@ -116,7 +156,7 @@ const { project, other } = Astro.props;
 
 <style>
   .case {
-    padding-block: var(--space-7) var(--space-9);
+    padding-block: var(--space-6) var(--space-9);
   }
   .crumbs ol {
     display: flex;
@@ -129,33 +169,34 @@ const { project, other } = Astro.props;
     margin-left: var(--space-2);
     color: var(--muted);
   }
-  .crumbs a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    color: var(--muted);
-  }
-  .crumbs a:hover {
-    color: var(--accent);
-  }
+  .crumbs a,
   .crumbs li[aria-current] {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
   }
+  .crumbs a {
+    color: var(--muted);
+  }
+  .crumbs a:hover {
+    color: var(--accent);
+  }
   .head {
     display: grid;
     gap: var(--space-5);
-    padding-block: var(--space-7);
-    border-bottom: 1px solid var(--hairline);
+    padding-block: var(--space-6) var(--space-7);
   }
   .eyebrow {
     color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
   }
   h1 {
-    font-size: var(--step-5);
-    font-weight: 450;
-    max-width: 18ch;
+    font-size: clamp(2.6rem, 1.4rem + 6.4vw, 7rem);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.035em;
+    max-width: 12ch;
   }
   .meta {
     display: flex;
@@ -166,6 +207,14 @@ const { project, other } = Astro.props;
   .meta dd {
     margin: 0;
     font-size: var(--step-1);
+    font-weight: 600;
+  }
+  .hero-art {
+    width: var(--container);
+    height: clamp(220px, 30vw, 400px);
+    margin-inline: auto;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
   }
   .block {
     display: grid;
@@ -174,74 +223,191 @@ const { project, other } = Astro.props;
     border-bottom: 1px solid var(--hairline);
   }
   .label {
-    font-family: var(--font-mono);
-    font-size: var(--step--1);
-    font-weight: 500;
     color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 600;
   }
   .lead {
     font-size: var(--step-2);
     font-family: var(--font-display);
-    line-height: 1.4;
-    max-width: 48ch;
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+    max-width: 40ch;
   }
-  .bullets li {
-    position: relative;
-    padding-left: 1.1rem;
-    margin-bottom: var(--space-3);
+  .scope {
+    display: grid;
+    gap: var(--space-3);
+  }
+  .scope li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    padding: var(--space-4) var(--space-5);
+    background: var(--surface);
+    border-radius: var(--radius);
+    font-size: var(--step-1);
+    line-height: 1.35;
+    max-width: 62ch;
+  }
+  .ic {
+    flex: none;
+    display: inline-flex;
+    padding: 0.6rem;
+    border-radius: 50%;
+    background: var(--tint);
+    color: var(--accent);
+  }
+  .note-text {
+    max-width: 62ch;
+    color: var(--muted);
+  }
+  .diagram {
+    padding: var(--space-5);
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+  }
+  @media (max-width: 639px) {
+    .diagram {
+      margin-inline: calc(-1 * var(--gutter));
+      padding: var(--space-4) 0;
+      border-radius: 0;
+    }
+    .diagram :global(.dg-caption) {
+      padding-inline: var(--gutter);
+    }
+  }
+  .textdesc {
+    max-width: 62ch;
+  }
+  .textdesc summary {
+    cursor: pointer;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    font-weight: 600;
+  }
+  .textdesc p {
+    color: var(--muted);
+  }
+  .conf {
+    display: flex;
+    gap: var(--space-3);
+    align-items: flex-start;
+    padding: var(--space-4) var(--space-5);
+    background: var(--tint);
+    border-left: 4px solid var(--accent);
+    border-radius: var(--radius);
+    color: var(--ink);
     max-width: 70ch;
   }
-  .bullets li::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 0.75em;
-    width: 6px;
-    height: 1px;
-    background: var(--muted);
-  }
-  .arch {
-    display: grid;
-    gap: var(--space-6);
-    align-items: center;
-  }
-  .arch p {
-    max-width: 60ch;
-    color: var(--muted);
+  .conf :global(svg) {
+    flex: none;
+    margin-top: 0.15rem;
+    color: var(--accent);
   }
   .tags {
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-2);
   }
+  .rail {
+    position: relative;
+    display: grid;
+    gap: var(--space-5);
+    padding-left: 52px;
+    max-width: 72ch;
+  }
+  .rail::before {
+    content: '';
+    position: absolute;
+    left: 14px;
+    top: 8px;
+    bottom: 8px;
+    width: 2px;
+    background: var(--ui);
+  }
+  .rail li {
+    position: relative;
+  }
+  .rail .n {
+    position: absolute;
+    left: -52px;
+    top: -2px;
+    width: 30px;
+    height: 30px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--on-accent);
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+  .rail li > span:last-child {
+    display: block;
+    padding-top: 3px;
+  }
   .note {
     margin-top: var(--space-7);
     padding: var(--space-5);
-    background: var(--surface);
-    border-left: 2px solid var(--accent);
+    background: var(--tint);
+    border-left: 4px solid var(--accent);
+    border-radius: var(--radius);
     display: grid;
     gap: var(--space-3);
+    max-width: 70ch;
   }
   .pager {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: var(--space-4);
+    display: grid;
+    gap: var(--space-5);
     margin-top: var(--space-7);
   }
-  .pager a {
+  .back {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
     min-height: 44px;
-    font-weight: 500;
+    font-weight: 600;
   }
-  .pager a:hover {
+  .back:hover {
     color: var(--accent);
   }
+  .next {
+    display: grid;
+    grid-template-columns: 1fr 140px;
+    align-items: stretch;
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    text-decoration: none;
+  }
+  .next:hover .nt {
+    color: var(--accent);
+  }
+  .nm {
+    display: grid;
+    gap: var(--space-2);
+    align-content: center;
+    padding: var(--space-5);
+  }
+  .nt {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .tease {
+    display: block;
+    min-height: 120px;
+  }
   @media (min-width: 900px) {
-    .arch {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    .next {
+      grid-template-columns: 1fr 260px;
     }
   }
 </style>

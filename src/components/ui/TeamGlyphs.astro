@@ -1,0 +1,30 @@
+<svg viewBox="0 0 300 52" width="300" height="52" aria-hidden="true" focusable="false" class="glyphs">
+  {
+    [0, 1, 2, 3, 4, 5].map((i) => (
+      <g transform={`translate(${i * 42} 0)`}>
+        <g class="person" style={`--i:${i}`}>
+          <circle cx="16" cy="13" r="8" fill="var(--accent)"></circle>
+          <path d="M2 48c0-11 6-20 14-20s14 9 14 20z" fill="var(--accent)"></path>
+        </g>
+      </g>
+    ))
+  }
+  <path d="M262 26h24M274 14v24" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"></path>
+</svg>
+
+<style>
+  .glyphs {
+    max-width: 100%;
+    height: auto;
+  }
+  :global(.reveal-ready) .person {
+    animation: person-in 0.6s var(--ease) both;
+    animation-delay: calc(var(--i) * 90ms + 0.3s);
+  }
+  @keyframes person-in {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+  }
+</style>

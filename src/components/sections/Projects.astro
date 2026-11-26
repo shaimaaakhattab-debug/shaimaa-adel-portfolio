@@ -2,64 +2,75 @@
 import { projects } from '../../data';
 import Section from '../ui/Section.astro';
 import SectionHeading from '../ui/SectionHeading.astro';
-import ArchDiagram from '../ui/ArchDiagram.astro';
+import ProjectArt from '../ui/ProjectArt.astro';
+import Tag from '../ui/Tag.astro';
 import Icon from '../ui/Icon.astro';
 ---
 
 <Section id="projects" headingId="projects-title">
-  <SectionHeading index="03" label="Projects" title="Featured projects" id="projects-title" />
-  <ul class="cards">
+  <SectionHeading index="03" label="projects" title="Selected projects" id="projects-title" />
+  <div class="rows">
     {
       projects.map((p, i) => (
-        <li class="card reveal">
-          <div class="text">
-            <p class="mono muted">{p.employer ?? 'Full-stack project'}</p>
+        <article class={`row reveal ${i % 2 ? 'flip' : ''}`}>
+          <div class="media">
+            <ProjectArt variant={p.diagram} />
+          </div>
+          <div class="body">
+            <p class="mono kind">{String(i + 1).padStart(2, '0')} / Case study</p>
             <h3>
-              <a href={`/projects/${p.slug}/`} class="stretch">
-                {p.title}
-              </a>
+              <a class="stretch" href={`/projects/${p.slug}/`}>{p.title}</a>
             </h3>
-            <p class="role mono">{p.role}</p>
-            <p class="summary">{p.summary}</p>
-            <p class="more">
-              Read the case study <Icon name="arrow" size={16} />
-            </p>
+            <p class="sum">{p.summary}</p>
+            <ul class="chips">
+              {p.technologies.slice(0, 4).map((t) => <li><Tag>{t}</Tag></li>)}
+            </ul>
+            <span class="btn btn--secondary go" aria-hidden="true">
+              Read case study <Icon name="arrow" size={16} />
+            </span>
           </div>
-          <div class="diagram">
-            <ArchDiagram kind={p.diagram} label={p.diagramLabel} uid={`card-${i}`} />
-          </div>
-        </li>
+        </article>
       ))
     }
-  </ul>
+  </div>
 </Section>
 
 <style>
-  .cards {
+  .rows {
     display: grid;
-    gap: var(--space-6);
+    gap: var(--space-7);
   }
-  .card {
+  .row {
     position: relative;
     display: grid;
-    gap: var(--space-6);
-    padding: var(--space-6);
     background: var(--surface);
-    border: 1px solid var(--hairline);
-    border-radius: var(--radius);
-    transition: border-color 0.2s ease;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transition:
+      transform 0.4s var(--ease),
+      box-shadow 0.4s var(--ease);
   }
-  .card:hover,
-  .card:focus-within {
-    border-color: var(--accent);
+  .row:hover {
+    box-shadow: 0 24px 48px -24px var(--shadow);
   }
-  .text {
+  .media {
+    min-height: 220px;
+    overflow: hidden;
+  }
+  .body {
     display: grid;
-    gap: var(--space-3);
-    align-content: start;
+    gap: var(--space-4);
+    align-content: center;
+    justify-items: start;
+    padding: var(--space-5);
+  }
+  .kind {
+    color: var(--accent);
   }
   h3 {
     font-size: var(--step-3);
+    letter-spacing: -0.03em;
+    max-width: 16ch;
   }
   .stretch {
     text-decoration: none;
@@ -69,27 +80,38 @@ import Icon from '../ui/Icon.astro';
     position: absolute;
     inset: 0;
   }
-  .role {
-    color: var(--accent);
+  .row:focus-within {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
   }
-  .summary {
-    color: var(--muted);
+  .stretch:focus-visible {
+    outline: none;
+  }
+  .sum {
     max-width: 52ch;
+    color: var(--muted);
   }
-  .more {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    margin-top: var(--space-3);
-    font-weight: 500;
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
   }
-  .diagram {
-    align-self: center;
+  .row:hover .go {
+    background: var(--ink);
+    color: var(--bg);
   }
   @media (min-width: 900px) {
-    .card {
-      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-      align-items: center;
+    .row {
+      grid-template-columns: 7fr 5fr;
+    }
+    .row.flip {
+      grid-template-columns: 5fr 7fr;
+    }
+    .row.flip .media {
+      order: 2;
+    }
+    .body {
+      padding: var(--space-7);
     }
   }
 </style>

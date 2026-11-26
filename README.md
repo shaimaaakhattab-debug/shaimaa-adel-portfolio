@@ -1,6 +1,6 @@
 # Shaimaa Adel Portfolio
 
-Static portfolio built with Astro and TypeScript. Design direction: "Quiet Precision" (flat colours, Fraunces / Inter / JetBrains Mono self-hosted, light and dark themes).
+Static portfolio built with Astro and TypeScript. Design direction: "Trace" (the site drawn as a distributed trace: animated SVG topology, trace spine, experience waterfall; Bricolage Grotesque / Inter / JetBrains Mono self-hosted; light "Paper" and dark "Night Ops" themes). Checks: `npm test`, `npm run build`, `npm run qa` (Playwright QA on port 4330, screenshots in `.review/redesign-screenshots/`).
 
 ## Run locally
 
