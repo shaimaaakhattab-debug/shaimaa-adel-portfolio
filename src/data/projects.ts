@@ -13,12 +13,12 @@ export const projects: Project[] = [
       'An enterprise-grade insurance platform serving Lloyd\u2019s London Market, delivered by DXC Technology Egypt in a high-demand, regulated industry. The platform covers policy management, claims processing, premium payments, and a customer self-service portal.',
     scope: [
       'Policy management, claims processing, and premium payment workflows exposed through RESTful APIs.',
-      'A customer self-service portal backed by the same platform services.',
+      'A customer self-service portal.',
       'Core platform services that deploy independently, isolate faults, and scale horizontally.',
       'Asynchronous workflows and notification pipelines driven by events.',
     ],
     architectureNote:
-      'A high-level view of the approach: a microservices architecture on AWS, where clients call an API Gateway that fronts ASP.NET Core and Lambda services. Services communicate asynchronously through SQS and SNS, and persist data in DynamoDB, ElastiCache, and SQL Server. The diagram is generic and intentionally leaves out internal detail.',
+      'A high-level view of the approach: a microservices architecture with RESTful APIs built on ASP.NET Core, and cloud-native, serverless services on AWS using Lambda and API Gateway. SQS and SNS drive event-driven, asynchronous workflows and notification pipelines, with data in DynamoDB, ElastiCache, and SQL Server. The diagram is generic and intentionally leaves out internal detail.',
     diagram: 'lloyds',
     diagramLabel:
       'Generic architecture diagram: client, API Gateway, ASP.NET Core and Lambda services, SQS and SNS messaging, and data stores (DynamoDB, ElastiCache, SQL Server).',
