@@ -15,11 +15,10 @@ import { leadership } from '../src/data/leadership.ts';
 import { education, languages } from '../src/data/education.ts';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const shots = join(root, '.review', 'redesign-screenshots');
+const shots = join(root, '.review', 'polish-screenshots');
 mkdirSync(shots, { recursive: true });
 const PORT = 4330;
 const base = process.env.BASE_URL || `http://localhost:${PORT}`;
-const SHOTS_ONLY = process.env.SHOTS_ONLY === '1';
 
 const pages = [
   { key: 'home', url: '/' },
@@ -112,36 +111,7 @@ try {
     return { ctx, page, errors, failed };
   };
 
-  // ---------- Screenshots ----------
-  for (const p of pages) {
-    for (const w of [1440, 390]) {
-      for (const theme of ['light', 'dark']) {
-        const { ctx, page } = await open(p.url, { theme, w, h: w === 1440 ? 900 : 844 });
-        await page.evaluate(async () => {
-          document.querySelectorAll('.reveal').forEach((e) => e.classList.add('is-visible'));
-          for (let y = 0; y < document.body.scrollHeight; y += 600) {
-            window.scrollTo(0, y);
-            await new Promise((r) => setTimeout(r, 80));
-          }
-          window.scrollTo(0, 0);
-        });
-        await page.waitForTimeout(2500);
-        await page.screenshot({ path: join(shots, `${p.key}-${w}-${theme}.png`), fullPage: true });
-        if (p.key === 'home') await page.screenshot({ path: join(shots, `${p.key}-${w}-${theme}-fold.png`) });
-        await ctx.close();
-      }
-    }
-  }
-  for (const theme of ['light', 'dark']) {
-    const { ctx, page } = await open('/', { theme, w: 390, h: 844 });
-    await page.click('[data-menu-btn]');
-    await page.waitForTimeout(300);
-    await page.screenshot({ path: join(shots, `home-390-menu-open-${theme}.png`) });
-    await ctx.close();
-  }
-  console.log('screenshots written to', shots);
-
-  if (!SHOTS_ONLY) {
+  {
     // ---------- Overflow, console, failed requests ----------
     for (const p of pages) {
       for (const w of [320, 390, 768, 1024, 1440]) {
