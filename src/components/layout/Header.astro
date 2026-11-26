@@ -1,0 +1,140 @@
+---
+import Monogram from '../ui/Monogram.astro';
+import ThemeToggle from './ThemeToggle.astro';
+import MobileNav from './MobileNav.astro';
+import { SITE_NAME } from '../../config/site';
+
+interface Props {
+  home?: boolean;
+}
+const { home = false } = Astro.props;
+const base = home ? '' : '/';
+const links = [
+  { href: `${base}#about`, label: 'About' },
+  { href: `${base}#experience`, label: 'Experience' },
+  { href: `${base}#projects`, label: 'Projects' },
+  { href: `${base}#skills`, label: 'Skills' },
+  { href: `${base}#leadership`, label: 'Leadership' },
+  { href: `${base}#education`, label: 'Education' },
+  { href: `${base}#contact`, label: 'Contact' },
+];
+---
+
+<header class="site-header" data-site-header>
+  <div class="container bar">
+    <a class="brand" href={home ? '#top' : '/'} aria-label={`${SITE_NAME}, home`}>
+      <Monogram size={32} />
+      <span class="brand-name">{SITE_NAME}</span>
+    </a>
+    <nav class="primary" aria-label="Primary">
+      <ul>
+        {
+          links.map((l) => (
+            <li>
+              <a href={l.href} data-nav-link>
+                {l.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    <div class="actions">
+      <ThemeToggle />
+      <MobileNav links={links} />
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--bg);
+    border-bottom: 1px solid var(--hairline);
+  }
+  .bar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    height: var(--header-h);
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 44px;
+    text-decoration: none;
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 500;
+  }
+  .primary {
+    display: none;
+    margin-left: auto;
+  }
+  .primary ul {
+    display: flex;
+    gap: var(--space-1);
+  }
+  .primary a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: 0.7rem;
+    font-size: 0.9rem;
+    text-decoration: none;
+    color: var(--muted);
+    transition: color 0.2s ease;
+  }
+  .primary a:hover,
+  .primary a[aria-current='true'] {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-underline-offset: 0.5em;
+    text-decoration-thickness: 2px;
+  }
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+  @media (min-width: 1000px) {
+    .primary {
+      display: block;
+    }
+  }
+  @media (max-width: 359px) {
+    .brand-name {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-nav-link]'));
+  const ids = ['about', 'experience', 'projects', 'skills', 'leadership', 'education', 'contact'];
+  const sections = ids.map((id) => document.getElementById(id)).filter((el): el is HTMLElement => Boolean(el));
+  if (sections.length && 'IntersectionObserver' in window) {
+    const setCurrent = (id: string | null) => {
+      links.forEach((a) => {
+        const target = a.getAttribute('href')?.split('#')[1];
+        if (id && target === id) a.setAttribute('aria-current', 'true');
+        else a.removeAttribute('aria-current');
+      });
+    };
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) setCurrent(e.target.id);
+        }
+      },
+      { rootMargin: '-45% 0px -50% 0px', threshold: 0 },
+    );
+    sections.forEach((s) => io.observe(s));
+  }
+</script>

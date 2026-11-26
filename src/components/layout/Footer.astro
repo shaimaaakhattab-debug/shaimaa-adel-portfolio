@@ -1,0 +1,113 @@
+---
+import { SITE_NAME, socials } from '../../config/site';
+import { profile } from '../../data';
+import Icon from '../ui/Icon.astro';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container inner">
+    <div class="who">
+      <p class="name">{SITE_NAME}</p>
+      <p class="muted small">{profile.location}</p>
+    </div>
+    <ul class="links">
+      {
+        socials.linkedin && (
+          <li>
+            <a href={socials.linkedin} target="_blank" rel="noopener noreferrer">
+              <Icon name="linkedin" size={16} /> LinkedIn
+            </a>
+          </li>
+        )
+      }
+      {
+        socials.github && (
+          <li>
+            <a href={socials.github} target="_blank" rel="noopener noreferrer">
+              <Icon name="github" size={16} /> GitHub
+            </a>
+          </li>
+        )
+      }
+      {
+        socials.email && (
+          <li>
+            <a href={`mailto:${socials.email}`}>
+              <Icon name="mail" size={16} /> Email
+            </a>
+          </li>
+        )
+      }
+      {
+        socials.phone && (
+          <li>
+            <a href={`tel:${socials.phoneTel}`}>
+              <Icon name="phone" size={16} /> {socials.phone}
+            </a>
+          </li>
+        )
+      }
+    </ul>
+    <div class="end">
+      <p class="muted small">&copy; {year} {SITE_NAME}</p>
+      <a class="top" href="#top">Back to top <Icon name="arrow-up" size={16} /></a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--hairline);
+    padding-block: var(--space-7);
+  }
+  .inner {
+    display: grid;
+    gap: var(--space-5);
+    align-items: center;
+  }
+  .name {
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+  }
+  .small {
+    font-size: var(--step--1);
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-5);
+  }
+  .links a,
+  .top {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    text-decoration: none;
+    font-size: 0.95rem;
+  }
+  .links a:hover,
+  .top:hover {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+  .end {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+  @media (min-width: 800px) {
+    .inner {
+      grid-template-columns: 1fr auto auto;
+      gap: var(--space-7);
+    }
+    .end {
+      justify-content: flex-end;
+      gap: var(--space-6);
+    }
+  }
+</style>

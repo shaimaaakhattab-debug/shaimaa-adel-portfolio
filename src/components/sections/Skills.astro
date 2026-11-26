@@ -1,0 +1,73 @@
+---
+import { skills } from '../../data';
+import Section from '../ui/Section.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+---
+
+<Section id="skills" headingId="skills-title">
+  <SectionHeading index="04" label="Skills" title="Technical skills" id="skills-title" />
+  <div class="groups">
+    {
+      skills.map((g) => (
+        <div class={`group reveal ${g.extra ? 'extra' : ''}`}>
+          <h3 class="mono">{g.title}</h3>
+          <ul>
+            {g.items.map((item) => (
+              <li class={item === 'ABP Framework' ? 'low' : ''}>{item}</li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+</Section>
+
+<style>
+  .groups {
+    display: grid;
+    gap: var(--space-6) var(--space-7);
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .group {
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--hairline-strong);
+  }
+  .group h3 {
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    font-weight: 500;
+    color: var(--accent);
+    margin-bottom: var(--space-4);
+  }
+  .group ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-4);
+  }
+  .group li {
+    font-size: var(--step-0);
+  }
+  .group li:not(:last-child)::after {
+    content: '/';
+    margin-left: var(--space-4);
+    color: var(--muted);
+    opacity: 0.6;
+  }
+  .extra li {
+    font-size: 0.95rem;
+    color: var(--muted);
+  }
+  li.low {
+    color: var(--muted);
+  }
+  @media (min-width: 700px) {
+    .groups {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 1000px) {
+    .groups {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>

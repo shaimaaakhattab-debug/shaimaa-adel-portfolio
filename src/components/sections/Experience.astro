@@ -1,0 +1,162 @@
+---
+import { experience } from '../../data';
+import Section from '../ui/Section.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import Tag from '../ui/Tag.astro';
+---
+
+<Section id="experience" headingId="experience-title">
+  <SectionHeading index="02" label="Experience" title="Where I have worked" id="experience-title" />
+  <ol class="timeline">
+    {
+      experience.map((job) => (
+        <li class={`job reveal ${job.featured ? 'featured' : 'compact'}`}>
+          <div class="when mono muted">
+            {job.start} &ndash; {job.end}
+          </div>
+          <div class="what">
+            <h3>{job.role}</h3>
+            <p class="company">
+              {job.company} <span class="muted">&middot; {job.location}</span>
+            </p>
+            {job.featured ? (
+              <>
+                <p class="highlight">
+                  Enterprise insurance platform work for the Lloyd&rsquo;s London Market.{' '}
+                  <a href="/projects/lloyds-london-market/">Read the case study</a>
+                </p>
+                <div class="groups">
+                  {job.groups.map((g) => (
+                    <div class="group">
+                      <h4 class="mono">{g.title}</h4>
+                      <ul>
+                        {g.points.map((p) => (
+                          <li>{p}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              </>
+            ) : (
+              <ul class="points">
+                {job.groups.flatMap((g) => g.points).map((p) => <li>{p}</li>)}
+              </ul>
+            )}
+            <ul class="env" aria-label={`${job.company} environment`}>
+              {job.environment.map((e) => (
+                <li>
+                  <Tag>{e}</Tag>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+</Section>
+
+<style>
+  .timeline {
+    position: relative;
+    display: grid;
+    gap: var(--space-8);
+    padding-left: var(--space-5);
+    border-left: 1px solid var(--hairline-strong);
+  }
+  .job {
+    position: relative;
+    display: grid;
+    gap: var(--space-3);
+  }
+  .job::before {
+    content: '';
+    position: absolute;
+    left: calc(var(--space-5) * -1 - 5px);
+    top: 0.5rem;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 1.5px solid var(--muted);
+  }
+  .job.featured::before {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+  .when {
+    padding-top: 0.2rem;
+  }
+  h3 {
+    font-size: var(--step-3);
+  }
+  .compact h3 {
+    font-size: var(--step-2);
+  }
+  .company {
+    font-size: var(--step-1);
+    margin-top: var(--space-2);
+  }
+  .highlight {
+    margin-top: var(--space-5);
+    padding: var(--space-4) var(--space-5);
+    background: var(--surface);
+    border-left: 2px solid var(--accent);
+  }
+  .highlight a {
+    color: var(--accent);
+    white-space: nowrap;
+  }
+  .groups {
+    display: grid;
+    gap: var(--space-6);
+    margin-top: var(--space-6);
+  }
+  .group h4 {
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    font-weight: 500;
+    color: var(--accent);
+    margin-bottom: var(--space-3);
+  }
+  .group li,
+  .points li {
+    position: relative;
+    padding-left: 1.1rem;
+    margin-bottom: var(--space-3);
+    max-width: 70ch;
+  }
+  .group li::before,
+  .points li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.75em;
+    width: 6px;
+    height: 1px;
+    background: var(--muted);
+  }
+  .points {
+    margin-top: var(--space-4);
+    color: var(--muted);
+  }
+  .env {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-top: var(--space-5);
+  }
+  @media (min-width: 900px) {
+    .timeline {
+      padding-left: var(--space-7);
+    }
+    .job {
+      grid-template-columns: 9rem minmax(0, 1fr);
+      gap: var(--space-6);
+    }
+    .job::before {
+      left: calc(var(--space-7) * -1 - 5px);
+    }
+  }
+</style>

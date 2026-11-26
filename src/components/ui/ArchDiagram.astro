@@ -1,0 +1,125 @@
+---
+import type { DiagramKind } from '../../data';
+
+interface Props {
+  kind: DiagramKind;
+  label: string;
+  uid: string;
+}
+const { kind, label, uid } = Astro.props;
+const arrow = `arr-${uid}`;
+const titleId = `t-${uid}`;
+---
+
+<figure class="arch">
+  <svg viewBox="0 0 360 330" role="img" aria-labelledby={titleId} focusable="false">
+    <title id={titleId}>{label}</title>
+    <defs>
+      <marker id={arrow} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M1 1L8 5L1 9" fill="none" stroke="currentColor" stroke-width="1.4"></path>
+      </marker>
+    </defs>
+
+    {
+      kind === 'lloyds' && (
+        <g>
+          <g class="lines">
+            <path d="M180 46V66" marker-end={`url(#${arrow})`}></path>
+            <path d="M180 102V118" marker-end={`url(#${arrow})`}></path>
+            <path d="M100 166V186" marker-end={`url(#${arrow})`}></path>
+            <path d="M260 166V186" marker-end={`url(#${arrow})`}></path>
+            <path d="M180 222V242" marker-end={`url(#${arrow})`}></path>
+          </g>
+          <g class="box">
+            <rect x="110" y="10" width="140" height="36" rx="4"></rect>
+            <rect x="90" y="66" width="180" height="36" rx="4" class="accent"></rect>
+            <rect x="20" y="122" width="150" height="44" rx="4"></rect>
+            <rect x="190" y="122" width="150" height="44" rx="4"></rect>
+            <rect x="60" y="186" width="240" height="36" rx="4" class="accent"></rect>
+            <rect x="16" y="246" width="100" height="44" rx="4"></rect>
+            <rect x="130" y="246" width="100" height="44" rx="4"></rect>
+            <rect x="244" y="246" width="100" height="44" rx="4"></rect>
+          </g>
+          <g class="txt" text-anchor="middle">
+            <text x="180" y="33">Client</text>
+            <text x="180" y="89">API Gateway</text>
+            <text x="95" y="148">ASP.NET Core</text>
+            <text x="95" y="162" class="sub">services</text>
+            <text x="265" y="148">AWS Lambda</text>
+            <text x="265" y="162" class="sub">services</text>
+            <text x="180" y="209">SQS / SNS events</text>
+            <text x="66" y="272">DynamoDB</text>
+            <text x="180" y="272">ElastiCache</text>
+            <text x="294" y="272">SQL Server</text>
+          </g>
+          <text x="180" y="316" text-anchor="middle" class="sub">Generic, high-level view</text>
+        </g>
+      )
+    }
+
+    {
+      kind === 'networking' && (
+        <g>
+          <g class="lines">
+            <path d="M120 46V90" marker-end={`url(#${arrow})`}></path>
+            <path d="M240 46V90" marker-end={`url(#${arrow})`}></path>
+            <path d="M120 140V190" marker-end={`url(#${arrow})`}></path>
+            <path d="M200 115H160" class="dash" marker-end={`url(#${arrow})`} marker-start={`url(#${arrow})`}></path>
+          </g>
+          <g class="box">
+            <rect x="110" y="10" width="140" height="36" rx="4"></rect>
+            <rect x="30" y="90" width="130" height="50" rx="4" class="accent"></rect>
+            <rect x="200" y="90" width="130" height="50" rx="4" class="accent"></rect>
+            <rect x="50" y="190" width="140" height="40" rx="4"></rect>
+          </g>
+          <g class="txt" text-anchor="middle">
+            <text x="180" y="33">Angular client</text>
+            <text x="95" y="112">ASP.NET Core</text>
+            <text x="95" y="127" class="sub">REST API</text>
+            <text x="265" y="112">SignalR</text>
+            <text x="265" y="127" class="sub">real-time layer</text>
+            <text x="120" y="215">Data store</text>
+          </g>
+          <text x="180" y="316" text-anchor="middle" class="sub">Generic, high-level view</text>
+        </g>
+      )
+    }
+  </svg>
+</figure>
+
+<style>
+  .arch {
+    margin: 0;
+    color: var(--muted);
+  }
+  svg {
+    width: 100%;
+    height: auto;
+    max-width: 360px;
+    margin-inline: auto;
+  }
+  .lines path,
+  .box rect {
+    fill: none;
+    stroke: var(--border-ui);
+    stroke-width: 1.25;
+  }
+  .lines path {
+    stroke: var(--muted);
+  }
+  .box rect.accent {
+    stroke: var(--accent);
+  }
+  .dash {
+    stroke-dasharray: 3 3;
+  }
+  text {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    fill: var(--ink);
+  }
+  text.sub {
+    font-size: 10.5px;
+    fill: var(--muted);
+  }
+</style>

@@ -1,0 +1,95 @@
+---
+import { projects } from '../../data';
+import Section from '../ui/Section.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import ArchDiagram from '../ui/ArchDiagram.astro';
+import Icon from '../ui/Icon.astro';
+---
+
+<Section id="projects" headingId="projects-title">
+  <SectionHeading index="03" label="Projects" title="Featured projects" id="projects-title" />
+  <ul class="cards">
+    {
+      projects.map((p, i) => (
+        <li class="card reveal">
+          <div class="text">
+            <p class="mono muted">{p.employer ?? 'Full-stack project'}</p>
+            <h3>
+              <a href={`/projects/${p.slug}/`} class="stretch">
+                {p.title}
+              </a>
+            </h3>
+            <p class="role mono">{p.role}</p>
+            <p class="summary">{p.summary}</p>
+            <p class="more">
+              Read the case study <Icon name="arrow" size={16} />
+            </p>
+          </div>
+          <div class="diagram">
+            <ArchDiagram kind={p.diagram} label={p.diagramLabel} uid={`card-${i}`} />
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+</Section>
+
+<style>
+  .cards {
+    display: grid;
+    gap: var(--space-6);
+  }
+  .card {
+    position: relative;
+    display: grid;
+    gap: var(--space-6);
+    padding: var(--space-6);
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius);
+    transition: border-color 0.2s ease;
+  }
+  .card:hover,
+  .card:focus-within {
+    border-color: var(--accent);
+  }
+  .text {
+    display: grid;
+    gap: var(--space-3);
+    align-content: start;
+  }
+  h3 {
+    font-size: var(--step-3);
+  }
+  .stretch {
+    text-decoration: none;
+  }
+  .stretch::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  .role {
+    color: var(--accent);
+  }
+  .summary {
+    color: var(--muted);
+    max-width: 52ch;
+  }
+  .more {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: var(--space-3);
+    font-weight: 500;
+  }
+  .diagram {
+    align-self: center;
+  }
+  @media (min-width: 900px) {
+    .card {
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      align-items: center;
+    }
+  }
+</style>

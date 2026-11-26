@@ -1,0 +1,59 @@
+---
+import { profile } from '../../data';
+import Section from '../ui/Section.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+---
+
+<Section id="about" headingId="about-title">
+  <SectionHeading index="01" label="About" title="Engineering background" id="about-title" />
+  <div class="grid-12 body">
+    <div class="text reveal">
+      <p>{profile.summary}</p>
+      <p class="muted">{profile.background}</p>
+    </div>
+    <div class="strengths reveal">
+      <h3 class="mono muted">Technical strengths</h3>
+      <ul>
+        {profile.strengths.map((s) => <li>{s}</li>)}
+      </ul>
+    </div>
+  </div>
+</Section>
+
+<style>
+  .body {
+    row-gap: var(--space-7);
+  }
+  .text {
+    grid-column: 1 / -1;
+    display: grid;
+    gap: var(--space-5);
+    font-size: var(--step-1);
+    line-height: 1.65;
+    max-width: 62ch;
+  }
+  .strengths {
+    grid-column: 1 / -1;
+  }
+  .strengths h3 {
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    font-weight: 400;
+    margin-bottom: var(--space-4);
+  }
+  .strengths li {
+    padding-block: var(--space-3);
+    border-top: 1px solid var(--hairline);
+  }
+  .strengths li:last-child {
+    border-bottom: 1px solid var(--hairline);
+  }
+  @media (min-width: 900px) {
+    .text {
+      grid-column: 1 / 8;
+    }
+    .strengths {
+      grid-column: 9 / -1;
+    }
+  }
+</style>

@@ -1,0 +1,69 @@
+/* Design tokens: Quiet Precision. Flat colors only, no gradients. */
+:root {
+  color-scheme: light;
+
+  /* Light theme */
+  --bg: #faf8f5;
+  --surface: #f2efea;
+  --ink: #14151a;
+  --muted: #565a66;
+  --accent: #2f5d7c;
+  --accent-ink: #faf8f5;
+  --border-ui: #8a8d96;
+  --hairline: color-mix(in srgb, var(--ink) 14%, transparent);
+  --hairline-strong: color-mix(in srgb, var(--ink) 28%, transparent);
+  --focus-ring: var(--accent);
+
+  /* Type */
+  --font-display: 'Fraunces', 'Fraunces Fallback', Georgia, 'Times New Roman', serif;
+  --font-body: 'Inter', 'Inter Fallback', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', 'JetBrains Mono Fallback', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+
+  --step--1: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem);
+  --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+  --step-1: clamp(1.15rem, 1.08rem + 0.35vw, 1.3rem);
+  --step-2: clamp(1.35rem, 1.2rem + 0.75vw, 1.7rem);
+  --step-3: clamp(1.7rem, 1.4rem + 1.5vw, 2.4rem);
+  --step-4: clamp(2.1rem, 1.6rem + 2.5vw, 3.4rem);
+  --step-5: clamp(2.6rem, 1.8rem + 4vw, 4.6rem);
+
+  /* Space */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --space-9: clamp(4.5rem, 3rem + 6vw, 8rem);
+
+  --container: 1120px;
+  --gutter: clamp(1.25rem, 0.5rem + 3vw, 2rem);
+  --radius: 6px;
+  --header-h: 4.25rem;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0e0f13;
+  --surface: #16181e;
+  --ink: #ece9e3;
+  --muted: #a3a6b0;
+  --accent: #8fb4d6;
+  --accent-ink: #0e0f13;
+  --border-ui: #6b6f7a;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --bg: #0e0f13;
+    --surface: #16181e;
+    --ink: #ece9e3;
+    --muted: #a3a6b0;
+    --accent: #8fb4d6;
+    --accent-ink: #0e0f13;
+    --border-ui: #6b6f7a;
+  }
+}

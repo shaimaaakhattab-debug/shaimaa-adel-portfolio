@@ -1,0 +1,247 @@
+---
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArchDiagram from '../../components/ui/ArchDiagram.astro';
+import Tag from '../../components/ui/Tag.astro';
+import Icon from '../../components/ui/Icon.astro';
+import { projects } from '../../data';
+import type { Project } from '../../data';
+import { articleJsonLd, breadcrumbJsonLd } from '../../utils/jsonld';
+
+export const getStaticPaths = (() => {
+  return projects.map((project, i) => ({
+    params: { slug: project.slug },
+    props: { project, other: projects[(i + 1) % projects.length] },
+  }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  project: Project;
+  other: Project;
+}
+const { project, other } = Astro.props;
+---
+
+<BaseLayout
+  title={`${project.title}: case study`}
+  description={project.metaDescription}
+  ogType="article"
+  jsonLd={[breadcrumbJsonLd(project), articleJsonLd(project)]}
+>
+  <article class="case" aria-labelledby="case-title">
+    <div class="container">
+      <nav class="crumbs mono" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li><a href="/#projects">Projects</a></li>
+          <li aria-current="page">{project.shortTitle}</li>
+        </ol>
+      </nav>
+
+      <header class="head">
+        <p class="mono eyebrow">Case study</p>
+        <h1 id="case-title">{project.title}</h1>
+        <dl class="meta">
+          <div>
+            <dt class="mono muted">Role</dt>
+            <dd>{project.role}</dd>
+          </div>
+          {
+            project.employer && (
+              <div>
+                <dt class="mono muted">Employer</dt>
+                <dd>{project.employer}</dd>
+              </div>
+            )
+          }
+        </dl>
+      </header>
+
+      <section class="block" aria-labelledby="ctx">
+        <h2 id="ctx" class="mono label">Context</h2>
+        <p class="lead">{project.context}</p>
+      </section>
+
+      <section class="block" aria-labelledby="scope">
+        <h2 id="scope" class="mono label">Problem and scope</h2>
+        <ul class="bullets">
+          {project.scope.map((s) => <li>{s}</li>)}
+        </ul>
+      </section>
+
+      <section class="block" aria-labelledby="arch">
+        <h2 id="arch" class="mono label">Architecture</h2>
+        <div class="arch">
+          <p>{project.architectureNote}</p>
+          <ArchDiagram kind={project.diagram} label={project.diagramLabel} uid="case" />
+        </div>
+      </section>
+
+      <section class="block" aria-labelledby="tech">
+        <h2 id="tech" class="mono label">Technologies</h2>
+        <ul class="tags">
+          {
+            project.technologies.map((t) => (
+              <li>
+                <Tag>{t}</Tag>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <section class="block" aria-labelledby="contrib">
+        <h2 id="contrib" class="mono label">My contribution</h2>
+        <ul class="bullets">
+          {project.contribution.map((c) => <li>{c}</li>)}
+        </ul>
+      </section>
+
+      {
+        project.confidentialityNote && (
+          <aside class="note" aria-labelledby="conf">
+            <h2 id="conf" class="mono label">Confidentiality note</h2>
+            <p>{project.confidentialityNote}</p>
+          </aside>
+        )
+      }
+
+      <nav class="pager" aria-label="Case studies">
+        <a href="/#projects"><Icon name="arrow-left" size={16} /> Back to projects</a>
+        <a href={`/projects/${other.slug}/`}>Next: {other.shortTitle} <Icon name="arrow" size={16} /></a>
+      </nav>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .case {
+    padding-block: var(--space-7) var(--space-9);
+  }
+  .crumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    font-size: var(--step--1);
+  }
+  .crumbs li:not(:last-child)::after {
+    content: '/';
+    margin-left: var(--space-2);
+    color: var(--muted);
+  }
+  .crumbs a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--muted);
+  }
+  .crumbs a:hover {
+    color: var(--accent);
+  }
+  .crumbs li[aria-current] {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .head {
+    display: grid;
+    gap: var(--space-5);
+    padding-block: var(--space-7);
+    border-bottom: 1px solid var(--hairline);
+  }
+  .eyebrow {
+    color: var(--accent);
+  }
+  h1 {
+    font-size: var(--step-5);
+    font-weight: 450;
+    max-width: 18ch;
+  }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4) var(--space-7);
+    margin: 0;
+  }
+  .meta dd {
+    margin: 0;
+    font-size: var(--step-1);
+  }
+  .block {
+    display: grid;
+    gap: var(--space-5);
+    padding-block: var(--space-7);
+    border-bottom: 1px solid var(--hairline);
+  }
+  .label {
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    font-weight: 500;
+    color: var(--accent);
+  }
+  .lead {
+    font-size: var(--step-2);
+    font-family: var(--font-display);
+    line-height: 1.4;
+    max-width: 48ch;
+  }
+  .bullets li {
+    position: relative;
+    padding-left: 1.1rem;
+    margin-bottom: var(--space-3);
+    max-width: 70ch;
+  }
+  .bullets li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.75em;
+    width: 6px;
+    height: 1px;
+    background: var(--muted);
+  }
+  .arch {
+    display: grid;
+    gap: var(--space-6);
+    align-items: center;
+  }
+  .arch p {
+    max-width: 60ch;
+    color: var(--muted);
+  }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+  .note {
+    margin-top: var(--space-7);
+    padding: var(--space-5);
+    background: var(--surface);
+    border-left: 2px solid var(--accent);
+    display: grid;
+    gap: var(--space-3);
+  }
+  .pager {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-4);
+    margin-top: var(--space-7);
+  }
+  .pager a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    font-weight: 500;
+  }
+  .pager a:hover {
+    color: var(--accent);
+  }
+  @media (min-width: 900px) {
+    .arch {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+  }
+</style>

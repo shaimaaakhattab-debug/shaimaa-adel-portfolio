@@ -1,0 +1,45 @@
+---
+import { leadership } from '../../data';
+import Section from '../ui/Section.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+---
+
+<Section id="leadership" headingId="leadership-title">
+  <SectionHeading index="05" label="Leadership" title="Leading engineering teams" id="leadership-title" />
+  <ol class="list">
+    {
+      leadership.map((l, i) => (
+        <li class="item reveal">
+          <span class="num mono muted">{String(i + 1).padStart(2, '0')}</span>
+          <h3>{l.title}</h3>
+          <p class="muted">{l.text}</p>
+        </li>
+      ))
+    }
+  </ol>
+</Section>
+
+<style>
+  .list {
+    display: grid;
+    border-top: 1px solid var(--hairline-strong);
+  }
+  .item {
+    display: grid;
+    gap: var(--space-2) var(--space-5);
+    padding-block: var(--space-5);
+    border-bottom: 1px solid var(--hairline);
+  }
+  h3 {
+    font-size: var(--step-2);
+  }
+  .item p {
+    max-width: 60ch;
+  }
+  @media (min-width: 900px) {
+    .item {
+      grid-template-columns: 3rem minmax(0, 1fr) minmax(0, 1.4fr);
+      align-items: baseline;
+    }
+  }
+</style>

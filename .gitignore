@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.astro/
+.review/
+*.log
+.env
+.env.*
+.DS_Store
+c?.txt
+d?.txt
+v?.txt
+done.txt

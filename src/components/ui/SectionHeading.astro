@@ -1,0 +1,30 @@
+---
+interface Props {
+  index: string;
+  label: string;
+  title: string;
+  id: string;
+}
+const { index, label, title, id } = Astro.props;
+---
+
+<header class="section-heading reveal">
+  <p class="mono muted index">{index} / {label}</p>
+  <h2 id={id} set:html={title} />
+</header>
+
+<style>
+  .section-heading {
+    margin-bottom: var(--space-7);
+    display: grid;
+    gap: var(--space-3);
+  }
+  .index {
+    color: var(--accent);
+    text-transform: none;
+  }
+  h2 {
+    font-size: var(--step-4);
+    max-width: 22ch;
+  }
+</style>

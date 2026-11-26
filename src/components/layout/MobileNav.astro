@@ -1,0 +1,133 @@
+---
+import Icon from '../ui/Icon.astro';
+
+interface Props {
+  links: { href: string; label: string }[];
+}
+const { links } = Astro.props;
+---
+
+<div class="mobile-nav" data-mobile-nav>
+  <button
+    type="button"
+    class="menu-btn"
+    aria-expanded="false"
+    aria-controls="mobile-menu"
+    aria-label="Menu"
+    data-menu-btn
+  >
+    <span class="i-open"><Icon name="menu" /></span>
+    <span class="i-close"><Icon name="close" /></span>
+  </button>
+  <nav id="mobile-menu" class="panel" aria-label="Mobile" data-menu-panel>
+    <ul>
+      {
+        links.map((l) => (
+          <li>
+            <a href={l.href} data-nav-link>
+              {l.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+</div>
+
+<style>
+  .menu-btn {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--hairline-strong);
+    border-radius: var(--radius);
+    background: transparent;
+    cursor: pointer;
+  }
+  :global(.js) .menu-btn {
+    display: inline-flex;
+  }
+  .i-close {
+    display: none;
+    line-height: 0;
+  }
+  .i-open {
+    line-height: 0;
+  }
+  .menu-btn[aria-expanded='true'] .i-open {
+    display: none;
+  }
+  .menu-btn[aria-expanded='true'] .i-close {
+    display: inline-flex;
+  }
+  .panel {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    background: var(--bg);
+    border-bottom: 1px solid var(--hairline);
+    padding: var(--space-3) var(--gutter) var(--space-5);
+  }
+  .panel[hidden] {
+    display: none;
+  }
+  .panel ul {
+    display: grid;
+    max-width: var(--container);
+    margin-inline: auto;
+  }
+  .panel a {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    text-decoration: none;
+    border-bottom: 1px solid var(--hairline);
+    font-size: var(--step-1);
+    font-family: var(--font-display);
+  }
+  .panel a[aria-current='true'] {
+    color: var(--accent);
+  }
+  @media (min-width: 1000px) {
+    .mobile-nav {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-mobile-nav]');
+  const btn = root?.querySelector<HTMLButtonElement>('[data-menu-btn]');
+  const panel = root?.querySelector<HTMLElement>('[data-menu-panel]');
+
+  if (root && btn && panel) {
+    const setOpen = (open: boolean, restoreFocus = false) => {
+      btn.setAttribute('aria-expanded', String(open));
+      btn.setAttribute('aria-label', open ? 'Close menu' : 'Menu');
+      panel.hidden = !open;
+      if (open) {
+        panel.querySelector<HTMLAnchorElement>('a')?.focus();
+      } else if (restoreFocus) {
+        btn.focus();
+      }
+    };
+    panel.hidden = true;
+    btn.addEventListener('click', () => setOpen(btn.getAttribute('aria-expanded') !== 'true'));
+    panel.addEventListener('click', (e) => {
+      if ((e.target as HTMLElement).closest('a')) setOpen(false);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') setOpen(false, true);
+    });
+    document.addEventListener('click', (e) => {
+      if (btn.getAttribute('aria-expanded') === 'true' && !root.contains(e.target as Node)) setOpen(false);
+    });
+    const mq = window.matchMedia('(min-width: 1000px)');
+    mq.addEventListener('change', () => {
+      if (mq.matches) setOpen(false);
+    });
+  }
+</script>
