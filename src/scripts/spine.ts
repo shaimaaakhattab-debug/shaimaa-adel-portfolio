@@ -35,7 +35,9 @@ if (main && spine && nodes.length) {
   let tops: number[] = [];
   let ticking = false;
 
+  // The spine only renders at >= 1024px, so narrower viewports skip the forced layout reads.
   const measure = () => {
+    if (!mq.matches) return;
     const mt = main.getBoundingClientRect().top;
     tops = nodes.map((n) => {
       const target = document.getElementById(n.dataset.target ?? '');
@@ -77,6 +79,10 @@ if (main && spine && nodes.length) {
   document.documentElement.classList.add('spine-live');
   update();
   window.addEventListener('scroll', request, { passive: true });
+  mq.addEventListener('change', () => {
+    measure();
+    request();
+  });
   window.addEventListener('resize', () => {
     measure();
     request();

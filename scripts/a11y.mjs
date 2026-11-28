@@ -37,7 +37,7 @@ try {
   await browser.close();
   const file = join(dir, `axe-${label}.json`);
   writeFileSync(file, JSON.stringify({ label, counts, results }, null, 2));
-  console.log(`counts by impact (violation rules, summed over 16 runs): ${JSON.stringify(counts)}`);
+  console.log(`counts by impact (violation rules, summed over ${results.length} runs): ${JSON.stringify(counts)}`);
   console.log('wrote', file);
 } catch (e) {
   console.log('ERROR', e);
