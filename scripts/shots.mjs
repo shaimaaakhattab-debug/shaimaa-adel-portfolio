@@ -15,12 +15,22 @@ try {
       for (const theme of ['light', 'dark']) {
         const { ctx, page } = await open(browser, p.url, { theme, w, h });
         await settle(page);
-        await page.screenshot({ path: join(dir, `${p.key}-${w}-${theme}.png`), fullPage: true });
-        n++;
+        // Fold first, with live animations pinned at a representative frame.
         if (p.key === 'home') {
           await page.screenshot({ path: join(dir, `${p.key}-${w}-${theme}-fold.png`) });
           n++;
         }
+        // Chromium's fullPage capture restarts CSS animations mid-capture (edges undrawn, bars at
+        // scaleX(0)). Capture the full page in the site's own static state instead: the same
+        // html[data-motion='off'] rendering the pause toggle produces, where every diagram, bar
+        // and packet sits at its designed rest position. The toggle button keeps its "on" icon.
+        await page.evaluate(() => {
+          document.documentElement.setAttribute('data-motion', 'off');
+          document.documentElement.classList.remove('motion-ready');
+        });
+        await page.waitForTimeout(300);
+        await page.screenshot({ path: join(dir, `${p.key}-${w}-${theme}.png`), fullPage: true });
+        n++;
         await ctx.close();
       }
     }

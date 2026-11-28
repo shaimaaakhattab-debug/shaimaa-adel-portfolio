@@ -81,19 +81,45 @@ export async function settle(page) {
     document.querySelectorAll('.reveal').forEach((e) => e.classList.add('is-visible'));
     await new Promise((r) => setTimeout(r, 400));
   });
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.waitForTimeout(400);
+  await pin(page);
+}
+
+// Finish finite animations and pause infinite ones at a fixed representative time.
+// Infinite animations are pinned through inline CSS (negative delay + paused at time 0), so the
+// frame survives anything that resets them, such as the style recalc during a fullPage capture.
+export async function pin(page) {
   await page.evaluate(async () => {
     const finish = () => {
       for (const a of document.getAnimations()) {
         const t = a.effect?.getComputedTiming?.();
-        if (t && Number.isFinite(t.endTime)) {
+        const finite = t && Number.isFinite(t.endTime);
+        if (finite) {
           try {
             a.finish();
           } catch {}
-        } else {
+        }
+        // CSS transitions are not restarted by a recalc; finishing them is enough.
+        if (!a.animationName || a.effect?.pseudoElement) continue;
+        const el = a.effect?.target;
+        if (el && el.style && !el.dataset.pinned) {
+          // Finite: final frame. Infinite: representative frame (accent packet mid-route, span bars
+          // and store pulse already played).
+          const n = a.animationName;
+          const T = finite ? t.endTime : n === 'pk-hero-acc' || n === 'pk-hero-macc' ? 3300 : 7000;
+          const d = Number(t?.delay) || 0;
+          el.dataset.pinned = '1';
+          el.style.setProperty('animation-delay', `${(d - T) / 1000}s`, 'important');
+          el.style.setProperty('animation-play-state', 'paused', 'important');
+        }
+      }
+      void document.body.offsetHeight;
+      for (const a of document.getAnimations()) {
+        const t = a.effect?.getComputedTiming?.();
+        if (t && a.animationName && a.effect?.target?.dataset?.pinned) {
           a.pause();
-          // Representative frame: accent packet mid-route, span bars and store pulse already played.
-          const n = a.animationName || '';
-          a.currentTime = n === 'pk-hero-acc' || n === 'pk-hero-macc' ? 3300 : 7000;
+          a.currentTime = 0;
         }
       }
     };
@@ -108,7 +134,7 @@ export async function settle(page) {
     });
     await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
     finish();
-    window.scrollTo(0, 0);
+    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
   });
-  await page.waitForTimeout(400);
+  await page.waitForTimeout(200);
 }
