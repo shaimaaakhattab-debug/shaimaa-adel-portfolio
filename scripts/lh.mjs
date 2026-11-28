@@ -1,4 +1,4 @@
-// Lighthouse: 4 pages x mobile/desktop x 2 runs, medians printed and written to a summary file.
+// Lighthouse: 5 pages x mobile/desktop x 2 runs, medians printed and written to a summary file.
 // Usage: node scripts/lh.mjs [label] [runs]   -> .review/polish-logs/lh-<label>/ and lh-summary.txt (label "main" by default)
 import { spawnSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';

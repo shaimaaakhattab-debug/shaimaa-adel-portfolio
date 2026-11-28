@@ -1,4 +1,4 @@
-// axe-core audit: 4 pages x light/dark x 1440/390. Usage: node scripts/a11y.mjs <label>
+// axe-core audit: 5 pages x light/dark x 1440/390. Usage: node scripts/a11y.mjs <label>
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { chromium } from 'playwright';

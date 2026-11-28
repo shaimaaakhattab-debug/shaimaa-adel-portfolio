@@ -17,6 +17,7 @@ export const pages = [
   { key: 'home', url: '/' },
   { key: 'lloyds', url: '/projects/lloyds-london-market/' },
   { key: 'networking', url: '/projects/networking-platform/' },
+  { key: 'core-audit', url: '/projects/core-audit/' },
   { key: '404', url: '/does-not-exist/' },
 ];
 

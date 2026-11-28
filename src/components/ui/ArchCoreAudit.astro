@@ -1,0 +1,130 @@
+---
+// Core Audit: server-rendered ASP.NET Core MVC with no database. Built only from facts in the project code.
+import Packet from './Packet.astro';
+interface Props {
+  label: string;
+}
+const { label } = Astro.props;
+
+const W = 170;
+const H = 56;
+const land = [
+  { t: 'Browser', x: 110, y: 210, tone: 'accent' },
+  { t: 'Controllers', x: 370, y: 210, tone: 'accent' },
+  { t: 'Razor views', x: 630, y: 120 },
+  { t: 'ContentService', x: 630, y: 210 },
+  { t: 'SiteSettings', x: 630, y: 300 },
+  { t: 'MailKit', x: 880, y: 210, tone: 'signal' },
+];
+const pw = 140;
+const ph = 44;
+const port = [
+  { t: 'Browser', x: 180, y: 50, tone: 'accent' },
+  { t: 'Controllers', x: 180, y: 180, tone: 'accent' },
+  { t: 'Razor views', x: 95, y: 280 },
+  { t: 'ContentService', x: 265, y: 280 },
+  { t: 'SiteSettings', x: 95, y: 380 },
+  { t: 'MailKit', x: 265, y: 380, tone: 'signal' },
+];
+---
+
+<figure class="arch">
+  <svg class="land" viewBox="0 0 1000 400" role="img" aria-label={label} data-animated preserveAspectRatio="xMidYMid meet">
+    <defs>
+      <marker id="ca-ah" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto-start-reverse">
+        <path d="M0 0L10 5L0 10z" fill="var(--accent)"></path>
+      </marker>
+      <marker id="ca-au" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto-start-reverse">
+        <path d="M0 0L10 5L0 10z" fill="var(--ui)"></path>
+      </marker>
+      <marker id="ca-as" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto-start-reverse">
+        <path d="M0 0L10 5L0 10z" fill="var(--signal)"></path>
+      </marker>
+    </defs>
+    <rect class="dg-band" x="250" y="40" width="735" height="330" rx="16"></rect>
+    <text class="dg-band-label" x="272" y="70" font-size="17">ASP.NET Core MVC</text>
+
+    <path class="dg-edge dg-edge--accent" d="M195 210H277" marker-end="url(#ca-ah)" pathLength="1"></path>
+    <path class="dg-edge" d="M455 210H537" marker-end="url(#ca-au)" pathLength="1"></path>
+    <path class="dg-edge" d="M495 210V120H537" marker-end="url(#ca-au)" pathLength="1"></path>
+    <path class="dg-edge" d="M495 210V300H537" marker-end="url(#ca-au)" pathLength="1"></path>
+    <path class="dg-edge dg-edge--dash" d="M630 92V24H110V174" marker-end="url(#ca-au)" pathLength="1"></path>
+    <path class="dg-edge dg-edge--signal" d="M370 238V345H880V246" marker-end="url(#ca-as)" pathLength="1"></path>
+
+    <rect x="330" y="10" width="76" height="28" rx="7" fill="var(--bg)"></rect>
+    <text class="dg-sub" x="368" y="30" font-size="17">HTML</text>
+    <text class="dg-sub" x="236" y="196" font-size="17">HTTP</text>
+    <text class="dg-sub" x="795" y="333" font-size="17">Contact form</text>
+    <text class="dg-sub" x="880" y="160" font-size="17">SMTP</text>
+
+    {land.map((p) => (
+      <g class="dg-plate-g">
+        <rect class={`dg-plate ${p.tone ? `dg-plate--${p.tone}` : ''}`} x={p.x - W / 2} y={p.y - H / 2} width={W} height={H} rx="14"></rect>
+        <text class="dg-label" x={p.x} y={p.y} font-size="18">{p.t}</text>
+      </g>
+    ))}
+    <Packet name="pk-ca-1" points={[[195, 210], [277, 210]]} dur={2.2} r={6} accent />
+    <Packet name="pk-ca-2" points={[[455, 210], [495, 210], [495, 120], [537, 120]]} dur={3} r={5} />
+    <Packet name="pk-ca-3" points={[[370, 238], [370, 345], [880, 345], [880, 246]]} dur={4.5} r={5} />
+  </svg>
+
+  <svg class="port" viewBox="0 0 360 450" role="img" aria-label={label} data-animated preserveAspectRatio="xMidYMid meet">
+    <defs>
+      <marker id="ca-m-ah" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto-start-reverse">
+        <path d="M0 0L10 5L0 10z" fill="var(--accent)"></path>
+      </marker>
+      <marker id="ca-m-au" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto-start-reverse">
+        <path d="M0 0L10 5L0 10z" fill="var(--ui)"></path>
+      </marker>
+      <marker id="ca-m-as" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto-start-reverse">
+        <path d="M0 0L10 5L0 10z" fill="var(--signal)"></path>
+      </marker>
+    </defs>
+    <rect class="dg-band" x="10" y="100" width="340" height="335" rx="14"></rect>
+    <text class="dg-band-label" x="24" y="424" font-size="15">ASP.NET Core MVC</text>
+    <path class="dg-edge dg-edge--accent" d="M180 72V152" marker-end="url(#ca-m-ah)" pathLength="1"></path>
+    <path class="dg-edge" d="M180 202V230H95V252" marker-end="url(#ca-m-au)" pathLength="1"></path>
+    <path class="dg-edge" d="M180 230H265V252" marker-end="url(#ca-m-au)" pathLength="1"></path>
+    <path class="dg-edge" d="M180 230V380H169" marker-end="url(#ca-m-au)" pathLength="1"></path>
+    <path class="dg-edge dg-edge--signal" d="M180 380H191" marker-end="url(#ca-m-as)" pathLength="1"></path>
+    <text class="dg-sub" x="225" y="92" font-size="15">HTTP</text>
+    {port.map((p) => (
+      <g class="dg-plate-g">
+        <rect class={`dg-plate ${p.tone ? `dg-plate--${p.tone}` : ''}`} x={p.x - pw / 2} y={p.y - ph / 2} width={pw} height={ph} rx="12"></rect>
+        <text class="dg-label" x={p.x} y={p.y} font-size="15">{p.t}</text>
+      </g>
+    ))}
+    <Packet name="pk-ca-m1" points={[[180, 72], [180, 152]]} dur={2.2} r={5} accent />
+    <Packet name="pk-ca-m2" points={[[180, 202], [180, 230], [265, 230], [265, 252]]} dur={3} r={4} />
+  </svg>
+  <figcaption class="dg-caption mono">Generic, high-level view</figcaption>
+</figure>
+
+<style>
+  .arch {
+    margin: 0;
+  }
+  svg {
+    width: 100%;
+    height: auto;
+  }
+  .land {
+    display: none;
+  }
+  .port {
+    display: block;
+    max-width: 400px;
+    margin-inline: auto;
+  }
+  .dg-caption {
+    margin-top: var(--space-3);
+  }
+  @media (min-width: 800px) {
+    .land {
+      display: block;
+    }
+    .port {
+      display: none;
+    }
+  }
+</style>

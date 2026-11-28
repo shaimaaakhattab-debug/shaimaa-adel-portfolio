@@ -3,6 +3,7 @@ import type { GetStaticPaths } from 'astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ArchLloyds from '../../components/ui/ArchLloyds.astro';
 import ArchNetworking from '../../components/ui/ArchNetworking.astro';
+import ArchCoreAudit from '../../components/ui/ArchCoreAudit.astro';
 import ProjectArt from '../../components/ui/ProjectArt.astro';
 import Tag from '../../components/ui/Tag.astro';
 import Icon from '../../components/ui/Icon.astro';
@@ -23,6 +24,8 @@ interface Props {
 }
 const { project, other } = Astro.props;
 const scopeIcons = ['api', 'users', 'layers', 'queue'] as const;
+const shots = project.screenshots ?? [];
+const host = project.liveUrl ? project.liveUrl.replace(/^https:\/\//, '').replace(/\/$/, '') : '';
 ---
 
 <BaseLayout
@@ -43,6 +46,7 @@ const scopeIcons = ['api', 'users', 'layers', 'queue'] as const;
 
       <header class="head">
         <p class="mono eyebrow">Case study</p>
+        {project.category && <p class="category mono">{project.category}</p>}
         <h1 id="case-title">{project.title}</h1>
         <dl class="meta">
           <div>
@@ -54,6 +58,27 @@ const scopeIcons = ['api', 'users', 'layers', 'queue'] as const;
               <div>
                 <dt class="mono muted">Employer</dt>
                 <dd>{project.employer}</dd>
+              </div>
+            )
+          }
+          {
+            project.client && (
+              <div>
+                <dt class="mono muted">Client</dt>
+                <dd>{project.client}</dd>
+              </div>
+            )
+          }
+          {
+            project.liveUrl && (
+              <div>
+                <dt class="mono muted">Live site</dt>
+                <dd>
+                  <a class="live" href={project.liveUrl} target="_blank" rel="noopener">
+                    {project.liveUrl.replace(/^https:\/\//, '').replace(/\/$/, '')} <Icon name="arrow" size={16} />
+                    <span class="sr-only">(opens in a new tab)</span>
+                  </a>
+                </dd>
               </div>
             )
           }
@@ -89,7 +114,13 @@ const scopeIcons = ['api', 'users', 'layers', 'queue'] as const;
         <h2 id="arch" class="mono label">Architecture</h2>
         <p class="note-text">{project.architectureNote}</p>
         <div class="diagram">
-          {project.diagram === 'lloyds' ? <ArchLloyds label={project.diagramLabel} /> : <ArchNetworking label={project.diagramLabel} />}
+          {project.diagram === 'lloyds' ? (
+            <ArchLloyds label={project.diagramLabel} />
+          ) : project.diagram === 'coreaudit' ? (
+            <ArchCoreAudit label={project.diagramLabel} />
+          ) : (
+            <ArchNetworking label={project.diagramLabel} />
+          )}
         </div>
         <details class="textdesc">
           <summary>Text description of this diagram</summary>
@@ -118,7 +149,7 @@ const scopeIcons = ['api', 'users', 'layers', 'queue'] as const;
       </section>
 
       <section class="block" aria-labelledby="contrib">
-        <h2 id="contrib" class="mono label">My contribution</h2>
+        <h2 id="contrib" class="mono label">{project.client ? 'What I built' : 'My contribution'}</h2>
         <ol class="rail">
           {
             project.contribution.map((c, i) => (
@@ -130,6 +161,49 @@ const scopeIcons = ['api', 'users', 'layers', 'queue'] as const;
           }
         </ol>
       </section>
+
+      {
+        project.responsive && (
+          <section class="block" aria-labelledby="rtl">
+            <h2 id="rtl" class="mono label">Responsive and RTL</h2>
+            <ul class="ledger">
+              {project.responsive.map((r) => (
+                <li class="reveal">{r}</li>
+              ))}
+            </ul>
+          </section>
+        )
+      }
+
+      {
+        shots.length > 0 && (
+          <section class="block" aria-labelledby="shots">
+            <h2 id="shots" class="mono label">Screenshots of the live site</h2>
+            <div class="shots">
+              {shots.filter((s) => s.device === 'desktop').map((s) => (
+                <figure class="frame desk reveal">
+                  <div class="chrome" aria-hidden="true">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span class="url mono">{host}</span>
+                  </div>
+                  <img src={s.src} width={s.width} height={s.height} alt={s.alt} loading="lazy" decoding="async" />
+                  <figcaption class="mono muted">{s.caption}</figcaption>
+                </figure>
+              ))}
+              <div class="phones">
+                {shots.filter((s) => s.device === 'mobile').map((s) => (
+                  <figure class="frame phone reveal">
+                    <img src={s.src} width={s.width} height={s.height} alt={s.alt} loading="lazy" decoding="async" />
+                    <figcaption class="mono muted">{s.caption}</figcaption>
+                  </figure>
+                ))}
+              </div>
+            </div>
+          </section>
+        )
+      }
 
       {
         project.confidentialityNote && (
@@ -358,6 +432,107 @@ const scopeIcons = ['api', 'users', 'layers', 'queue'] as const;
     display: grid;
     gap: var(--space-3);
     max-width: 70ch;
+  }
+  .category {
+    justify-self: start;
+    padding: 0.45rem 0.85rem;
+    border: 1.5px solid var(--accent);
+    border-radius: 999px;
+    color: var(--ink);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+  .live {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 44px;
+    color: var(--accent);
+    text-decoration-thickness: 2px;
+  }
+  .live:hover {
+    color: var(--ink);
+  }
+  .ledger {
+    border-top: 1px solid var(--ink);
+    max-width: 72ch;
+  }
+  .ledger li {
+    padding: var(--space-4) 0;
+    border-bottom: 1px solid var(--hairline);
+    font-size: var(--step-1);
+    line-height: 1.4;
+  }
+  .shots {
+    display: grid;
+    gap: var(--space-6);
+  }
+  .frame {
+    margin: 0;
+    display: grid;
+    gap: var(--space-3);
+  }
+  .frame img {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: var(--surface);
+  }
+  .desk {
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: var(--surface);
+    padding-bottom: var(--space-3);
+  }
+  .desk figcaption {
+    padding-inline: var(--space-4);
+  }
+  .chrome {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px var(--space-4);
+    border-bottom: 1px solid var(--hairline);
+  }
+  .chrome > span:not(.url) {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 1.5px solid var(--ui);
+  }
+  .chrome .url {
+    margin-left: var(--space-3);
+    font-size: var(--step--1);
+    color: var(--muted);
+  }
+  .phones {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-5);
+    max-width: 640px;
+  }
+  .phone img {
+    border: 6px solid var(--ink);
+    border-radius: 28px;
+  }
+  .phone figcaption {
+    text-align: center;
+  }
+  @media (min-width: 1024px) {
+    .shots {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: start;
+    }
+    .desk:first-child {
+      grid-column: 1 / -1;
+    }
+    .phones {
+      grid-column: 1 / -1;
+      grid-template-columns: repeat(2, minmax(0, 260px));
+      justify-content: center;
+      max-width: none;
+    }
   }
   .pager {
     display: grid;

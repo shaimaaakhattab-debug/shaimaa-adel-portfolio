@@ -72,5 +72,6 @@ export function articleJsonLd(project: Project) {
     inLanguage: 'en',
     author: { '@type': 'Person', name: profile.name, url: absoluteUrl('/') },
     about: project.technologies,
+    ...(project.liveUrl ? { mentions: { '@type': 'WebSite', name: project.client ?? project.shortTitle, url: project.liveUrl } } : {}),
   };
 }

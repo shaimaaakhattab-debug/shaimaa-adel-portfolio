@@ -1,4 +1,4 @@
-// Cross-browser interaction checks in chromium, firefox and webkit on all four pages.
+// Cross-browser interaction checks in chromium, firefox and webkit on all five pages.
 // Usage: node scripts/xbrowser.mjs   (exit 1 on any failure; browsers that cannot launch are reported, not hidden)
 import { chromium, firefox, webkit } from 'playwright';
 import { pages, open, startPreview, waitUp } from './_lib.mjs';

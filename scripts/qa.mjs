@@ -24,6 +24,7 @@ const pages = [
   { key: 'home', url: '/' },
   { key: 'lloyds', url: '/projects/lloyds-london-market/' },
   { key: 'networking', url: '/projects/networking-platform/' },
+  { key: 'core-audit', url: '/projects/core-audit/' },
   { key: '404', url: '/does-not-exist/' },
 ];
 
@@ -440,14 +441,14 @@ try {
     // ---------- SEO and content ----------
     {
       const html = Object.fromEntries(
-        ['index.html', 'projects/lloyds-london-market/index.html', 'projects/networking-platform/index.html', '404.html'].map((f) => [f, readFileSync(join(root, 'dist', f), 'utf8')]),
+        ['index.html', 'projects/lloyds-london-market/index.html', 'projects/networking-platform/index.html', 'projects/core-audit/index.html', '404.html'].map((f) => [f, readFileSync(join(root, 'dist', f), 'utf8')]),
       );
       for (const [f, h] of Object.entries(html)) {
         check(`canonical+og:image+JSON-LD ${f}`, /rel="canonical"/.test(h) && /og:image" content="https:\/\//.test(h) && (f === '404.html' || /application\/ld\+json/.test(h)));
       }
       check('404 noindex', /noindex/.test(html['404.html']));
       const sm = readFileSync(join(root, 'dist', 'sitemap-0.xml'), 'utf8');
-      check('sitemap has 3 URLs, no 404', (sm.match(/<loc>/g) || []).length === 3 && !/404/.test(sm));
+      check('sitemap has 4 URLs incl. core-audit, no 404', (sm.match(/<loc>/g) || []).length === 4 && /projects\/core-audit\//.test(sm) && !/404/.test(sm));
       check('robots references sitemap', /sitemap-index\.xml/.test(readFileSync(join(root, 'dist', 'robots.txt'), 'utf8')));
       const textFiles = [...walk(join(root, 'src')), ...walk(join(root, 'dist')), ...walk(join(root, 'public'))].filter((f) => /\.(astro|ts|css|html|xml|txt|json|webmanifest|mjs|js)$/.test(f));
       const bad = textFiles.filter((f) => /github\.com|DXC\.LM\.SDK|Lorem/i.test(readFileSync(f, 'utf8')));
@@ -487,6 +488,16 @@ try {
         const pn = [p.title, p.role, p.context, p.architectureNote, p.diagramLabel, ...p.scope, ...p.technologies, ...p.contribution, p.confidentialityNote ?? ''].filter(Boolean);
         const miss = pn.filter((s) => !t.includes(s));
         check(`case study strings present ${p.slug}`, miss.length === 0, miss.slice(0, 3).join(' || '));
+      }
+      {
+        const ca = projects.find((p) => p.slug === 'core-audit');
+        const caHtml = html['projects/core-audit/index.html'];
+        check('Core Audit category label on home and case study', home.includes(ca.category) && decode(caHtml).includes(ca.category));
+        check('Core Audit live link opens in new tab with noopener', new RegExp(`href="${ca.liveUrl}"[^>]*target="_blank"[^>]*rel="noopener"`).test(caHtml));
+        const imgs = [...caHtml.matchAll(/<img [^>]*>/g)].map((m) => m[0]);
+        check('Core Audit screenshots lazy, sized, with alt', imgs.length === ca.screenshots.length && imgs.every((t) => /loading="lazy"/.test(t) && /width="\d+"/.test(t) && /height="\d+"/.test(t) && /alt="[^"]{20,}"/.test(t)), String(imgs.length));
+        const sizes = ca.screenshots.map((s) => statSync(join(root, 'public', s.src)).size);
+        check('Core Audit screenshots WebP under 250 KB', ca.screenshots.every((s) => s.src.endsWith('.webp')) && sizes.every((n) => n < 250000), JSON.stringify(sizes));
       }
       check('Lloyd\u2019s confidentiality note visible', decode(html['projects/lloyds-london-market/index.html']).includes(projects[0].confidentialityNote));
       // Digit sequences in visible text must come from data

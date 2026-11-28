@@ -31,7 +31,16 @@ export interface Experience {
   environment: string[];
 }
 
-export type DiagramKind = 'lloyds' | 'networking';
+export type DiagramKind = 'lloyds' | 'networking' | 'coreaudit';
+
+export interface Screenshot {
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
+  device: 'desktop' | 'mobile';
+  caption: string;
+}
 
 export interface Project {
   slug: string;
@@ -49,6 +58,13 @@ export interface Project {
   contribution: string[];
   confidentialityNote?: string;
   metaDescription: string;
+  /** Visible category label, e.g. for freelance work. */
+  category?: string;
+  client?: string;
+  liveUrl?: string;
+  /** Responsive and RTL notes, shown as their own section. */
+  responsive?: string[];
+  screenshots?: Screenshot[];
 }
 
 export interface SkillGroup {

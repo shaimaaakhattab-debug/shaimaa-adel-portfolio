@@ -1,11 +1,12 @@
 ---
 // Decorative cover art for the case studies. No text; key content sits in the centre safe area
 // (x 90-550, y 85-255) so `slice` cropping at any aspect ratio keeps it intact.
+import type { DiagramKind } from '../../data/types';
 interface Props {
-  variant: 'lloyds' | 'networking';
+  variant: DiagramKind;
 }
 const { variant } = Astro.props;
-const id = `art-${variant === 'lloyds' ? 'lloyds' : 'net'}`;
+const id = `art-${variant === 'lloyds' ? 'lloyds' : variant === 'coreaudit' ? 'ca' : 'net'}`;
 
 const ICON: Record<string, string> = {
   screen: 'M3 5h18v11H3zM8 20h8M12 16v4',
@@ -17,6 +18,9 @@ const ICON: Record<string, string> = {
   db: 'M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3',
   user: 'M12 11a4 4 0 100-8 4 4 0 000 8zM4 21a8 8 0 0116 0',
   chat: 'M4 5h16v11H9l-5 4z',
+  layers: 'M12 3l9 5-9 5-9-5zM3 13l9 5 9-5',
+  mail: 'M3 6h18v12H3zM3 7l9 6 9-6',
+  gear: 'M12 9a3 3 0 100 6 3 3 0 000-6zM12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1',
 };
 
 type P = { x: number; y: number; icon: string; tone?: 'accent' | 'signal' };
@@ -54,8 +58,19 @@ const netEdges = [
   { d: 'M350 170C390 170 400 110 470 110', c: 'ui' },
   { d: 'M350 170C390 170 400 230 470 230', c: 'signal' },
 ];
-const plates = variant === 'lloyds' ? lloyds : net;
-const edges = variant === 'lloyds' ? lloydsEdges : netEdges;
+const ca: P[] = [
+  { x: 130, y: 170, icon: 'screen', tone: 'accent' },
+  { x: 290, y: 170, icon: 'gear', tone: 'accent' },
+  { x: 450, y: 105, icon: 'layers' },
+  { x: 450, y: 235, icon: 'mail', tone: 'signal' },
+];
+const caEdges = [
+  { d: 'M160 170H260', c: 'accent' },
+  { d: 'M320 170H370V105H420', c: 'ui' },
+  { d: 'M370 170V235H420', c: 'signal' },
+];
+const plates = variant === 'lloyds' ? lloyds : variant === 'coreaudit' ? ca : net;
+const edges = variant === 'lloyds' ? lloydsEdges : variant === 'coreaudit' ? caEdges : netEdges;
 const pk = variant === 'lloyds'
   ? [
       { x: 170, y: 170, c: 'accent' },
@@ -63,10 +78,15 @@ const pk = variant === 'lloyds'
       { x: 370, y: 220, c: 'signal' },
       { x: 470, y: 150, c: 'signal' },
     ]
-  : [
-      { x: 241, y: 140, c: 'accent' },
-      { x: 399, y: 200, c: 'signal' },
-    ];
+  : variant === 'coreaudit'
+    ? [
+        { x: 215, y: 170, c: 'accent' },
+        { x: 395, y: 235, c: 'signal' },
+      ]
+    : [
+        { x: 241, y: 140, c: 'accent' },
+        { x: 399, y: 200, c: 'signal' },
+      ];
 ---
 
 <svg viewBox="0 0 640 340" aria-hidden="true" focusable="false" class="art" preserveAspectRatio="xMidYMid slice">
@@ -87,6 +107,18 @@ const pk = variant === 'lloyds'
       <g fill="none" stroke="var(--signal)" stroke-width="1.5" opacity="0.5">
         <circle cx="320" cy="170" r="62"></circle>
         <circle cx="320" cy="170" r="96" stroke-dasharray="3 7"></circle>
+      </g>
+    )
+  }
+  {
+    variant === 'coreaudit' && (
+      <g fill="none" stroke="var(--hairline)" stroke-width="1.5">
+        <rect x="70" y="50" width="500" height="240" rx="16"></rect>
+        <path d="M70 80H570"></path>
+        <circle cx="92" cy="65" r="5"></circle>
+        <circle cx="110" cy="65" r="5"></circle>
+        <circle cx="128" cy="65" r="5"></circle>
+        <path d="M545 65H470M545 262H500M545 274H520" stroke-width="3" stroke-linecap="round"></path>
       </g>
     )
   }
