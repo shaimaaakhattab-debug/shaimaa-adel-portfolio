@@ -12,135 +12,153 @@ const smart = experience.find((e) => e.id === 'smartlink')!;
 const lead = profile.quickFacts[1];
 const openGroups = new Set(['Leadership & Team Management', 'Architecture & System Design']);
 const lloyds = projects.find((p) => p.slug === 'lloyds-london-market');
+
+const year = (v: string) => v.match(/\d{4}/)?.[0] ?? v;
+const range = (e: { start: string; end: string }) => `${year(e.start)} \u2013 ${/\d{4}/.test(e.end) ? year(e.end) : 'Now'}`;
+const pad = (i: number) => String(i + 1).padStart(2, '0');
+const roles = [
+  { e: dxc, kind: 'dxc', id: 'dxc-role' },
+  { e: smart, kind: 'smart', id: 'smart-role' },
+];
 ---
 
 <Section id="experience" headingId="experience-title">
   <SectionHeading index="02" label="experience" title="Experience" id="experience-title" />
   <Waterfall />
 
-  <article class="panel dxc reveal" aria-labelledby="dxc-role">
-    <header class="top">
-      <div>
-        <h3 id="dxc-role">{dxc.role}</h3>
-        <p class="co">{dxc.company}</p>
-      </div>
-      <p class="mono when">{dxc.start} &ndash; {dxc.end}<br /><span class="muted">{dxc.location}</span></p>
-    </header>
-
-    <div class="lead-band">
-      <div class="big">
-        <span class="val">{lead.value}</span>
-        <span class="lbl mono">{lead.label}</span>
-      </div>
-      <TeamGlyphs />
-    </div>
-
-    <div class="groups">
-      {
-        dxc.groups.map((g) => (
-          <details class={`group ${g.title.startsWith('Leadership') ? 'is-lead' : ''}`} open={openGroups.has(g.title)}>
-            <summary>
-              <span class="gt">{g.title}</span>
-              <span class="mono count muted">{g.points.length} points</span>
-            </summary>
-            <ul>
-              {g.points.map((p) => <li>{p}</li>)}
-            </ul>
-          </details>
-        ))
-      }
-    </div>
-
-    <div class="env">
-      <p class="mono muted">Environment</p>
-      <ul class="chips">
-        {dxc.environment.map((t) => <li><Tag>{t}</Tag></li>)}
-      </ul>
-    </div>
+  <div class="roles">
     {
-      lloyds && (
-        <a class="case" href={`/projects/${lloyds.slug}/`}>
-          Read the Lloyd&rsquo;s case study <Icon name="arrow" size={16} />
-        </a>
-      )
-    }
-  </article>
+      roles.map(({ e, kind, id }) => (
+        <article class={`role ${kind} reveal`} aria-labelledby={id}>
+          <header class="rail">
+            <p class="yrs">{range(e)}</p>
+            <h3 id={id}>{e.role}</h3>
+            <p class="co">{e.company}</p>
+            <p class="mono when">
+              {e.start} &ndash; {e.end}
+              <br />
+              <span class="muted">{e.location}</span>
+            </p>
+          </header>
 
-  <article class="panel smart reveal" aria-labelledby="smart-role">
-    <header class="top">
-      <div>
-        <h3 id="smart-role">{smart.role}</h3>
-        <p class="co">{smart.company}</p>
-      </div>
-      <p class="mono when">{smart.start} &ndash; {smart.end}<br /><span class="muted">{smart.location}</span></p>
-    </header>
-    {
-      smart.groups.map((g) => (
-        <div class="sl-group">
-          <p class="gt">{g.title}</p>
-          <ul class="plain">
-            {g.points.map((p) => <li>{p}</li>)}
-          </ul>
-        </div>
+          <div class="body">
+            {kind === 'dxc' && (
+              <div class="lead-band">
+                <div class="big">
+                  <span class="val">{lead.value}</span>
+                  <span class="lbl mono">{lead.label}</span>
+                </div>
+                <TeamGlyphs />
+              </div>
+            )}
+
+            <div class="ledger">
+              {e.groups.map((g, i) =>
+                kind === 'dxc' ? (
+                  <details class={`group ${g.title.startsWith('Leadership') ? 'is-lead' : ''}`} open={openGroups.has(g.title)}>
+                    <summary>
+                      <span class="n mono" aria-hidden="true">{pad(i)}</span>
+                      <span class="gt">{g.title}</span>
+                      <span class="mono count muted">{g.points.length} points</span>
+                    </summary>
+                    <ul>{g.points.map((p) => <li>{p}</li>)}</ul>
+                  </details>
+                ) : (
+                  <div class="group">
+                    <div class="head">
+                      <span class="n mono" aria-hidden="true">{pad(i)}</span>
+                      <p class="gt">{g.title}</p>
+                    </div>
+                    <ul>{g.points.map((p) => <li>{p}</li>)}</ul>
+                  </div>
+                )
+              )}
+            </div>
+
+            <div class="env">
+              <p class="mono muted">Environment</p>
+              <ul class="chips">{e.environment.map((t) => <li><Tag>{t}</Tag></li>)}</ul>
+            </div>
+            {
+              kind === 'dxc' && lloyds && (
+                <a class="case" href={`/projects/${lloyds.slug}/`}>
+                  Read the Lloyd&rsquo;s case study <Icon name="arrow" size={16} />
+                </a>
+              )
+            }
+          </div>
+        </article>
       ))
     }
-    <ul class="chips">
-      {smart.environment.map((t) => <li><Tag>{t}</Tag></li>)}
-    </ul>
-  </article>
+  </div>
 </Section>
 
 <style>
-  .panel {
-    position: relative;
+  .roles {
+    border-top: 1px solid var(--ink);
+  }
+  .role {
     display: grid;
     gap: var(--space-5);
-    padding: var(--space-5);
-    padding-left: calc(var(--space-5) + 6px);
-    background: var(--surface);
-    border-radius: var(--radius-lg);
-    overflow: hidden;
+    padding: var(--space-6) 0;
+    border-bottom: 1px solid var(--ink);
   }
-  .panel::before {
-    content: '';
-    position: absolute;
-    inset: 0 auto 0 0;
-    width: 6px;
-    background: var(--accent);
+  .role + .role {
+    padding-top: var(--space-6);
   }
-  .smart {
-    margin-top: var(--space-5);
+  .rail {
+    display: grid;
+    gap: var(--space-2);
+    align-content: start;
   }
-  .smart::before {
-    background: var(--signal);
-  }
-  .top {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: var(--space-3) var(--space-5);
+  .yrs {
+    font-family: var(--font-display);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    font-size: var(--step-3);
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
   }
   h3 {
-    font-size: var(--step-2);
-    letter-spacing: -0.025em;
-    max-width: 24ch;
+    font-size: var(--step-1);
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    max-width: 20ch;
+    margin-top: var(--space-2);
   }
   .co {
-    font-size: var(--step-1);
-    color: var(--accent);
     font-weight: 600;
-    margin-top: 0.3rem;
+    color: var(--accent);
   }
+  .when {
+    font-size: var(--step--1);
+    margin-top: var(--space-2);
+  }
+  .dxc .yrs {
+    font-size: clamp(2.25rem, 3.4vw, 3.25rem);
+  }
+  .dxc h3 {
+    font-size: var(--step-2);
+  }
+  .dxc .co {
+    font-size: var(--step-1);
+  }
+  .smart .yrs,
   .smart .co {
     color: var(--signal);
   }
-  .when {
-    text-align: left;
+  .smart .yrs {
+    font-size: var(--step-2);
   }
-  @media (min-width: 640px) {
-    .when {
-      text-align: right;
-    }
+  .smart h3 {
+    font-size: var(--step-0);
+  }
+  .body {
+    display: grid;
+    gap: var(--space-5);
+    align-content: start;
+    min-width: 0;
   }
   .lead-band {
     display: flex;
@@ -148,9 +166,8 @@ const lloyds = projects.find((p) => p.slug === 'lloyds-london-market');
     align-items: center;
     justify-content: space-between;
     gap: var(--space-4) var(--space-6);
-    padding: var(--space-5);
-    background: var(--tint);
-    border-radius: var(--radius);
+    padding: var(--space-4) 0;
+    border-bottom: 1px solid var(--hairline);
   }
   .big {
     display: flex;
@@ -160,40 +177,37 @@ const lloyds = projects.find((p) => p.slug === 'lloyds-london-market');
   }
   .val {
     font-family: var(--font-display);
-    font-size: var(--step-4);
+    font-size: clamp(4rem, 9vw, 7rem);
     font-weight: 800;
-    line-height: 1;
-    letter-spacing: -0.04em;
+    line-height: 0.9;
+    letter-spacing: -0.05em;
     color: var(--accent);
   }
   .lbl {
     color: var(--ink);
     text-transform: uppercase;
-    letter-spacing: 0.06em;
-  }
-  .groups {
-    display: grid;
-    gap: var(--space-3);
-    align-items: start;
+    letter-spacing: 0.08em;
   }
   .group {
-    padding: var(--space-4) var(--space-5);
-    background: var(--bg);
-    border-radius: var(--radius);
+    border-bottom: 1px solid var(--hairline);
+    padding: var(--space-2) 0 var(--space-4);
   }
-  .group.is-lead {
-    background: var(--tint);
+  .group:last-child {
+    border-bottom: 0;
   }
-  summary {
+  summary,
+  .head {
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
     gap: var(--space-2) var(--space-3);
-    cursor: pointer;
-    list-style: none;
     min-height: 44px;
     align-content: center;
-    padding-right: 24px;
+  }
+  summary {
+    cursor: pointer;
+    list-style: none;
+    padding-right: 28px;
     position: relative;
   }
   summary::-webkit-details-marker {
@@ -202,7 +216,7 @@ const lloyds = projects.find((p) => p.slug === 'lloyds-london-market');
   summary::after {
     content: '';
     position: absolute;
-    right: 2px;
+    right: 4px;
     top: 50%;
     width: 9px;
     height: 9px;
@@ -216,6 +230,13 @@ const lloyds = projects.find((p) => p.slug === 'lloyds-london-market');
     transform: rotate(-135deg);
     margin-top: -2px;
   }
+  .n {
+    color: var(--accent);
+    min-width: 2ch;
+  }
+  .smart .n {
+    color: var(--signal);
+  }
   .gt {
     font-family: var(--font-display);
     font-size: var(--step-1);
@@ -223,23 +244,25 @@ const lloyds = projects.find((p) => p.slug === 'lloyds-london-market');
     letter-spacing: -0.015em;
     line-height: 1.2;
   }
+  .smart .gt {
+    font-size: var(--step-0);
+  }
   .count {
     font-size: var(--step--1);
+    margin-left: auto;
   }
   .group ul {
     display: grid;
     gap: 12px;
     margin-top: var(--space-3);
+    padding-left: calc(2ch + var(--space-3));
   }
-  .group li,
-  .plain li {
+  .group li {
     position: relative;
     padding-left: 22px;
-    max-width: 62ch;
     line-height: 1.6;
   }
-  .group li::before,
-  .plain li::before {
+  .group li::before {
     content: '';
     position: absolute;
     left: 0;
@@ -248,16 +271,8 @@ const lloyds = projects.find((p) => p.slug === 'lloyds-london-market');
     height: 6px;
     background: var(--accent);
   }
-  .plain li::before {
+  .smart .group li::before {
     background: var(--signal);
-  }
-  .plain {
-    display: grid;
-    gap: 12px;
-    margin-top: var(--space-3);
-  }
-  .sl-group .gt {
-    display: block;
   }
   .chips {
     display: flex;
@@ -267,6 +282,8 @@ const lloyds = projects.find((p) => p.slug === 'lloyds-london-market');
   .env {
     display: grid;
     gap: var(--space-3);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--hairline);
   }
   .case {
     justify-self: start;
@@ -282,12 +299,14 @@ const lloyds = projects.find((p) => p.slug === 'lloyds-london-market');
     color: var(--ink);
   }
   @media (min-width: 1024px) {
-    .panel {
-      padding: var(--space-6);
-      padding-left: calc(var(--space-6) + 6px);
+    .role {
+      grid-template-columns: minmax(220px, 3fr) minmax(0, 9fr);
+      gap: var(--space-7);
     }
-    .groups {
-      grid-template-columns: 1fr 1fr;
+    .rail {
+      position: sticky;
+      top: calc(var(--header-h) + var(--space-5));
+      align-self: start;
     }
   }
 </style>

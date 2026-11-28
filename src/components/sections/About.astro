@@ -3,33 +3,38 @@ import { profile } from '../../data';
 import { sentences } from '../../utils/trace';
 import Section from '../ui/Section.astro';
 import SectionHeading from '../ui/SectionHeading.astro';
-import Icon from '../ui/Icon.astro';
 
 const s = sentences(profile.summary);
-const icons = ['layers', 'cloud', 'check', 'users'] as const;
 ---
 
 <Section id="about" headingId="about-title">
   <SectionHeading index="01" label="about" title="Backend systems and the teams behind them" id="about-title" />
   <div class="grid">
     <div class="story reveal">
-      <p class="pull">{s[1]}</p>
+      <p class="mono label">Profile</p>
+      <p class="stand">{s[0]}</p>
+      <blockquote class="pull">
+        <span class="q" aria-hidden="true">&ldquo;</span>
+        <p>{s[1]}</p>
+      </blockquote>
       <p class="muted">{s[2]}</p>
-      <p class="bg">{profile.background}</p>
     </div>
-    <ul class="strengths">
-      {
-        profile.strengths.map((t, i) => (
-          <li class="tile reveal" style={`--i:${i}`}>
-            <span class="tile-top">
-              <span class="mono idx">{String(i + 1).padStart(2, '0')}</span>
-              <Icon name={icons[i % icons.length]} size={22} />
-            </span>
-            <p>{t}</p>
-          </li>
-        ))
-      }
-    </ul>
+    <div class="side">
+      <ol class="ledger">
+        {
+          profile.strengths.map((t, i) => (
+            <li class="row reveal" style={`--i:${i}`}>
+              <span class="num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <p>{t}</p>
+            </li>
+          ))
+        }
+      </ol>
+      <div class="bgblock reveal">
+        <p class="mono label">Background</p>
+        <p class="bg">{profile.background}</p>
+      </div>
+    </div>
   </div>
 </Section>
 
@@ -40,65 +45,85 @@ const icons = ['layers', 'cloud', 'check', 'users'] as const;
   }
   .story {
     display: grid;
-    gap: var(--space-4);
+    gap: var(--space-5);
     align-content: start;
   }
+  .label {
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .stand {
+    font-size: var(--step-1);
+    line-height: 1.45;
+    max-width: 44ch;
+  }
   .pull {
+    position: relative;
+    margin: 0;
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--ink);
+  }
+  .pull p {
     font-family: var(--font-display);
-    font-size: var(--step-2);
-    font-weight: 600;
-    line-height: 1.2;
-    letter-spacing: -0.02em;
-    max-width: 30ch;
+    font-size: var(--step-3);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    max-width: 20ch;
   }
-  .muted {
-    max-width: 62ch;
-  }
-  .bg {
-    max-width: 62ch;
-    padding-top: var(--space-4);
-    border-top: 1px solid var(--hairline);
-  }
-  .strengths {
-    display: grid;
-    gap: var(--space-3);
-    grid-template-columns: 1fr;
-  }
-  .tile {
-    display: grid;
-    gap: var(--space-4);
-    padding: var(--space-5);
-    background: var(--surface);
-    border-radius: var(--radius-lg);
-    transition-delay: calc(var(--i) * 80ms);
-  }
-  .tile:nth-child(2n) {
-    transform: none;
-  }
-  .tile-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+  .q {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 5.5rem;
+    line-height: 0.7;
+    height: 2.4rem;
+    font-weight: 800;
     color: var(--accent);
   }
-  .idx {
-    color: var(--muted);
+  .muted {
+    max-width: 58ch;
   }
-  .tile p {
+  .ledger {
+    border-top: 1px solid var(--ink);
+  }
+  .row {
+    display: grid;
+    grid-template-columns: 4.5rem 1fr;
+    align-items: baseline;
+    gap: var(--space-3);
+    padding: var(--space-4) 0;
+    border-bottom: 1px solid var(--hairline);
+    transition-delay: calc(var(--i) * 70ms);
+  }
+  .num {
+    font-family: var(--font-display);
+    font-size: var(--step-3);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+  }
+  .row p {
     font-family: var(--font-display);
     font-size: var(--step-1);
     font-weight: 600;
-    line-height: 1.2;
-    letter-spacing: -0.01em;
+    line-height: 1.22;
+    letter-spacing: -0.015em;
+    max-width: 34ch;
   }
-  @media (min-width: 560px) {
-    .strengths {
-      grid-template-columns: 1fr 1fr;
-    }
+  .bgblock {
+    display: grid;
+    gap: var(--space-3);
+    margin-top: var(--space-6);
+  }
+  .bg {
+    max-width: 58ch;
   }
   @media (min-width: 1024px) {
     .grid {
-      grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
       gap: var(--space-8);
     }
   }
