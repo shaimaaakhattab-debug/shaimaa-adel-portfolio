@@ -1,4 +1,5 @@
-// Diagram motion: starts SMIL packets once motion is confirmed, pauses off-screen, and wires the pause toggle.
+// Diagram motion. Packets, pulses and span bars are CSS animations that only run under .motion-ready.
+// This script confirms motion is allowed, pauses offscreen diagrams, and wires the pause toggle.
 export {};
 const root = document.documentElement;
 const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -6,34 +7,15 @@ const svgs = Array.from(document.querySelectorAll<SVGSVGElement>('svg[data-anima
 const toggle = document.querySelector<HTMLButtonElement>('[data-motion-toggle]');
 
 const allowed = () => !mq.matches && root.getAttribute('data-motion') !== 'off';
-let started = false;
+const onscreen = new Set<SVGSVGElement>();
 
-function start() {
-  if (started || !allowed()) return;
-  started = true;
-  root.classList.add('motion-ready');
-  svgs.forEach((svg) => {
-    svg.querySelectorAll<SVGAnimationElement>('animateMotion[data-packet]').forEach((a) => {
-      const host = a.parentElement;
-      if (host?.tagName.toLowerCase() === 'g') host.removeAttribute('transform');
-      else if (host) {
-        host.setAttribute('cx', '0');
-        host.setAttribute('cy', '0');
-      }
-      try {
-        a.beginElement();
-      } catch {
-        /* SMIL unsupported: packet stays at rest */
-      }
-    });
-  });
+function applyPause() {
+  svgs.forEach((svg) => svg.classList.toggle('is-paused', document.hidden || !onscreen.has(svg)));
 }
 
 function sync() {
   const off = !allowed();
-  svgs.forEach((svg) => (off ? svg.pauseAnimations() : svg.unpauseAnimations()));
-  if (!off) start();
-  root.classList.toggle('motion-ready', !off && started);
+  root.classList.toggle('motion-ready', !off);
   if (toggle) {
     toggle.setAttribute('aria-pressed', String(root.getAttribute('data-motion') === 'off'));
     toggle.setAttribute('aria-label', root.getAttribute('data-motion') === 'off' ? 'Play animation' : 'Pause animation');
@@ -61,20 +43,19 @@ if (svgs.length && 'IntersectionObserver' in window) {
   const io = new IntersectionObserver((entries) => {
     for (const e of entries) {
       const svg = e.target as SVGSVGElement;
-      if (!allowed()) continue;
       if (e.isIntersecting) {
-        svg.classList.add('drawn');
-        svg.unpauseAnimations();
-      }
-      else svg.pauseAnimations();
+        onscreen.add(svg);
+        if (allowed()) svg.classList.add('drawn');
+      } else onscreen.delete(svg);
     }
+    applyPause();
   });
   svgs.forEach((s) => io.observe(s));
+} else {
+  svgs.forEach((s) => onscreen.add(s));
 }
-document.addEventListener('visibilitychange', () => {
-  if (!allowed()) return;
-  svgs.forEach((s) => (document.hidden ? s.pauseAnimations() : s.unpauseAnimations()));
-});
+document.addEventListener('visibilitychange', applyPause);
+applyPause();
 
 // Subtle pointer parallax (fine pointers only, at most 8px).
 const par = document.querySelector<HTMLElement>('[data-parallax]');

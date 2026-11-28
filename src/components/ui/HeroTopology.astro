@@ -1,5 +1,9 @@
 ---
-// Illustrative, generic system topology. Not the Lloyd's architecture.
+// Illustrative, generic system topology and trace timeline. Not the Lloyd's architecture.
+// Labels only use words from the diagram allow-list in src/utils/trace.ts. No numbers.
+import Packet from './Packet.astro';
+import type { Pt } from '../../utils/trace';
+
 interface Plate {
   t: string;
   x: number;
@@ -7,30 +11,56 @@ interface Plate {
   on?: boolean;
   id?: string;
 }
+const PW = 150;
+const PH = 60;
+const zones = [
+  { t: 'Edge', x: 24, w: 200, tag: 'JWT' },
+  { t: 'Services', x: 252, w: 220, tag: 'REST' },
+  { t: 'Messaging', x: 500, w: 242, tag: 'Events' },
+  { t: 'Data', x: 770, w: 206, tag: '' },
+];
+const tagW = (s: string) => Math.round(s.length * 10.8 + 22);
 const desk: Plate[] = [
-  { t: 'Client', x: 190, y: 360, on: true },
-  { t: 'API', x: 380, y: 360, on: true },
-  { t: 'Service', x: 570, y: 170 },
-  { t: 'Service', x: 570, y: 360, on: true },
-  { t: 'Service', x: 570, y: 550 },
-  { t: 'Queue', x: 770, y: 150 },
-  { t: 'Store', x: 770, y: 360, on: true, id: 'hero-store' },
-  { t: 'Store', x: 770, y: 570 },
+  { t: 'Client', x: 124, y: 210, on: true },
+  { t: 'Gateway', x: 124, y: 380, on: true },
+  { t: 'API', x: 124, y: 550, on: true },
+  { t: 'Service', x: 362, y: 210 },
+  { t: 'Service', x: 362, y: 380, on: true },
+  { t: 'Service', x: 362, y: 550 },
+  { t: 'Queue', x: 621, y: 380 },
+  { t: 'Store', x: 873, y: 210 },
+  { t: 'Store', x: 873, y: 380, on: true, id: 'hero-store' },
+  { t: 'Store', x: 873, y: 550 },
 ];
+const lanes = [210, 380, 550];
 const deskEdges = [
-  'M455 360H475V170H495',
-  'M455 360H475V550H495',
-  'M645 170H670V150H695',
-  'M645 360H670V150',
-  'M645 550H670V570H695',
+  'M124 410V520',
+  'M199 550H238V210H287',
+  'M238 380H287',
+  'M238 550H287',
+  'M437 210H486V550',
+  'M437 380H546',
+  'M437 550H486',
+  'M696 380H798',
+  'M437 210H798',
+  'M437 550H798',
 ];
-const deskPackets = [
-  { path: 'hero-e1', dur: '5.5s', rest: [475, 265] },
-  { path: 'hero-e2', dur: '6.5s', rest: [475, 455] },
-  { path: 'hero-e3', dur: '4.5s', rest: [670, 160] },
-  { path: 'hero-e4', dur: '5s', rest: [670, 255] },
-  { path: 'hero-e5', dur: '6s', rest: [670, 560] },
+const accentPts: Pt[] = [[124, 210], [124, 550], [238, 550], [238, 380], [546, 380], [798, 380], [873, 380]];
+const accentD = 'M' + accentPts.map((p) => p.join(' ')).join('L');
+const deskPackets: { name: string; pts: Pt[]; dur: number; delay: number; rest?: number }[] = [
+  { name: 'pk-hero-1', pts: [[124, 240], [124, 350]], dur: 3, delay: 0.4, rest: 0.12 },
+  { name: 'pk-hero-2', pts: [[199, 550], [238, 550], [238, 210], [287, 210]], dur: 4.5, delay: 1.2 },
+  { name: 'pk-hero-3', pts: [[437, 210], [486, 210], [486, 380], [546, 380]], dur: 4, delay: 2 },
+  { name: 'pk-hero-4', pts: [[437, 550], [798, 550]], dur: 5, delay: 0.6 },
 ];
+const spans = [
+  { t: 'Gateway', a: 0, b: 1, d: 0.8 },
+  { t: 'API', a: 0.08, b: 0.86, d: 1.9 },
+  { t: 'Service', a: 0.2, b: 0.7, d: 3.2 },
+  { t: 'Store', a: 0.4, b: 0.6, d: 6.2 },
+];
+const TL_X = 160;
+const TL_W = 816;
 
 const mob: Plate[] = [
   { t: 'Client', x: 180, y: 50, on: true },
@@ -41,90 +71,85 @@ const mob: Plate[] = [
   { t: 'Queue', x: 110, y: 360 },
   { t: 'Store', x: 250, y: 360, on: true },
 ];
-const mobEdges = ['M180 178V205H68V224', 'M180 205H292V224', 'M68 276V300H110V334'];
-const mobPackets = [
-  { path: 'hero-m-e1', dur: '5s', rest: [120, 205] },
-  { path: 'hero-m-e3', dur: '5.5s', rest: [90, 300] },
-];
+const mobEdges = ['M180 178V205H68V224', 'M180 205H292V224', 'M68 276V300H110V334', 'M292 276V300H250'];
+const mobAccent: Pt[] = [[180, 50], [180, 302], [250, 302], [250, 360]];
 ---
 
 <div class="topology" data-parallax>
-  <div class="glow" aria-hidden="true"></div>
   <figure class="art">
     <!-- Desktop -->
     <svg
       class="desk"
-      viewBox="0 0 900 720"
+      viewBox="0 0 1000 980"
       role="img"
       aria-labelledby="hero-topo-title hero-topo-desc"
       data-animated
-      preserveAspectRatio="xMidYMid meet"
+      preserveAspectRatio="xMinYMid meet"
     >
       <title id="hero-topo-title">Illustrative system diagram</title>
-      <desc id="hero-topo-desc">A client calls an API, which calls services that use a queue and data stores.</desc>
-      <defs>
-        <pattern id="hero-dots" width="32" height="32" patternUnits="userSpaceOnUse">
-          <circle cx="2" cy="2" r="1.6" class="dg-dot"></circle>
-        </pattern>
-        <radialGradient id="hero-halo">
-          <stop offset="0" stop-color="var(--accent)" stop-opacity="0.45"></stop>
-          <stop offset="1" stop-color="var(--accent)" stop-opacity="0"></stop>
-        </radialGradient>
-      </defs>
-      <rect x="0" y="0" width="900" height="720" fill="url(#hero-dots)"></rect>
-      <path class="dg-edge dg-edge--dash" d="M40 360H115" pathLength="1"></path>
-      {deskEdges.map((d, i) => <path id={`hero-e${i + 1}`} class="dg-edge" d={d} pathLength="1" style={`--d:${0.3 + i * 0.15}s`}></path>)}
-      <path id="hero-accent" class="dg-edge dg-edge--accent" d="M190 360H770" pathLength="1"></path>
+      <desc id="hero-topo-desc">A client calls a gateway and an API, which call services. The services use a queue and data stores. A trace timeline below shows nested spans for one request.</desc>
+      {zones.map((z) => <rect class="dg-zone" x={z.x} y="36" width={z.w} height="600" rx="16"></rect>)}
+      {lanes.map((y) => <path class="dg-lane" d={`M24 ${y}H976`}></path>)}
       {
-        deskPackets.map((p) => (
-          <circle class="dg-packet" r="4.5" cx={p.rest[0]} cy={p.rest[1]}>
-            <animateMotion data-packet dur={p.dur} repeatCount="indefinite" begin="indefinite">
-              <mpath href={`#${p.path}`} />
-            </animateMotion>
-          </circle>
+        deskEdges.map((d, i) => (
+          <path class="dg-edge" d={d} style={`--d:${0.2 + i * 0.08}s`}></path>
         ))
       }
-      <g transform="translate(475 360)" data-rest>
-        <circle r="22" fill="url(#hero-halo)"></circle>
-        <circle class="dg-packet dg-packet--accent" r="7"></circle>
-        <animateMotion
-          id="hero-packet-motion"
-          data-packet
-          dur="7s"
-          repeatCount="indefinite"
-          begin="indefinite"
-          keyPoints="0;1;1"
-          keyTimes="0;0.94;1"
-          calcMode="linear"
-        >
-          <mpath href="#hero-accent" />
-        </animateMotion>
-      </g>
+      <path class="dg-edge dg-edge--accent dg-edge--route" d={accentD} style="--d:1s"></path>
+      <path class="dg-edge dg-edge--signal dg-edge--dash" d="M124 240V350" style="--d:0.3s"></path>
       {
-        desk.map((p) => (
-          <g class="dg-plate-g">
-            <rect
-              id={p.id}
-              class={`dg-plate ${p.on ? 'dg-plate--accent' : ''}`}
-              x={p.x - 75}
-              y={p.y - 28}
-              width="150"
-              height="56"
-              rx="14"
-            >
-              {p.id && (
-                <animate
-                  attributeName="opacity"
-                  values="1;0.35;1"
-                  dur="0.6s"
-                  begin="hero-packet-motion.beginEvent+6.58s; hero-packet-motion.repeatEvent+6.58s"
-                />
-              )}
-            </rect>
-            <text class="dg-label" x={p.x} y={p.y + 1} font-size="20">{p.t}</text>
+        zones.map((z) => (
+          <g>
+            <text class="dg-band-label" x={z.x + 18} y="74" font-size="18">{z.t}</text>
+            {z.tag && (
+              <g>
+                <rect class="dg-tag" x={z.x + z.w - 16 - tagW(z.tag)} y="54" width={tagW(z.tag)} height="30" rx="15"></rect>
+                <text class="dg-label dg-tag-t" x={z.x + z.w - 16 - tagW(z.tag) / 2} y="70" font-size="18">{z.tag}</text>
+              </g>
+            )}
           </g>
         ))
       }
+      {
+        deskPackets.map((p) => <Packet name={p.name} points={p.pts} dur={p.dur} delay={p.delay} rest={p.rest} r={5} />)
+      }
+      <Packet name="pk-hero-acc" points={accentPts} dur={8} end={82} r={7.5} accent />
+      {
+        desk.map((p) => (
+          <g class="dg-plate-g">
+            <rect class={`dg-plate ${p.on ? 'dg-plate--accent' : ''}`} x={p.x - PW / 2} y={p.y - PH / 2} width={PW} height={PH} rx="14"></rect>
+            {p.id && <rect id={p.id} class="dg-ring" x={p.x - PW / 2} y={p.y - PH / 2} width={PW} height={PH} rx="14"></rect>}
+            <circle class="dg-tick" cx={p.x + PW / 2 - 16} cy={p.y - PH / 2 + 16} r="4.5"></circle>
+            <text class="dg-label" x={p.x - 6} y={p.y + 1} font-size="22">{p.t}</text>
+          </g>
+        ))
+      }
+      <g>
+        <rect class="dg-tag" x={124 - tagW('Real-time') / 2} y="280" width={tagW('Real-time')} height="30" rx="15"></rect>
+        <text class="dg-label dg-tag-t" x="124" y="296" font-size="18">Real-time</text>
+      </g>
+      <path class="dg-lane dg-lane--solid" d="M24 668H976"></path>
+      {
+        spans.map((s, i) => {
+          const y = 694 + i * 54;
+          return (
+            <g>
+              <text class="dg-tl-label" x="40" y={y + 14} font-size="18">{s.t}</text>
+              <rect class="dg-span-track" x={TL_X} y={y} width={TL_W} height="28" rx="6"></rect>
+              <rect
+                class={`dg-span-fill${s.t === 'Store' ? ' dg-span-fill--accent' : ''}`}
+                x={TL_X + s.a * TL_W}
+                y={y}
+                width={(s.b - s.a) * TL_W}
+                height="28"
+                rx="6"
+                style={`--sd:${s.d}s`}
+              ></rect>
+            </g>
+          );
+        })
+      }
+      <text class="dg-tl-label dg-tl-cap" x="40" y="938" font-size="18">Illustrative system diagram</text>
     </svg>
 
     <!-- Mobile -->
@@ -142,31 +167,12 @@ const mobPackets = [
         <pattern id="hero-m-dots" width="28" height="28" patternUnits="userSpaceOnUse">
           <circle cx="2" cy="2" r="1.4" class="dg-dot"></circle>
         </pattern>
-        <radialGradient id="hero-m-halo">
-          <stop offset="0" stop-color="var(--accent)" stop-opacity="0.45"></stop>
-          <stop offset="1" stop-color="var(--accent)" stop-opacity="0"></stop>
-        </radialGradient>
       </defs>
       <rect x="0" y="0" width="360" height="440" fill="url(#hero-m-dots)"></rect>
-      {mobEdges.map((d, i) => <path id={`hero-m-e${i + 1}`} class="dg-edge" d={d} pathLength="1" style={`--d:${0.3 + i * 0.15}s`}></path>)}
-      <path class="dg-edge" d="M292 276V300H250" pathLength="1"></path>
-      <path id="hero-m-accent" class="dg-edge dg-edge--accent" d="M180 50V302H250V360" pathLength="1"></path>
-      {
-        mobPackets.map((p) => (
-          <circle class="dg-packet" r="4" cx={p.rest[0]} cy={p.rest[1]}>
-            <animateMotion data-packet dur={p.dur} repeatCount="indefinite" begin="indefinite">
-              <mpath href={`#${p.path}`} />
-            </animateMotion>
-          </circle>
-        ))
-      }
-      <g transform="translate(180 100)" data-rest>
-        <circle r="20" fill="url(#hero-m-halo)"></circle>
-        <circle class="dg-packet dg-packet--accent" r="6"></circle>
-        <animateMotion data-packet dur="6s" repeatCount="indefinite" begin="indefinite" keyPoints="0;1;1" keyTimes="0;0.94;1" calcMode="linear">
-          <mpath href="#hero-m-accent" />
-        </animateMotion>
-      </g>
+      {mobEdges.map((d, i) => <path class="dg-edge" d={d} style={`--d:${0.3 + i * 0.15}s`}></path>)}
+      <path class="dg-edge dg-edge--accent" d={'M' + mobAccent.map((p) => p.join(' ')).join('L')}></path>
+      <Packet name="pk-hero-m1" points={[[180, 178], [180, 205], [68, 205], [68, 224]]} dur={5} r={4} rest={0.3} />
+      <Packet name="pk-hero-macc" points={mobAccent} dur={6} end={82} r={6} accent />
       {
         mob.map((p) => {
           const w = p.y === 250 || p.y === 360 ? 100 : 132;
@@ -186,41 +192,46 @@ const mobPackets = [
 <style>
   .topology {
     position: relative;
+    height: 100%;
     --px: 0px;
     --py: 0px;
   }
-  .glow {
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(closest-side at 62% 50%, var(--glow), transparent 78%);
-    pointer-events: none;
-  }
   .art {
     position: relative;
+    height: 100%;
     margin: 0;
     transform: translate(var(--px), var(--py));
     transition: transform 0.4s var(--ease);
   }
   .art svg {
+    display: block;
     width: 100%;
-    height: auto;
-    overflow: visible;
+    height: 100%;
   }
-  .mob {
+  .art .mob {
     display: none;
+    height: auto !important;
     max-height: 55svh;
     margin-inline: auto;
   }
   .cap {
+    display: none;
     margin-top: var(--space-2);
     color: var(--muted);
     text-align: right;
   }
   @media (max-width: 639px) {
-    .desk {
+    .topology,
+    .art {
+      height: auto;
+    }
+    .art .desk {
       display: none;
     }
-    .mob {
+    .art .mob {
+      display: block;
+    }
+    .cap {
       display: block;
     }
   }

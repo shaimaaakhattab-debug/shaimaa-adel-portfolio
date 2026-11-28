@@ -3,6 +3,7 @@
 interface Props {
   label: string;
 }
+import Packet from './Packet.astro';
 const { label } = Astro.props;
 
 const bandsD = [
@@ -71,18 +72,10 @@ const platesM = [
         <text class="dg-label" x={p.x} y={p.y + 1} font-size="19">{p.t}</text>
       </g>
     ))}
-    <circle class="dg-packet dg-packet--accent" r="6" cx="220" cy="300">
-      <animateMotion data-packet dur="2.5s" repeatCount="indefinite" begin="indefinite"><mpath href="#lloyds-e1"></mpath></animateMotion>
-    </circle>
-    <circle class="dg-packet dg-packet--accent" r="6" cx="430" cy="265">
-      <animateMotion data-packet dur="3s" repeatCount="indefinite" begin="indefinite"><mpath href="#lloyds-e2"></mpath></animateMotion>
-    </circle>
-    <circle class="dg-packet" r="6" cx="660" cy="230">
-      <animateMotion data-packet dur="3.5s" repeatCount="indefinite" begin="indefinite" keyPoints="0;1;0" keyTimes="0;0.5;1" calcMode="linear"><mpath href="#lloyds-e3"></mpath></animateMotion>
-    </circle>
-    <circle class="dg-packet dg-packet--accent" r="6" cx="770" cy="478">
-      <animateMotion data-packet dur="5s" repeatCount="indefinite" begin="indefinite"><mpath href="#lloyds-e4"></mpath></animateMotion>
-    </circle>
+    <Packet name="pk-ll-1" points={[[185, 300], [255, 300]]} dur={2.5} r={6} accent />
+    <Packet name="pk-ll-2" points={[[405, 300], [430, 300], [430, 230], [475, 230]]} dur={3} r={6} accent />
+    <Packet name="pk-ll-3" points={[[625, 230], [695, 230]]} dur={3.5} r={6} bounce />
+    <Packet name="pk-ll-4" points={[[550, 402], [550, 478], [990, 478], [990, 432]]} dur={5} r={6} accent />
   </svg>
 
   <svg class="port" viewBox="0 0 360 610" role="img" aria-label={label} data-animated preserveAspectRatio="xMidYMid meet">
@@ -112,18 +105,10 @@ const platesM = [
         <text class="dg-label" x={p.x} y={p.y + 1} font-size="15">{p.t}</text>
       </g>
     ))}
-    <circle class="dg-packet dg-packet--accent" r="5" cx="180" cy="120">
-      <animateMotion data-packet dur="2.5s" repeatCount="indefinite" begin="indefinite"><mpath href="#lloyds-m-e1"></mpath></animateMotion>
-    </circle>
-    <circle class="dg-packet dg-packet--accent" r="5" cx="140" cy="220">
-      <animateMotion data-packet dur="3s" repeatCount="indefinite" begin="indefinite"><mpath href="#lloyds-m-e2"></mpath></animateMotion>
-    </circle>
-    <circle class="dg-packet" r="5" cx="100" cy="340">
-      <animateMotion data-packet dur="3.5s" repeatCount="indefinite" begin="indefinite" keyPoints="0;1;0" keyTimes="0;0.5;1" calcMode="linear"><mpath href="#lloyds-m-e3"></mpath></animateMotion>
-    </circle>
-    <circle class="dg-packet dg-packet--accent" r="5" cx="14" cy="400">
-      <animateMotion data-packet dur="4.5s" repeatCount="indefinite" begin="indefinite"><mpath href="#lloyds-m-e4"></mpath></animateMotion>
-    </circle>
+    <Packet name="pk-ll-m1" points={[[180, 88], [180, 154]]} dur={2.5} r={5} accent />
+    <Packet name="pk-ll-m2" points={[[180, 198], [180, 220], [100, 220], [100, 264]]} dur={3} r={5} accent />
+    <Packet name="pk-ll-m3" points={[[100, 308], [100, 374]]} dur={3.5} r={5} bounce />
+    <Packet name="pk-ll-m4" points={[[25, 286], [14, 286], [14, 502], [25, 502]]} dur={4.5} r={5} accent />
   </svg>
   <figcaption class="dg-caption mono">Generic, high-level view</figcaption>
 </figure>

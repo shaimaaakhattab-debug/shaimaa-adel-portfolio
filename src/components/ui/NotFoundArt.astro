@@ -1,3 +1,7 @@
+---
+import Packet from './Packet.astro';
+---
+
 <svg viewBox="0 0 640 260" aria-hidden="true" focusable="false" data-animated class="nf-art">
   <path id="nf-e1" class="dg-edge dg-edge--accent" d="M170 130H290" pathLength="1"></path>
   <path class="dg-edge dg-edge--dash" d="M290 130H350" stroke="var(--ui)"></path>
@@ -11,9 +15,7 @@
     <text class="dg-label" x="525" y="131" font-size="40">?</text>
   </g>
   <path d="M312 108l26 44M338 108l-26 44" stroke="var(--accent)" stroke-width="4" stroke-linecap="round"></path>
-  <circle class="dg-packet dg-packet--accent" r="7" cx="270" cy="130">
-    <animateMotion data-packet dur="2.8s" repeatCount="indefinite" begin="indefinite" keyPoints="0;1;1" keyTimes="0;0.8;1" calcMode="linear"><mpath href="#nf-e1"></mpath></animateMotion>
-  </circle>
+  <Packet name="pk-nf-1" points={[[170, 130], [290, 130]]} dur={2.8} r={7} accent end={80} />
 </svg>
 
 <style>

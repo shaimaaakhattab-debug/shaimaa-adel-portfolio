@@ -90,7 +90,9 @@ export async function settle(page) {
           } catch {}
         } else {
           a.pause();
-          a.currentTime = 1500;
+          // Representative frame: accent packet mid-route, span bars and store pulse already played.
+          const n = a.animationName || '';
+          a.currentTime = n === 'pk-hero-acc' || n === 'pk-hero-macc' ? 3300 : 7000;
         }
       }
     };

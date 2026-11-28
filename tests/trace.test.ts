@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { headlineSegments, sentences, waterfall, spineProgress, buildDiagramText, parseMonth } from '../src/utils/trace.ts';
+import { headlineSegments, sentences, waterfall, spineProgress, buildDiagramText, parseMonth, packetKeyframes, pointAt, packetCss, sampleCubic } from '../src/utils/trace.ts';
 import { profile } from '../src/data/profile.ts';
 import { experience } from '../src/data/experience.ts';
 
@@ -41,6 +41,28 @@ test('spine progress lights nodes in order', () => {
   const end = spineProgress({ ...base, scrollY: 10000 });
   assert.deepEqual(end.lit, [true, true, true]);
   assert.equal(end.fill, 1);
+});
+
+test('packet keyframes are proportional to distance', () => {
+  const s = packetKeyframes([[0, 0], [100, 0], [100, 300]]);
+  assert.deepEqual(s.map((x) => x.offset), [0, 25, 100]);
+  assert.deepEqual([s[2].x, s[2].y], [100, 300]);
+  const half = packetKeyframes([[0, 0], [100, 0], [100, 300]], 80);
+  assert.equal(half[2].offset, 80);
+  assert.throws(() => packetKeyframes([[0, 0]]), /two points/);
+  assert.throws(() => packetKeyframes([[1, 1], [1, 1]]), /non-zero/);
+});
+
+test('pointAt walks the polyline and packetCss emits keyframes', () => {
+  const pts: [number, number][] = [[0, 0], [100, 0], [100, 100]];
+  assert.deepEqual(pointAt(pts, 0.5), [100, 0]);
+  assert.deepEqual(pointAt(pts, 0.75), [100, 50]);
+  assert.deepEqual(pointAt(pts, 2), [100, 100]);
+  const css = packetCss('pk-x', pts);
+  assert.ok(css.startsWith('@keyframes pk-x{0%{transform:translate(0px,0px);opacity:0}'));
+  assert.ok(css.includes('100%{transform:translate(100px,100px);opacity:0}'));
+  assert.ok(!packetCss('pk-b', pts, { bounce: true }).includes('opacity'));
+  assert.equal(sampleCubic([0, 0], [0, 10], [10, 10], [10, 0], 4).length, 5);
 });
 
 test('diagram text includes technologies and generic words', () => {
