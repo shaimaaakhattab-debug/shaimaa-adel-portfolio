@@ -93,7 +93,7 @@ writeFileSync(
     {
       name: 'Shaimaa Adel',
       short_name: 'Shaimaa Adel',
-      description: 'Portfolio of Shaimaa Adel, Senior Backend Engineer and Team Lead.',
+      description: 'Portfolio of Shaimaa Adel, Senior Software Engineer and Team Lead.',
       start_url: '/',
       display: 'standalone',
       background_color: BG,

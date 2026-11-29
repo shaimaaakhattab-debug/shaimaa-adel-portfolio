@@ -12,7 +12,7 @@ export function personJsonLd() {
     '@type': 'Person',
     '@id': `${SITE_URL}/#person`,
     name: profile.name,
-    jobTitle: 'Senior Backend Engineer and Team Lead',
+    jobTitle: 'Senior Software Engineer and Team Lead',
     url: absoluteUrl('/'),
     image: ogImageUrl(),
     address: {
