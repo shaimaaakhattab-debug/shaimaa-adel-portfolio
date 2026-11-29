@@ -34,7 +34,7 @@ const count = (files, re) => {
 };
 const absent = ['linear-gradient', 'radial-gradient', 'conic-gradient', 'shaimaa-adel\\.pages\\.dev', 'DXC\\.LM\\.SDK', 'github\\.com'];
 for (const a of absent) console.log(`ABSENT ${a}: dist=${count(distText, new RegExp(a, 'gi'))} | src=${count(srcFiles, new RegExp(a, 'gi'))}`);
-const present = ['Senior Software Engineer \\| Team Lead \\| \\.NET \\| AWS \\| Microservices', 'shaimaaakhattab@gmail\\.com', '\\+20 115 308 7285', 'tel:\\+201153087285', 'mailto:shaimaaakhattab@gmail\\.com', 'linkedin\\.com/in/shaimaa-adel-07a18a139'];
+const present = ['Senior Backend Engineer \\| Team Lead \\| \\.NET \\| AWS \\| Microservices', 'shaimaaakhattab@gmail\\.com', '\\+20 115 308 7285', 'tel:\\+201153087285', 'mailto:shaimaaakhattab@gmail\\.com', 'linkedin\\.com/in/shaimaa-adel-07a18a139'];
 for (const p of present) console.log(`PRESENT ${p}: dist=${count(distText, new RegExp(p, 'g'))}`);
 const home = readFileSync(join(root, 'dist', 'index.html'), 'utf8');
 const edu = home.match(/<section[^>]*id="education"[\s\S]*?<\/section>/);
