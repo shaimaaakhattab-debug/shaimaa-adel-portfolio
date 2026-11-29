@@ -78,7 +78,7 @@ export interface EducationItem {
   institution: string;
   detail?: string;
   period: string;
-  kind: 'degree' | 'diploma' | 'certification';
+  kind: 'degree' | 'diploma' | 'certification' | 'self-study';
 }
 
 export interface LanguageItem {

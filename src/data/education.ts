@@ -21,6 +21,13 @@ export const education: EducationItem[] = [
     period: '2026',
     kind: 'certification',
   },
+  {
+    title: 'ABP Framework',
+    institution: 'YouTube',
+    detail: 'Self-study (professional development)',
+    period: '2026',
+    kind: 'self-study',
+  },
 ];
 
 export const languages: LanguageItem[] = [
