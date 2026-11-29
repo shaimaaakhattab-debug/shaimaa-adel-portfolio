@@ -5,7 +5,7 @@ export const projects: Project[] = [
     slug: 'lloyds-london-market',
     title: 'Lloyd\u2019s Insurance Platform',
     shortTitle: 'Lloyd\u2019s London Market',
-    role: 'Senior Backend Engineer and Team Lead',
+    role: 'Senior Software Engineer (Backend) and Team Lead',
     employer: 'DXC Technology Egypt',
     summary:
       'Enterprise-grade insurance platform serving Lloyd\u2019s London Market, covering policy management, claims processing, premium payments, and a customer self-service portal.',
@@ -42,7 +42,7 @@ export const projects: Project[] = [
       'CI/CD',
     ],
     contribution: [
-      'Served as Senior Backend Engineer and Team Lead, contributing to architecture, API development, and team delivery.',
+      'Served as Senior Software Engineer (Backend) and Team Lead, contributing to architecture, API development, and team delivery.',
       'Led a backend engineering team of 6+ developers for 1.5+ years, driving delivery of complex insurance platform features on schedule.',
       'Participated in architecture reviews and contributed to technical decision-making.',
       'Designed scalable microservices architecture enabling independent deployment, fault isolation, and horizontal scaling of core platform services.',
@@ -54,7 +54,7 @@ export const projects: Project[] = [
     confidentialityNote:
       'Details of this project are intentionally kept high-level to respect client confidentiality. Further information can be discussed on request.',
     metaDescription:
-      'Case study: enterprise insurance platform for Lloyd\u2019s London Market. Microservices on .NET and AWS, led by Shaimaa Adel as Senior Backend Engineer and Team Lead.',
+      'Case study: enterprise insurance platform for Lloyd\u2019s London Market. Microservices on .NET and AWS, led by Shaimaa Adel as Senior Software Engineer and Team Lead.',
   },
   {
     slug: 'networking-platform',
@@ -89,13 +89,13 @@ export const projects: Project[] = [
     title: 'Core Audit Corporate Website',
     shortTitle: 'Core Audit',
     category: 'Freelance Project | Corporate Website',
-    role: 'Freelance developer',
-    client: 'CORE AUDIT, Accountants and Auditors',
+    role: 'Freelance Web Developer',
+    client: 'Core Audit, Certified Accountants and Auditors (Saudi Arabia)',
     liveUrl: 'https://coreauditcpa.com/',
     summary:
       'Arabic-first, right-to-left corporate website for an accounting and audit firm, built with ASP.NET Core MVC. It presents the firm\u2019s services and sends contact-form enquiries by email.',
     context:
-      'A freelance engagement for a real client, CORE AUDIT, Accountants and Auditors. The website is Arabic-first with a right-to-left layout and a navy and gold identity taken from the firm\u2019s official logo. It is live at coreauditcpa.com.',
+      'A freelance engagement for a real client, Core Audit, Certified Accountants and Auditors (Saudi Arabia). The website is Arabic-first with a right-to-left layout and a navy and gold identity taken from the firm\u2019s official logo. It is live at coreauditcpa.com.',
     scope: [
       'Home, About, Services and Contact pages, plus a detail page for each service.',
       'A contact form with server-side validation and Arabic messages that emails each enquiry to the firm.',
@@ -177,6 +177,6 @@ export const projects: Project[] = [
       },
     ],
     metaDescription:
-      'Case study: freelance corporate website for CORE AUDIT, Accountants and Auditors. Arabic-first RTL site built by Shaimaa Adel with ASP.NET Core MVC, Razor and MailKit.',
+      'Case study: freelance corporate website for Core Audit, Certified Accountants and Auditors. Arabic-first RTL site built by Shaimaa Adel with ASP.NET Core MVC, Razor and MailKit.',
   },
 ];

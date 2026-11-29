@@ -9,7 +9,7 @@ export const SITE_URL = 'https://shaimaa-portfolio.pages.dev';
 export const SITE_NAME = 'Shaimaa Adel';
 
 export const SITE_DESCRIPTION =
-  'Portfolio of Shaimaa Adel, Senior Backend Engineer and Team Lead with 7+ years of experience building enterprise-scale, cloud-native systems with .NET and AWS.';
+  'Portfolio of Shaimaa Adel, Senior Software Engineer and Team Lead with 7+ years of experience building enterprise-scale, cloud-native systems with .NET and AWS.';
 
 export const OG_IMAGE = '/og-image.png';
 

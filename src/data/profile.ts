@@ -2,12 +2,12 @@ import type { Profile } from './types';
 
 export const profile: Profile = {
   name: 'Shaimaa Adel',
-  headline: 'Senior Backend Engineer | Team Lead | .NET | AWS | Microservices',
+  headline: 'Senior Software Engineer | Team Lead | .NET | AWS | Microservices',
   location: 'Cairo, Egypt',
   intro:
-    'Senior Backend Engineer and Team Lead with 7+ years of experience designing and delivering enterprise-scale, cloud-native backend systems using .NET and AWS.',
+    'Senior Software Engineer and Team Lead with 7+ years of experience designing and delivering enterprise-scale, cloud-native backend systems using .NET and AWS.',
   summary:
-    'Senior Backend Engineer and Team Lead with 7+ years of experience designing and delivering enterprise-scale, cloud-native backend systems using .NET and AWS. Proven track record leading engineering teams delivering complex microservices solutions in high-demand, regulated industries. Skilled in system architecture, CI/CD, automated testing, and mentoring development teams in Agile environments.',
+    'Senior Software Engineer and Team Lead with 7+ years of experience designing and delivering enterprise-scale, cloud-native backend systems using .NET and AWS. Proven track record leading engineering teams delivering complex microservices solutions for enterprise insurance platforms in high-demand, regulated industries. Skilled in system architecture, CI/CD, automated testing, and mentoring development teams in Agile environments.',
   quickFacts: [
     { value: '7+', label: 'Years of experience' },
     { value: '6+', label: 'Developers led' },
