@@ -3,8 +3,8 @@
  * Canonical URLs, sitemap, Open Graph URLs, JSON-LD and robots.txt all derive from SITE_URL.
  */
 
-// TEMPORARY: change to production domain here only.
-export const SITE_URL = 'https://shaimaa-portfolio.pages.dev';
+// Production URL (Cloudflare Pages). Change the domain here only.
+export const SITE_URL = 'https://shaimaa-adel-portfolio.pages.dev';
 
 export const SITE_NAME = 'Shaimaa Adel';
 
