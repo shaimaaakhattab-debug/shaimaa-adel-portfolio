@@ -45,7 +45,7 @@ export const experience: Experience[] = [
         id: 'quality',
         title: 'الجودة والتشغيل',
         points: [
-          'نفّذت اختبارات آلية من نوع Unit Tests وIntegration Tests باستخدام xUnit وNUnit، مما رفع تغطية الكود (Code Coverage) وقلّل أخطاء Regression.',
+          'نفّذت اختبارات آلية من نوع Unit Tests وIntegration Tests باستخدام xUnit وNUnit، مما رفع تغطية الكود (Code Coverage) وقلّل الأخطاء التي تؤثر على وظائف كانت تعمل سابقًا.',
           'فرضت معايير جودة الكود عبر تحليل SonarQube المدمج في مسارات CI/CD.',
           'راقبت بيئات الإنتاج وحقّقت في الحوادث باستخدام لوحات Kibana.',
           'أدارت الإصدارات وترقيم النسخ وعمليات النشر في الإنتاج عبر مسارات CI/CD الآلية.',
