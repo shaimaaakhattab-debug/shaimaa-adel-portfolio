@@ -1,11 +1,21 @@
 ---
-import { education, languages } from '../../data';
+import { getContent } from '../../data/content';
+import type { Lang } from '../../i18n/config';
+import { useTranslations } from '../../i18n/utils';
 import Section from '../ui/Section.astro';
 import SectionHeading from '../ui/SectionHeading.astro';
+import Txt from '../ui/Txt.astro';
+
+interface Props {
+  lang?: Lang;
+}
+const { lang = 'en' } = Astro.props;
+const t = useTranslations(lang);
+const { education, languages } = getContent(lang);
 ---
 
 <Section id="education" headingId="education-title">
-  <SectionHeading index="06" label="education" title="Education" id="education-title" />
+  <SectionHeading index="06" section="education" id="education-title" lang={lang} />
   <div class="grid">
     <ol class="timeline">
       {
@@ -13,16 +23,16 @@ import SectionHeading from '../ui/SectionHeading.astro';
           <li class="item reveal">
             <p class="mono when">{e.period}</p>
             <div>
-              <h3>{e.title}</h3>
-              <p class="inst">{e.institution}</p>
-              {e.detail && <p class="muted">{e.detail}</p>}
+              <h3><Txt text={e.title} lang={lang} /></h3>
+              <p class="inst"><Txt text={e.institution} lang={lang} /></p>
+              {e.detail && <p class="muted"><Txt text={e.detail} lang={lang} /></p>}
             </div>
           </li>
         ))
       }
     </ol>
     <div class="lang reveal">
-      <h3 class="lh">Languages</h3>
+      <h3 class="lh">{t.sections.languages}</h3>
       <ul>
         {
           languages.map((l) => (
@@ -46,8 +56,8 @@ import SectionHeading from '../ui/SectionHeading.astro';
     position: relative;
     display: grid;
     gap: var(--space-5);
-    padding-left: var(--space-5);
-    border-left: 2px solid var(--ui);
+    padding-inline-start: var(--space-5);
+    border-inline-start: 2px solid var(--ui);
   }
   .item {
     position: relative;
@@ -57,7 +67,7 @@ import SectionHeading from '../ui/SectionHeading.astro';
   .item::before {
     content: '';
     position: absolute;
-    left: calc(-1 * var(--space-5) - 7px);
+    inset-inline-start: calc(-1 * var(--space-5) - 7px);
     top: 0.3rem;
     width: 12px;
     height: 12px;

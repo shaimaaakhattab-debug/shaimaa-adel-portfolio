@@ -11,6 +11,8 @@ export const experience: Experience[] = [
     featured: true,
     groups: [
       {
+        id: 'leadership',
+        openByDefault: true,
         title: 'Leadership & Team Management',
         points: [
           'Led a backend engineering team of 6+ developers for 1.5+ years, driving delivery of complex insurance platform features on schedule.',
@@ -19,6 +21,8 @@ export const experience: Experience[] = [
         ],
       },
       {
+        id: 'architecture',
+        openByDefault: true,
         title: 'Architecture & System Design',
         points: [
           'Participated in architecture reviews and contributed to technical decision-making for enterprise insurance solutions serving Lloyd\u2019s London Market.',
@@ -26,6 +30,7 @@ export const experience: Experience[] = [
         ],
       },
       {
+        id: 'development',
         title: 'Development & Delivery',
         points: [
           'Built and maintained RESTful APIs using ASP.NET Core, serving policy management, claims processing, and premium payment workflows.',
@@ -36,6 +41,7 @@ export const experience: Experience[] = [
         ],
       },
       {
+        id: 'quality',
         title: 'Quality & Operations',
         points: [
           'Implemented automated unit and integration testing using xUnit and NUnit, increasing code coverage and reducing regression bugs.',
@@ -69,6 +75,7 @@ export const experience: Experience[] = [
     featured: false,
     groups: [
       {
+        id: 'highlights',
         title: 'Highlights',
         points: [
           'Developed enterprise web applications using ASP.NET Core and Angular, delivering end-to-end features from backend API to frontend UI.',

@@ -112,8 +112,10 @@
   --header-h: 72px;
   --gutter: clamp(1.25rem, 4vw, 3rem);
   --container: min(1240px, 100% - 2 * var(--gutter));
-  --container-left: calc((100% - var(--container)) / 2);
-  --content-left: calc(var(--container-left) + 48px);
+  --container-start: calc((100% - var(--container)) / 2);
+  --content-start: calc(var(--container-start) + 48px);
+  /* Reading direction multiplier for transforms: 1 in LTR, -1 in RTL (set in rtl.css). */
+  --dir: 1;
 }
 
 @font-face {

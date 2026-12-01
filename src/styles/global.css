@@ -1,5 +1,6 @@
 @import './tokens.css';
 @import './diagrams.css';
+@import './rtl.css';
 
 @font-face {
   font-family: 'Bricolage';
@@ -23,6 +24,17 @@
   src: url('/fonts/jetbrains-mono-var.woff2') format('woff2');
 }
 
+/* Arabic subset only. The browser downloads it when a page actually renders Arabic text in a stack that lists it
+   (see rtl.css: only html[lang='ar'] does), so English pages never request it. */
+@font-face {
+  font-family: 'Cairo';
+  font-style: normal;
+  font-weight: 200 1000;
+  font-display: swap;
+  src: url('/fonts/cairo-arabic-var.woff2') format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+
 *,
 *::before,
 *::after {
@@ -34,6 +46,13 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--header-h) + 16px);
   background: var(--bg);
+}
+
+/* The padding above keeps anchor targets and focused page content clear of the sticky header. The header's own
+   controls sit inside that padded strip, so without this the browser scrolls the page up whenever one of them takes
+   keyboard focus. A matching negative scroll margin tells it they are already in view. */
+[data-site-header] * {
+  scroll-margin-top: calc(-1 * (var(--header-h) + 16px));
 }
 
 body {
@@ -126,7 +145,7 @@ main {
 
 /* Reveal gate: content is visible unless the script has confirmed it can reveal it. */
 @media (prefers-reduced-motion: no-preference) {
-  .reveal-ready:not([data-motion='off']) .reveal:not(.is-visible) {
+  .reveal-ready .reveal:not(.is-visible) {
     opacity: 0;
     transform: translateY(24px);
   }
@@ -147,13 +166,4 @@ main {
     animation: none !important;
     transition: none !important;
   }
-}
-html[data-motion='off'] {
-  scroll-behavior: auto;
-}
-html[data-motion='off'] *,
-html[data-motion='off'] *::before,
-html[data-motion='off'] *::after {
-  animation: none !important;
-  transition: none !important;
 }

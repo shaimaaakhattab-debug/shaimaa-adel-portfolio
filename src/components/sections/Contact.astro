@@ -1,60 +1,76 @@
 ---
 import { CV_PATH, socials } from '../../config/site';
-import { profile } from '../../data';
+import { getContent } from '../../data/content';
+import type { Lang } from '../../i18n/config';
+import { isolateLatin } from '../../i18n/bidi';
+import { useTranslations } from '../../i18n/utils';
 import Button from '../ui/Button.astro';
 import Icon from '../ui/Icon.astro';
 import ClosingLines from '../ui/ClosingLines.astro';
+import Txt from '../ui/Txt.astro';
+
+interface Props {
+  lang?: Lang;
+}
+const { lang = 'en' } = Astro.props;
+const t = useTranslations(lang);
+const { profile } = getContent(lang);
+const rtl = lang === 'ar';
+const subject = encodeURIComponent(t.contact.mailtoSubject);
 ---
 
 <section id="contact" aria-labelledby="contact-title" class="band-inverse band">
   <ClosingLines />
   <div class="container inner">
     <header class="head reveal">
-      <p class="mono span"><span class="idx">07</span> <span class="sr-only">Section: </span>span / contact</p>
-      <h2 id="contact-title">Let&rsquo;s talk</h2>
+      <p class="mono span"><span class="idx">07</span> <span class="sr-only">{t.a11y.section}</span>{t.sections.kickerPrefix}{t.sections.labels.contact}</p>
+      <h2 id="contact-title">{t.sections.titles.contact}</h2>
     </header>
     <p class="lead reveal">
-      I am open to conversations about senior backend and team lead roles. Reach me by email, phone or LinkedIn.
+      <Txt text={t.contact.lead} lang={lang} />
+    </p>
+    <p class="note reveal">
+      <Txt text={t.contact.note} lang={lang} />
     </p>
     <ul class="details reveal">
       {
         socials.email && (
           <li>
-            <span class="mono muted">Email</span>
-            <a href={`mailto:${socials.email}`}>{socials.email}</a>
+            <span class="mono muted">{t.contact.email}</span>
+            <a href={`mailto:${socials.email}`} dir={rtl ? 'ltr' : undefined}>{socials.email}</a>
           </li>
         )
       }
       {
         socials.phone && (
           <li>
-            <span class="mono muted">Phone</span>
-            <a href={`tel:${socials.phoneTel}`}>{socials.phone}</a>
+            <span class="mono muted">{t.contact.phone}</span>
+            <a href={`tel:${socials.phoneTel}`} dir={rtl ? 'ltr' : undefined}>{socials.phone}</a>
           </li>
         )
       }
       <li>
-        <span class="mono muted">Location</span>
-        <span class="loc">{profile.location}</span>
+        <span class="mono muted">{t.contact.location}</span>
+        <span class="loc"><Txt text={profile.location} lang={lang} /></span>
       </li>
     </ul>
     <div class="actions reveal">
       {
         socials.linkedin && (
           <Button href={socials.linkedin} external>
-            <Icon name="linkedin" /> Connect on LinkedIn
+            <Icon name="linkedin" /> {rtl ? <Fragment set:html={isolateLatin(t.contact.linkedin)} /> : t.contact.linkedin}
           </Button>
         )
       }
       {
         socials.email && (
-          <Button href={`mailto:${socials.email}`} variant="secondary">
-            <Icon name="mail" /> Send an email
+          <Button href={`mailto:${socials.email}?subject=${subject}`} variant="secondary">
+            <Icon name="mail" /> {t.contact.sendEmail}
           </Button>
         )
       }
-      <Button href={CV_PATH} variant="secondary" download>
-        <Icon name="download" /> Download CV
+      <Button href={CV_PATH} variant="secondary" download hreflang={rtl ? 'en' : undefined}>
+        <Icon name="download" /> {t.cta.cv}
       </Button>
     </div>
   </div>
@@ -75,19 +91,25 @@ import ClosingLines from '../ui/ClosingLines.astro';
   .head {
     display: grid;
     gap: var(--space-3);
-    padding-left: var(--space-4);
-    border-left: 3px solid var(--accent);
+    padding-inline-start: var(--space-4);
+    border-inline-start: 3px solid var(--accent);
   }
   .span {
     color: var(--muted);
   }
   .idx {
     color: var(--accent);
-    margin-right: 0.5em;
+    margin-inline-end: 0.5em;
   }
   h2 {
     font-size: var(--step-4);
     letter-spacing: -0.03em;
+  }
+  .note {
+    max-width: 60ch;
+    color: var(--muted);
+    font-size: var(--step-0);
+    line-height: 1.6;
   }
   .lead {
     font-family: var(--font-display);
@@ -130,11 +152,18 @@ import ClosingLines from '../ui/ClosingLines.astro';
   }
   @media (min-width: 1024px) {
     .head {
-      padding-left: 0;
-      border-left: 0;
+      padding-inline-start: 0;
+      border-inline-start: 0;
     }
     .inner {
       padding-inline-start: 48px;
+    }
+  }
+  /* At 320px the e-mail address would break mid-word; keep it on one line. */
+  @media (max-width: 359px) {
+    .details a {
+      font-size: 1.05rem;
+      letter-spacing: -0.01em;
     }
   }
   @media (min-width: 900px) {

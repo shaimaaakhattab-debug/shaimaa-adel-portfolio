@@ -54,7 +54,7 @@ export const projects: Project[] = [
     confidentialityNote:
       'Details of this project are intentionally kept high-level to respect client confidentiality. Further information can be discussed on request.',
     metaDescription:
-      'Case study: enterprise insurance platform for Lloyd\u2019s London Market. Microservices on .NET and AWS, led by Shaimaa Adel as Senior Software Engineer and Team Lead.',
+      'Case study: enterprise insurance platform for Lloyd\u2019s London Market. Microservices on .NET and AWS, led by Shaimaa Adel.',
   },
   {
     slug: 'networking-platform',
@@ -82,7 +82,7 @@ export const projects: Project[] = [
       'Designed and implemented the SignalR-based real-time communication layer.',
     ],
     metaDescription:
-      'Case study: professional networking platform with ASP.NET Core, Angular, and SignalR real-time messaging. Backend API architecture and data models by Shaimaa Adel.',
+      'Case study: professional networking platform with ASP.NET Core, Angular and SignalR real-time messaging. Backend API and data models by Shaimaa Adel.',
   },
   {
     slug: 'core-audit',
@@ -177,6 +177,6 @@ export const projects: Project[] = [
       },
     ],
     metaDescription:
-      'Case study: freelance corporate website for Core Audit, Certified Accountants and Auditors. Arabic-first RTL site built by Shaimaa Adel with ASP.NET Core MVC, Razor and MailKit.',
+      'Case study: corporate website for Core Audit, Certified Accountants and Auditors. Arabic-first RTL site built with ASP.NET Core MVC, Razor and MailKit.',
   },
 ];

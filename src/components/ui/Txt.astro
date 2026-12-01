@@ -1,0 +1,14 @@
+---
+// Text from portfolio data. English renders as plain text; Arabic isolates Latin technology names, numbers and
+// emails with <bdi dir="ltr"> so mixed Arabic/English text keeps the right order. No wrapper element is added.
+import type { Lang } from '../../i18n/config';
+import { isolateLatin } from '../../i18n/bidi';
+
+interface Props {
+  text: string;
+  lang?: Lang;
+}
+const { text, lang = 'en' } = Astro.props;
+---
+
+{lang === 'ar' ? <Fragment set:html={isolateLatin(text)} /> : text}

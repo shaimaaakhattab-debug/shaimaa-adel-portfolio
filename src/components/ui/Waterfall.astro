@@ -1,12 +1,30 @@
 ---
-import { experience } from '../../data';
+import { getContent } from '../../data/content';
+import type { Lang } from '../../i18n/config';
+import { formatEnd, formatMonth, formatRange } from '../../i18n/format';
+import { useTranslations } from '../../i18n/utils';
 import { waterfall } from '../../utils/trace';
+import Txt from './Txt.astro';
 
+interface Props {
+  lang?: Lang;
+}
+const { lang = 'en' } = Astro.props;
+const t = useTranslations(lang);
+const { experience } = getContent(lang);
+
+// Dates in the data stay machine-readable English; the visible labels and the screen-reader summary are formatted
+// per language. The chart itself is a time axis and always runs left to right.
 const w = waterfall(experience, new Date());
 const byId = Object.fromEntries(w.bars.map((b) => [b.id, b]));
 const dxc = byId['dxc'];
 const smart = byId['smartlink'];
-const summary = experience.map((e) => `${e.company}, ${e.start} to ${e.end}`).join('. ') + '.';
+const dxcJob = experience.find((e) => e.id === 'dxc')!;
+const smartJob = experience.find((e) => e.id === 'smartlink')!;
+const summary =
+  experience
+    .map((e) => t.sections.waterfallItem(e.company, formatMonth(lang, e.start), formatEnd(lang, e.end)))
+    .join('. ') + '.';
 
 // Two geometries from the same data: a wide desktop chart and a compact one for phones.
 const layouts = [
@@ -44,10 +62,10 @@ const layouts = [
       );
     })
   }
-  <p class="sr-only">{summary}</p>
+  <p class="sr-only"><Txt text={summary} lang={lang} /></p>
   <div class="wf-labels" aria-hidden="true">
-    <p class="l"><span class="dot s"></span><span class="mono">Smart Link</span> <span class="muted mono">Oct 2019 &ndash; Nov 2021</span></p>
-    <p class="l"><span class="dot a"></span><span class="mono">DXC Technology Egypt</span> <span class="muted mono">Dec 2021 &ndash; Present</span></p>
+    <p class="l"><span class="dot s"></span><span class="mono"><Txt text={smartJob.company} lang={lang} /></span> <span class="muted mono">{formatRange(lang, smartJob.start, smartJob.end)}</span></p>
+    <p class="l"><span class="dot a"></span><span class="mono"><Txt text={dxcJob.company} lang={lang} /></span> <span class="muted mono">{formatRange(lang, dxcJob.start, dxcJob.end)}</span></p>
   </div>
 </figure>
 
@@ -59,6 +77,8 @@ const layouts = [
     width: 100%;
     height: auto;
     overflow: visible;
+    /* The chart is a time axis: it always runs left to right, also on Arabic pages. */
+    direction: ltr;
   }
   .narrow {
     display: none;

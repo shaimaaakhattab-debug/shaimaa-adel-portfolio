@@ -1,8 +1,16 @@
 ---
 import Icon from '../ui/Icon.astro';
+import type { Lang } from '../../i18n/config';
+import { useTranslations } from '../../i18n/utils';
+
+interface Props {
+  lang?: Lang;
+}
+const { lang = 'en' } = Astro.props;
+const t = useTranslations(lang);
 ---
 
-<button type="button" class="theme-toggle" aria-pressed="false" aria-label="Toggle dark theme" data-theme-toggle>
+<button type="button" class="theme-toggle" aria-pressed="false" aria-label={t.a11y.themeToggle} data-theme-toggle>
   <span class="icon-sun"><Icon name="sun" /></span>
   <span class="icon-moon"><Icon name="moon" /></span>
 </button>

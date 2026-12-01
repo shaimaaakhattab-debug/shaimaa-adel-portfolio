@@ -1,41 +1,78 @@
 ---
 import { CV_PATH } from '../../config/site';
-import { profile } from '../../data';
-import { headlineSegments } from '../../utils/trace';
+import { getContent } from '../../data/content';
+import type { Lang } from '../../i18n/config';
+import { isLatinOnly, isolateLatin, useTranslations } from '../../i18n/utils';
 import Button from '../ui/Button.astro';
 import Icon from '../ui/Icon.astro';
 import HeroTopology from '../ui/HeroTopology.astro';
+import AvailabilityBadge from '../ui/AvailabilityBadge.astro';
 
-const segments = headlineSegments(profile.headline);
-const facts = profile.quickFacts.slice(0, 2);
+interface Photo {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+}
+interface Props {
+  lang?: Lang;
+  /**
+   * Optional professional profile photo. OFF by default: when this prop is not passed, NOTHING is rendered
+   * (no placeholder, no avatar, no stock image). To enable it once the owner supplies and approves a real photo:
+   * put the file in public/ and pass `photo={{ src: '/images/shaimaa.webp', alt: '...', width: 160, height: 160 }}`
+   * from the page. Placement (above the availability badge) must be approved by the owner first.
+   */
+  photo?: Photo | null;
+}
+const { lang = 'en', photo = null } = Astro.props;
+const t = useTranslations(lang);
+const rtl = lang === 'ar';
+const { profile } = getContent(lang);
+const segments = profile.headlineSegments;
+const fact = (id: 'years' | 'led') => profile.quickFacts.find((f) => f.id === id)?.value ?? '';
+const facts = [
+  { value: fact('years'), label: t.hero.factYears },
+  { value: fact('led'), label: t.hero.factLed },
+];
+const sep = rtl ? '، ' : ', ';
 ---
 
 <section class="hero" aria-labelledby="hero-title">
   <div class="container grid">
     <div class="text">
-      <p class="kicker mono"><span class="sr-only">Location: </span>{profile.location}</p>
-      <h1 id="hero-title">{profile.name}</h1>
+      {
+        photo && (
+          <img class="photo" src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} decoding="async" />
+        )
+      }
+      <div class="meta">
+        <AvailabilityBadge label={t.hero.availability} />
+        <p class="kicker mono"><span class="sr-only">{t.hero.locationLabel}</span>{t.hero.location}</p>
+      </div>
+      <h1 id="hero-title">{t.hero.name}</h1>
       <p class="headline">
         {
           segments.map((s, i) => (
             <>
-              <span class="chip">{s}</span>
-              {i < segments.length - 1 && <span class="sr-only">, </span>}
+              <span class="chip" dir={isLatinOnly(s) ? 'ltr' : undefined} lang={rtl && isLatinOnly(s) ? 'en' : undefined}>
+                {s}
+              </span>
+              {i < segments.length - 1 && <span class="sr-only">{sep}</span>}
             </>
           ))
         }
       </p>
-      <p class="intro">{profile.intro}</p>
+      {rtl ? <p class="intro" set:html={isolateLatin(profile.intro)} /> : <p class="intro">{profile.intro}</p>}
       <div class="actions">
-        <Button href={CV_PATH} download><Icon name="download" /> Download CV</Button>
-        <Button href="#contact" variant="secondary">Contact <Icon name="arrow" /></Button>
+        <Button href="#contact">{t.cta.hire} <Icon name="arrow" flip /></Button>
+        <Button href={CV_PATH} download variant="secondary" hreflang={rtl ? 'en' : undefined}><Icon name="download" /> {t.cta.cv}</Button>
       </div>
       <dl class="facts">
         {
           facts.map((f) => (
             <div>
               <dt class="mono muted">{f.label}</dt>
-              <dd>{f.value}</dd>
+              <dd>{rtl ? <bdi dir="ltr">{f.value}</bdi> : f.value}</dd>
             </div>
           ))
         }
@@ -43,7 +80,7 @@ const facts = profile.quickFacts.slice(0, 2);
     </div>
     <div class="art">
       <div class="frame">
-        <HeroTopology />
+        <HeroTopology lang={lang} />
       </div>
     </div>
   </div>
@@ -63,6 +100,19 @@ const facts = profile.quickFacts.slice(0, 2);
     display: grid;
     gap: var(--space-4);
     justify-items: start;
+  }
+  .photo {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--hairline);
+  }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-4);
   }
   .kicker {
     color: var(--signal);
@@ -92,6 +142,10 @@ const facts = profile.quickFacts.slice(0, 2);
     font-weight: 600;
     color: var(--ink);
   }
+  /* The monospace face has a very wide space; Arabic chips use the body stack instead. */
+  :global(html[lang='ar']) .chip {
+    font-family: var(--font-body);
+  }
   .chip:first-child {
     background: var(--ink);
     color: var(--bg);
@@ -101,6 +155,9 @@ const facts = profile.quickFacts.slice(0, 2);
     color: var(--muted);
     font-size: var(--step-1);
     line-height: 1.5;
+  }
+  :global(html[lang='ar']) .intro {
+    line-height: 1.8;
   }
   .actions {
     display: flex;
@@ -137,8 +194,10 @@ const facts = profile.quickFacts.slice(0, 2);
       gap: var(--space-5);
     }
   }
-  /* The diagram sits in a "trace console" frame. Stacked below 1100px, bleeding to the right edge above. */
+  /* The diagram sits in a "trace console" frame. Stacked below 1100px, bleeding to the end edge above
+     (right in English, left in Arabic). Its contents stay LTR. */
   .frame {
+    --glow-x: 68%;
     position: relative;
     width: min(100%, 780px);
     aspect-ratio: 1000 / 980;
@@ -146,12 +205,15 @@ const facts = profile.quickFacts.slice(0, 2);
     border-radius: var(--radius-lg);
     background-color: color-mix(in srgb, var(--surface) 45%, var(--bg));
     background-image:
-      radial-gradient(closest-side at 68% 42%, var(--glow), transparent 85%),
+      radial-gradient(closest-side at var(--glow-x) 42%, var(--glow), transparent 85%),
       radial-gradient(circle, var(--hairline) 1.1px, transparent 1.5px);
     background-size:
       100% 100%,
       26px 26px;
     overflow: hidden;
+  }
+  :global(html[dir='rtl']) .frame {
+    --glow-x: 32%;
   }
   @media (max-width: 639px) {
     .frame {
@@ -182,14 +244,15 @@ const facts = profile.quickFacts.slice(0, 2);
       font-size: 0.82rem;
     }
     .art {
-      margin-right: calc(-1 * var(--bleed));
+      margin-inline-end: calc(-1 * var(--bleed));
     }
     .frame {
       width: auto;
       aspect-ratio: auto;
       height: min(calc(100svh - var(--header-h) - 3rem), 860px);
-      border-right: 0;
-      border-radius: var(--radius-lg) 0 0 var(--radius-lg);
+      border-inline-end: 0;
+      border-start-end-radius: 0;
+      border-end-end-radius: 0;
     }
     h1 {
       font-size: clamp(3.25rem, 4.65vw, 5.25rem);

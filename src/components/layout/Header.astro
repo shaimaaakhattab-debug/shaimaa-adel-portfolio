@@ -1,34 +1,36 @@
 ---
 import Monogram from '../ui/Monogram.astro';
 import ThemeToggle from './ThemeToggle.astro';
-import MotionToggle from './MotionToggle.astro';
 import MobileNav from './MobileNav.astro';
-import Icon from '../ui/Icon.astro';
-import { SITE_NAME, CV_PATH } from '../../config/site';
+import LangSwitcher from './LangSwitcher.astro';
+import type { Lang } from '../../i18n/config';
+import { localePath, useTranslations } from '../../i18n/utils';
 
 interface Props {
   home?: boolean;
+  lang?: Lang;
 }
-const { home = false } = Astro.props;
-const base = home ? '' : '/';
+const { home = false, lang = 'en' } = Astro.props;
+const t = useTranslations(lang);
+const base = home ? '' : localePath(lang, '/');
 const links = [
-  { href: `${base}#about`, label: 'About' },
-  { href: `${base}#experience`, label: 'Experience' },
-  { href: `${base}#projects`, label: 'Projects' },
-  { href: `${base}#skills`, label: 'Skills' },
-  { href: `${base}#leadership`, label: 'Leadership' },
-  { href: `${base}#education`, label: 'Education' },
-  { href: `${base}#contact`, label: 'Contact' },
+  { href: `${base}#about`, label: t.nav.about },
+  { href: `${base}#experience`, label: t.nav.experience },
+  { href: `${base}#projects`, label: t.nav.projects },
+  { href: `${base}#skills`, label: t.nav.skills },
+  { href: `${base}#leadership`, label: t.nav.leadership },
+  { href: `${base}#education`, label: t.nav.education },
+  { href: `${base}#contact`, label: t.nav.contact },
 ];
 ---
 
 <header class="site-header" data-site-header>
   <div class="container bar">
-    <a class="brand" href={home ? '#top' : '/'} aria-label={`${SITE_NAME}, home`}>
+    <a class="brand" href={home ? '#top' : localePath(lang, '/')} aria-label={t.brand.home}>
       <Monogram size={34} />
-      <span class="brand-name">{SITE_NAME}</span>
+      <span class="brand-name">{t.brand.name}</span>
     </a>
-    <nav class="primary" aria-label="Primary">
+    <nav class="primary" aria-label={t.nav.primary}>
       <ul>
         {
           links.map((l) => (
@@ -42,10 +44,10 @@ const links = [
       </ul>
     </nav>
     <div class="actions">
-      <a class="cv" href={CV_PATH} download><Icon name="download" size={16} /> Download CV</a>
-      <MotionToggle />
-      <ThemeToggle />
-      <MobileNav links={links} />
+      <a class="hire" href={`${base}#contact`}>{t.cta.hire}</a>
+      <span class="bar-lang"><LangSwitcher lang={lang} /></span>
+      <ThemeToggle lang={lang} />
+      <MobileNav links={links} lang={lang} hire={`${base}#contact`} />
     </div>
   </div>
 </header>
@@ -73,13 +75,16 @@ const links = [
     min-height: 44px;
     text-decoration: none;
     font-family: var(--font-display);
-    font-size: 1.15rem;
+    font-size: clamp(0.95rem, 4.4vw, 1.15rem);
     font-weight: 700;
     letter-spacing: -0.02em;
   }
+  .brand-name {
+    white-space: nowrap;
+  }
   .primary {
     display: none;
-    margin-left: auto;
+    margin-inline-start: auto;
   }
   .primary ul {
     display: flex;
@@ -90,6 +95,7 @@ const links = [
     align-items: center;
     min-height: 44px;
     padding-inline: 0.65rem;
+    white-space: nowrap;
     font-size: 0.9rem;
     font-weight: 500;
     text-decoration: none;
@@ -109,10 +115,10 @@ const links = [
     align-items: center;
     gap: var(--space-2);
   }
-  .cv {
+  /* Primary header button: "Hire me" / "تواصل معي للعمل". Download CV lives in the hero and contact sections. */
+  .hire {
     display: none;
     align-items: center;
-    gap: 0.5rem;
     min-height: 44px;
     padding: 0 1.1rem;
     border-radius: 999px;
@@ -121,21 +127,45 @@ const links = [
     font-size: 0.9rem;
     font-weight: 600;
     text-decoration: none;
+    white-space: nowrap;
   }
-  .cv:hover {
+  .hire:hover {
     filter: brightness(1.08);
   }
-  @media (min-width: 1000px) {
+  /* Below 1100px the switcher and Hire me live in the mobile menu panel. display:none keeps them unfocusable. */
+  .bar-lang {
+    display: none;
+  }
+  @media (max-width: 479px) {
+    .bar {
+      gap: var(--space-2);
+    }
+    .brand {
+      gap: 0.45rem;
+    }
+    .actions {
+      gap: 0.4rem;
+    }
+  }
+  @media (min-width: 1100px) {
     .primary {
       display: block;
     }
-    .cv {
+    .hire {
+      display: inline-flex;
+    }
+    .bar-lang {
       display: inline-flex;
     }
   }
-  @media (max-width: 359px) {
-    .brand-name {
-      display: none;
+  /* Tighter links at 1100-1279px so the wider Arabic labels stay on one line. */
+  @media (min-width: 1100px) and (max-width: 1279px) {
+    .primary a {
+      padding-inline: 0.45rem;
+      font-size: 0.85rem;
+    }
+    .hire {
+      padding: 0 0.9rem;
     }
   }
 </style>

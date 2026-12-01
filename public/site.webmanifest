@@ -1,7 +1,9 @@
 {
   "name": "Shaimaa Adel",
   "short_name": "Shaimaa Adel",
-  "description": "Portfolio of Shaimaa Adel, Senior Software Engineer and Team Lead.",
+  "description": "Portfolio of Shaimaa Adel, Senior Software Engineer. Backend development with .NET and AWS.",
+  "lang": "en",
+  "dir": "ltr",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#F4EFE6",

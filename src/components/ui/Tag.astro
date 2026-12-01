@@ -1,4 +1,29 @@
-<span class="tag"><slot /></span>
+---
+// Latin-only tags on Arabic pages are marked dir="ltr" lang="en" so the mono face and the character order stay
+// correct. Mixed Arabic/Latin tags isolate the Latin names instead.
+import type { Lang } from '../../i18n/config';
+import { isLatinOnly, isolateLatin } from '../../i18n/bidi';
+
+interface Props {
+  text: string;
+  lang?: Lang;
+}
+const { text, lang = 'en' } = Astro.props;
+const ar = lang === 'ar';
+const latin = ar && isLatinOnly(text);
+---
+
+{
+  latin ? (
+    <span class="tag" dir="ltr" lang="en">
+      {text}
+    </span>
+  ) : ar ? (
+    <span class="tag" set:html={isolateLatin(text)} />
+  ) : (
+    <span class="tag">{text}</span>
+  )
+}
 
 <style>
   .tag {

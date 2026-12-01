@@ -1,38 +1,46 @@
 ---
-import { profile } from '../../data';
-import { sentences } from '../../utils/trace';
+import { getContent } from '../../data/content';
+import type { Lang } from '../../i18n/config';
+import { useTranslations } from '../../i18n/utils';
 import Section from '../ui/Section.astro';
 import SectionHeading from '../ui/SectionHeading.astro';
+import Txt from '../ui/Txt.astro';
 
-const s = sentences(profile.summary);
+interface Props {
+  lang?: Lang;
+}
+const { lang = 'en' } = Astro.props;
+const t = useTranslations(lang);
+const { profile } = getContent(lang);
+const s = profile.summarySentences;
 ---
 
 <Section id="about" headingId="about-title">
-  <SectionHeading index="01" label="about" title="Backend systems and the teams behind them" id="about-title" />
+  <SectionHeading index="01" section="about" id="about-title" lang={lang} />
   <div class="grid">
     <div class="story reveal">
-      <p class="mono label">Profile</p>
-      <p class="stand">{s[0]}</p>
+      <p class="mono label">{t.sections.profile}</p>
+      <p class="stand"><Txt text={s[0]} lang={lang} /></p>
       <blockquote class="pull">
         <span class="q" aria-hidden="true">&ldquo;</span>
-        <p>{s[1]}</p>
+        <p><Txt text={s[1]} lang={lang} /></p>
       </blockquote>
-      <p class="muted">{s[2]}</p>
+      <p class="muted"><Txt text={s[2]} lang={lang} /></p>
     </div>
     <div class="side">
       <ol class="ledger">
         {
-          profile.strengths.map((t, i) => (
+          profile.strengths.map((text, i) => (
             <li class="row reveal" style={`--i:${i}`}>
               <span class="num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-              <p>{t}</p>
+              <p><Txt text={text} lang={lang} /></p>
             </li>
           ))
         }
       </ol>
       <div class="bgblock reveal">
-        <p class="mono label">Background</p>
-        <p class="bg">{profile.background}</p>
+        <p class="mono label">{t.sections.background}</p>
+        <p class="bg"><Txt text={profile.background} lang={lang} /></p>
       </div>
     </div>
   </div>

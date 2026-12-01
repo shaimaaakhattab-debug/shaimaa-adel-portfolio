@@ -4,12 +4,12 @@ import { spawnSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { chromium } from 'playwright';
-import { pages, base, root, startPreview, waitUp, outDir } from './_lib.mjs';
+import { pages, base, root, startPreview, waitUp, reviewDir } from './_lib.mjs';
 
 const label = process.argv[2] || 'main';
 const runs = Number(process.argv[3] || 2);
-const logs = outDir('polish-logs');
-const jsonDir = outDir('polish-logs', `lh-${label}`);
+const logs = reviewDir('logs');
+const jsonDir = reviewDir('logs', `lh-${label}`);
 const summaryFile = join(logs, label === 'main' ? 'lh-summary.txt' : `lh-summary-${label}.txt`);
 
 process.env.CHROME_PATH = chromium.executablePath();

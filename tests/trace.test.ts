@@ -1,20 +1,20 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { headlineSegments, sentences, waterfall, spineProgress, buildDiagramText, parseMonth, packetKeyframes, pointAt, packetCss, sampleCubic } from '../src/utils/trace.ts';
+import { waterfall, spineProgress, buildDiagramText, parseMonth, packetKeyframes, pointAt, packetCss, sampleCubic } from '../src/utils/trace.ts';
 import { profile } from '../src/data/profile.ts';
 import { experience } from '../src/data/experience.ts';
 
 test('headline segments rejoin to the headline', () => {
-  assert.equal(headlineSegments(profile.headline).join(' | '), profile.headline);
+  assert.equal(profile.headlineSegments.join(' | '), profile.headline);
+  assert.equal(profile.headline, 'Senior Software Engineer | Backend Development | .NET | AWS | Microservices');
 });
 
-test('summary splits into three sentences', () => {
-  const s = sentences(profile.summary);
+test('summary is the three sentences joined', () => {
+  const s = profile.summarySentences;
   assert.equal(s.length, 3);
   assert.ok(s[1].startsWith('Proven track record'));
   assert.ok(s[2].startsWith('Skilled in system architecture'));
   assert.equal(s.join(' '), profile.summary);
-  assert.equal(sentences('Built with .NET and CI/CD. Done.').length, 2);
 });
 
 test('waterfall month arithmetic is end-inclusive', () => {

@@ -3,6 +3,17 @@
 // Labels only use words from the diagram allow-list in src/utils/trace.ts. No numbers.
 import Packet from './Packet.astro';
 import type { Pt } from '../../utils/trace';
+import type { Lang } from '../../i18n/config';
+import { useTranslations } from '../../i18n/utils';
+
+interface Props {
+  /** On Arabic pages the diagram hugs the start (right) side of its frame. Node labels and layout stay LTR;
+   *  only the accessible title, description and caption are translated. */
+  lang?: Lang;
+}
+const { lang = 'en' } = Astro.props;
+const rtl = lang === 'ar';
+const t = useTranslations(lang);
 
 interface Plate {
   t: string;
@@ -54,10 +65,10 @@ const deskPackets: { name: string; pts: Pt[]; dur: number; delay: number; rest?:
   { name: 'pk-hero-4', pts: [[437, 550], [798, 550]], dur: 5, delay: 0.6 },
 ];
 const spans = [
-  { t: 'Gateway', a: 0, b: 1, d: 0.8 },
-  { t: 'API', a: 0.08, b: 0.86, d: 1.9 },
-  { t: 'Service', a: 0.2, b: 0.7, d: 3.2 },
-  { t: 'Store', a: 0.4, b: 0.6, d: 6.2 },
+  { t: 'Gateway', a: 0, b: 1, d: 0.5 },
+  { t: 'API', a: 0.08, b: 0.86, d: 1.1 },
+  { t: 'Service', a: 0.2, b: 0.7, d: 1.7 },
+  { t: 'Store', a: 0.4, b: 0.6, d: 2.3 },
 ];
 const TL_X = 160;
 const TL_W = 816;
@@ -75,7 +86,7 @@ const mobEdges = ['M180 178V205H68V224', 'M180 205H292V224', 'M68 276V300H110V33
 const mobAccent: Pt[] = [[180, 50], [180, 302], [250, 302], [250, 360]];
 ---
 
-<div class="topology" data-parallax>
+<div class="topology" data-parallax dir="ltr" lang="en">
   <figure class="art">
     <!-- Desktop -->
     <svg
@@ -84,10 +95,10 @@ const mobAccent: Pt[] = [[180, 50], [180, 302], [250, 302], [250, 360]];
       role="img"
       aria-labelledby="hero-topo-title hero-topo-desc"
       data-animated
-      preserveAspectRatio="xMinYMid meet"
+      preserveAspectRatio={rtl ? 'xMaxYMid meet' : 'xMinYMid meet'}
     >
-      <title id="hero-topo-title">Illustrative system diagram</title>
-      <desc id="hero-topo-desc">A client calls a gateway and an API, which call services. The services use a queue and data stores. A trace timeline below shows nested spans for one request.</desc>
+      <title id="hero-topo-title" lang={lang}>{t.diagram.topologyTitle}</title>
+      <desc id="hero-topo-desc" lang={lang}>{t.diagram.topologyDesc}</desc>
       {zones.map((z) => <rect class="dg-zone" x={z.x} y="36" width={z.w} height="600" rx="16"></rect>)}
       {lanes.map((y) => <path class="dg-lane" d={`M24 ${y}H976`}></path>)}
       {
@@ -149,7 +160,15 @@ const mobAccent: Pt[] = [[180, 50], [180, 302], [250, 302], [250, 360]];
           );
         })
       }
-      <text class="dg-tl-label dg-tl-cap" x="40" y="938" font-size="18">Illustrative system diagram</text>
+      {
+        rtl ? (
+          <text class="dg-tl-label dg-tl-cap" x="976" y="938" font-size="18" lang="ar" direction="rtl" style="font-family:var(--font-body)">
+            {t.diagram.topologyTitle}
+          </text>
+        ) : (
+          <text class="dg-tl-label dg-tl-cap" x="40" y="938" font-size="18">{t.diagram.topologyTitle}</text>
+        )
+      }
     </svg>
 
     <!-- Mobile -->
@@ -161,8 +180,8 @@ const mobAccent: Pt[] = [[180, 50], [180, 302], [250, 302], [250, 360]];
       data-animated
       preserveAspectRatio="xMidYMid meet"
     >
-      <title id="hero-m-title">Illustrative system diagram</title>
-      <desc id="hero-m-desc">A client calls an API, which calls services that use a queue and data stores.</desc>
+      <title id="hero-m-title" lang={lang}>{t.diagram.topologyTitle}</title>
+      <desc id="hero-m-desc" lang={lang}>{t.diagram.topologyMobileDesc}</desc>
       <defs>
         <pattern id="hero-m-dots" width="28" height="28" patternUnits="userSpaceOnUse">
           <circle cx="2" cy="2" r="1.4" class="dg-dot"></circle>
@@ -185,7 +204,7 @@ const mobAccent: Pt[] = [[180, 50], [180, 302], [250, 302], [250, 360]];
         })
       }
     </svg>
-    <figcaption class="mono cap">Illustrative system diagram</figcaption>
+    <figcaption class="mono cap" lang={lang} dir={rtl ? 'rtl' : undefined}>{t.diagram.topologyTitle}</figcaption>
   </figure>
 </div>
 
@@ -218,7 +237,7 @@ const mobAccent: Pt[] = [[180, 50], [180, 302], [250, 302], [250, 360]];
     display: none;
     margin-top: var(--space-2);
     color: var(--muted);
-    text-align: right;
+    text-align: end;
   }
   @media (max-width: 639px) {
     .topology,

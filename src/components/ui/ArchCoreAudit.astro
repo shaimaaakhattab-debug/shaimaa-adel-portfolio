@@ -1,10 +1,14 @@
 ---
 // Core Audit: server-rendered ASP.NET Core MVC with no database. Built only from facts in the project code.
 import Packet from './Packet.astro';
+import type { Lang } from '../../i18n/config';
+import { useTranslations } from '../../i18n/utils';
 interface Props {
   label: string;
+  lang?: Lang;
 }
-const { label } = Astro.props;
+const { label, lang = 'en' } = Astro.props;
+const t = useTranslations(lang);
 
 const W = 170;
 const H = 56;
@@ -28,8 +32,8 @@ const port = [
 ];
 ---
 
-<figure class="arch">
-  <svg class="land" viewBox="0 0 1000 400" role="img" aria-label={label} data-animated preserveAspectRatio="xMidYMid meet">
+<figure class="arch" dir="ltr" lang="en">
+  <svg class="land" viewBox="0 0 1000 400" role="img" aria-label={label} lang={lang} data-animated preserveAspectRatio="xMidYMid meet">
     <defs>
       <marker id="ca-ah" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto-start-reverse">
         <path d="M0 0L10 5L0 10z" fill="var(--accent)"></path>
@@ -68,7 +72,7 @@ const port = [
     <Packet name="pk-ca-3" points={[[370, 238], [370, 345], [880, 345], [880, 246]]} dur={4.5} r={5} />
   </svg>
 
-  <svg class="port" viewBox="0 0 360 450" role="img" aria-label={label} data-animated preserveAspectRatio="xMidYMid meet">
+  <svg class="port" viewBox="0 0 360 450" role="img" aria-label={label} lang={lang} data-animated preserveAspectRatio="xMidYMid meet">
     <defs>
       <marker id="ca-m-ah" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto-start-reverse">
         <path d="M0 0L10 5L0 10z" fill="var(--accent)"></path>
@@ -97,7 +101,7 @@ const port = [
     <Packet name="pk-ca-m1" points={[[180, 72], [180, 152]]} dur={2.2} r={5} accent />
     <Packet name="pk-ca-m2" points={[[180, 202], [180, 230], [265, 230], [265, 252]]} dur={3} r={4} />
   </svg>
-  <figcaption class="dg-caption mono">Generic, high-level view</figcaption>
+  <figcaption class="dg-caption mono" lang={lang} dir={lang === 'ar' ? 'rtl' : undefined}>{t.diagram.generic}</figcaption>
 </figure>
 
 <style>

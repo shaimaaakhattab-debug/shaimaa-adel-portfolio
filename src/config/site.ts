@@ -3,15 +3,13 @@
  * Canonical URLs, sitemap, Open Graph URLs, JSON-LD and robots.txt all derive from SITE_URL.
  */
 
-// TEMPORARY: change to production domain here only.
-export const SITE_URL = 'https://shaimaa-portfolio.pages.dev';
+// Production URL (Cloudflare Pages). Change the domain here only.
+export const SITE_URL = 'https://shaimaa-adel-portfolio.pages.dev';
 
 export const SITE_NAME = 'Shaimaa Adel';
 
-export const SITE_DESCRIPTION =
-  'Portfolio of Shaimaa Adel, Senior Software Engineer and Team Lead with 7+ years of experience building enterprise-scale, cloud-native systems with .NET and AWS.';
-
-export const OG_IMAGE = '/og-image.png';
+/** One social card per language. Page descriptions live in the UI dictionary (src/i18n/ui.ts). */
+export const OG_IMAGES = { en: '/og-image.png', ar: '/og-image-ar.png' } as const;
 
 export const CV_PATH = '/cv/Shaimaa-Adel-CV.pdf';
 

@@ -1,0 +1,57 @@
+---
+// A plain link to the same page in the other language, so it works without JavaScript.
+// src/scripts/lang.ts stores the explicit choice and carries the current section hash on click.
+// The visible text is the other language's own name; the aria-label is in the current page language.
+import { LANG_META, type Lang } from '../../i18n/config';
+import { alternatePath, otherLang, useTranslations } from '../../i18n/utils';
+
+interface Props {
+  lang: Lang;
+  class?: string;
+}
+const { lang, class: className = '' } = Astro.props;
+const t = useTranslations(lang);
+const target = otherLang(lang);
+const href = alternatePath(Astro.url.pathname);
+---
+
+<a
+  class:list={['lang-switch', className]}
+  href={href}
+  hreflang={LANG_META[target].hreflang}
+  rel="alternate"
+  aria-label={t.lang.switchAria}
+  data-lang-switch={target}><span lang={LANG_META[target].htmlLang}>{t.lang.switchLabel}</span></a
+>
+
+<style>
+  .lang-switch {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 0.85rem;
+    border: 1.5px solid var(--ui);
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease;
+  }
+  .lang-switch:hover {
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
+  }
+  @media (max-width: 479px) {
+    .lang-switch {
+      padding: 0 0.6rem;
+      font-size: 0.85rem;
+    }
+  }
+</style>

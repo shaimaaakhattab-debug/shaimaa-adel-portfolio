@@ -6,8 +6,22 @@ interface Props {
   download?: boolean;
   external?: boolean;
   class?: string;
+  /** Language of the linked document, e.g. 'en' for the English CV linked from an Arabic page. */
+  hreflang?: string;
+  lang?: string;
+  dir?: 'ltr' | 'rtl';
 }
-const { href, variant = 'primary', type = 'button', download = false, external = false, class: className = '' } = Astro.props;
+const {
+  href,
+  variant = 'primary',
+  type = 'button',
+  download = false,
+  external = false,
+  class: className = '',
+  hreflang,
+  lang,
+  dir,
+} = Astro.props;
 const cls = `btn btn--${variant} ${className}`;
 ---
 
@@ -19,11 +33,14 @@ const cls = `btn btn--${variant} ${className}`;
       download={download ? '' : undefined}
       target={external ? '_blank' : undefined}
       rel={external ? 'noopener noreferrer' : undefined}
+      hreflang={hreflang}
+      lang={lang}
+      dir={dir}
     >
       <slot />
     </a>
   ) : (
-    <button class={cls} type={type}>
+    <button class={cls} type={type} lang={lang} dir={dir}>
       <slot />
     </button>
   )
@@ -53,8 +70,13 @@ const cls = `btn btn--${variant} ${className}`;
   .btn svg {
     transition: transform 0.25s var(--ease);
   }
+  /* Directional icons (.icon-dir) are mirrored with the `scale` property, which also mirrors this nudge, so only
+     the other icons need the reading-direction multiplier. */
   .btn:hover svg {
     transform: translateX(2px);
+  }
+  .btn:hover svg:not(.icon-dir) {
+    transform: translateX(calc(2px * var(--dir)));
   }
   .btn--primary {
     background: var(--accent);

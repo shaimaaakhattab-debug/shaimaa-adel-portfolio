@@ -5,7 +5,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-export const PORT = 4330;
+export const PORT = Number(process.env.PORT) || 4340;
 export const base = process.env.BASE_URL || `http://localhost:${PORT}`;
 export const outDir = (...p) => {
   const d = join(root, '.review', ...p);
@@ -13,13 +13,32 @@ export const outDir = (...p) => {
   return d;
 };
 
+// Evidence output (screenshots, logs) lives outside the worktree, in the main checkout's git-ignored .review/.
+// Override with REVIEW_DIR. From the worktree (<main>/.worktrees/bilingual) that is <main>/.review/bilingual.
+export const reviewDir = (...p) => {
+  const d = join(process.env.REVIEW_DIR || join(root, '..', '..', '.review', 'bilingual'), ...p);
+  mkdirSync(d, { recursive: true });
+  return d;
+};
+
+// Every page of the site in both languages. `slug` links the two languages of the same case study.
 export const pages = [
-  { key: 'home', url: '/' },
-  { key: 'lloyds', url: '/projects/lloyds-london-market/' },
-  { key: 'networking', url: '/projects/networking-platform/' },
-  { key: 'core-audit', url: '/projects/core-audit/' },
-  { key: '404', url: '/does-not-exist/' },
+  { key: 'home', url: '/', lang: 'en', kind: 'home' },
+  { key: 'lloyds', url: '/projects/lloyds-london-market/', lang: 'en', kind: 'case', slug: 'lloyds-london-market' },
+  { key: 'networking', url: '/projects/networking-platform/', lang: 'en', kind: 'case', slug: 'networking-platform' },
+  { key: 'core-audit', url: '/projects/core-audit/', lang: 'en', kind: 'case', slug: 'core-audit' },
+  { key: '404', url: '/does-not-exist/', lang: 'en', kind: '404' },
+  { key: 'home-ar', url: '/ar/', lang: 'ar', kind: 'home' },
+  { key: 'lloyds-ar', url: '/ar/projects/lloyds-london-market/', lang: 'ar', kind: 'case', slug: 'lloyds-london-market' },
+  { key: 'networking-ar', url: '/ar/projects/networking-platform/', lang: 'ar', kind: 'case', slug: 'networking-platform' },
+  { key: 'core-audit-ar', url: '/ar/projects/core-audit/', lang: 'ar', kind: 'case', slug: 'core-audit' },
+  // The preview (and Cloudflare Pages) answers an unknown /ar/... path with the root English 404.html, so the
+  // Arabic 404 document is addressed directly. It is served with status 200 and is noindex.
+  { key: '404-ar', url: '/ar/404.html', lang: 'ar', kind: '404' },
 ];
+
+export const viewports = [320, 360, 390, 414, 768, 1100, 1440];
+export const is404 = (url) => url.includes('does-not-exist');
 
 export function startPreview() {
   if (process.env.BASE_URL) return null;
@@ -59,12 +78,24 @@ export async function open(browser, url, opts = {}) {
   const errors = [];
   page.on('console', (m) => {
     // The 404 page's own document response is expected to be a 404.
-    if (m.type() === 'error' && !(url.includes('does-not-exist') && /404/.test(m.text()))) errors.push(m.text());
+    // Covers both /does-not-exist/ and /ar/does-not-exist/.
+    if (m.type() === 'error' && !(is404(url) && /404/.test(m.text()))) errors.push(m.text());
   });
   page.on('pageerror', (e) => errors.push(String(e)));
+  const failed = [];
+  const fonts = [];
+  page.on('requestfailed', (r) => failed.push(r.url()));
+  page.on('response', async (r) => {
+    if (r.status() >= 400 && !is404(r.url())) failed.push(`${r.status()} ${r.url()}`);
+    if (/\.woff2(\?|$)/.test(r.url())) {
+      try {
+        fonts.push({ url: r.url(), bytes: (await r.body()).length });
+      } catch {}
+    }
+  });
   await page.goto(base + url, { waitUntil: 'networkidle' });
   await page.evaluate(() => document.fonts.ready);
-  return { ctx, page, errors };
+  return { ctx, page, errors, failed, fonts };
 }
 
 // Bring the page to a stable, representative frame: fonts ready, every .reveal shown,

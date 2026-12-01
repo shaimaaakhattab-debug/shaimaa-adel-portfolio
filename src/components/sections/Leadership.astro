@@ -1,6 +1,16 @@
 ---
-import { leadership } from '../../data';
+import { getContent } from '../../data/content';
+import type { Lang } from '../../i18n/config';
+import { useTranslations } from '../../i18n/utils';
 import Icon from '../ui/Icon.astro';
+import Txt from '../ui/Txt.astro';
+
+interface Props {
+  lang?: Lang;
+}
+const { lang = 'en' } = Astro.props;
+const t = useTranslations(lang);
+const { leadership } = getContent(lang);
 
 const icons = ['users', 'git', 'compass', 'layers', 'chat'] as const;
 ---
@@ -8,18 +18,18 @@ const icons = ['users', 'git', 'compass', 'layers', 'chat'] as const;
 <section id="leadership" aria-labelledby="leadership-title" class="band-inverse band">
   <div class="container inner">
     <header class="head reveal">
-      <p class="mono span"><span class="idx">05</span> <span class="sr-only">Section: </span>span / leadership</p>
-      <h2 id="leadership-title">Leadership</h2>
+      <p class="mono span"><span class="idx">05</span> <span class="sr-only">{t.a11y.section}</span>{t.sections.kickerPrefix}{t.sections.labels.leadership}</p>
+      <h2 id="leadership-title">{t.sections.titles.leadership}</h2>
     </header>
-    <div class="scroller" tabindex="0" role="region" aria-label="Leadership highlights">
+    <div class="scroller" tabindex="0" role="region" aria-label={t.a11y.leadershipRegion}>
     <ol class="strip">
       {
         leadership.map((l, i) => (
           <li class="pt reveal" style={`--i:${i}`}>
             <span class="num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
             <span class="ic"><Icon name={icons[i % icons.length]} size={26} /></span>
-            <h3>{l.title}</h3>
-            <p>{l.text}</p>
+            <h3><Txt text={l.title} lang={lang} /></h3>
+            <p><Txt text={l.text} lang={lang} /></p>
           </li>
         ))
       }
@@ -38,15 +48,15 @@ const icons = ['users', 'git', 'compass', 'layers', 'chat'] as const;
     display: grid;
     gap: var(--space-3);
     margin-bottom: var(--space-7);
-    padding-left: var(--space-4);
-    border-left: 3px solid var(--accent);
+    padding-inline-start: var(--space-4);
+    border-inline-start: 3px solid var(--accent);
   }
   .span {
     color: var(--muted);
   }
   .idx {
     color: var(--accent);
-    margin-right: 0.5em;
+    margin-inline-end: 0.5em;
   }
   h2 {
     font-size: var(--step-4);
@@ -98,8 +108,8 @@ const icons = ['users', 'git', 'compass', 'layers', 'chat'] as const;
   }
   @media (min-width: 1024px) {
     .head {
-      padding-left: 0;
-      border-left: 0;
+      padding-inline-start: 0;
+      border-inline-start: 0;
     }
     .inner {
       padding-inline-start: 48px;
