@@ -32,9 +32,9 @@ const count = (files, re) => {
   }
   return `${n} ${hits.slice(0, 4).join(' ')}`;
 };
-const absent = ['linear-gradient', 'radial-gradient', 'conic-gradient', 'shaimaa-adel\\.pages\\.dev', 'DXC\\.LM\\.SDK', 'github\\.com'];
+const absent = ['linear-gradient', 'radial-gradient', 'conic-gradient', 'shaimaa-adel\\.pages\\.dev', 'DXC\\.LM\\.SDK', 'github\\.com', 'shaimaa-adel-07a18a139'];
 for (const a of absent) console.log(`ABSENT ${a}: dist=${count(distText, new RegExp(a, 'gi'))} | src=${count(srcFiles, new RegExp(a, 'gi'))}`);
-const present = ['شيماء عادل', 'hreflang="ar"', 'og:locale" content="ar_AR"', 'Senior Software Engineer', 'Backend Development', 'Microservices', 'shaimaaakhattab@gmail\\.com', '\\+20 115 308 7285', 'tel:\\+201153087285', 'mailto:shaimaaakhattab@gmail\\.com', 'linkedin\\.com/in/shaimaa-adel-07a18a139'];
+const present = ['شيماء عادل', 'hreflang="ar"', 'og:locale" content="ar_AR"', 'Senior Software Engineer', 'Backend Development', 'Microservices', 'shaimaaakhattab@gmail\\.com', '\\+20 115 308 7285', 'tel:\\+201153087285', 'mailto:shaimaaakhattab@gmail\\.com', 'https://www\\.linkedin\\.com/in/shaimaa-adel/'];
 for (const p of present) console.log(`PRESENT ${p}: dist=${count(distText, new RegExp(p, 'g'))}`);
 const home = readFileSync(join(root, 'dist', 'index.html'), 'utf8');
 const edu = home.match(/<section[^>]*id="education"[\s\S]*?<\/section>/);

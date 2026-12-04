@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { ui } from '../src/i18n/ui.ts';
 import { formatRange } from '../src/i18n/format.ts';
 import { profile as enProfile } from '../src/data/profile.ts';
@@ -160,7 +161,6 @@ test('no forbidden Arabic renderings of technical terms', () => {
     'بدون خوادم',
     'عديمة الخوادم',
     'البرمجة الثنائية',
-    'تطبيق تواصل اجتماعي',
     'التطوير الخلفي',
     'الحوسبة السحابية',
     'مراجعة الكود',
@@ -174,9 +174,10 @@ test('no forbidden Arabic renderings of technical terms', () => {
     'إلى حتى الآن',
   ];
   for (const s of arStrings) for (const f of forbidden) assert.ok(!s.includes(f), `"${f}" found in: ${s}`);
-  // The Experience group counters stay as they were ("3 points" / "3 نقاط"); owner decision.
+  // The English Experience group counter stays "3 points"; the Arabic site shows no count label at all.
   assert.equal(ui.en.sections.points(3), '3 points');
-  assert.equal(ui.ar.sections.points(3), '3 نقاط');
+  assert.equal(ui.ar.sections.points(3), '');
+  for (const s of arStrings) assert.doesNotMatch(s, /نقاط|نقطتان|نقطة واحدة/, s);
   assert.ok(!/(^|\s)(من|from)\s/.test(ui.ar.sections.waterfallItem('DXC', 'ديسمبر 2021', 'حتى الآن')));
   assert.equal(ui.ar.sections.waterfallItem('DXC', 'ديسمبر 2021', 'حتى الآن'), 'DXC، ديسمبر 2021 \u2013 حتى الآن');
 });
@@ -186,7 +187,42 @@ test('established technical terms appear in English in the Arabic copy', () => {
   for (const term of ['Microservices', 'Serverless', 'Pair Programming', 'Code Reviews', 'Stored Procedures', 'Cloud Computing', 'Backend Development', 'Event-Driven Architecture']) {
     assert.ok(text.includes(term), `${term} missing from the Arabic copy`);
   }
-  assert.ok(arProjects.find((p) => p.slug === 'networking-platform')!.summary.includes('منصة تواصل مهني متكاملة'));
+  // Networking: the body says "social networking application" (as the English source does); the title mirrors the
+  // English title "Professional Networking Platform".
+  const networking = arProjects.find((p) => p.slug === 'networking-platform')!;
+  assert.ok(networking.summary.includes('تطبيق تواصل اجتماعي متكامل (Full Stack) مبني باستخدام'));
+  assert.ok(networking.context.includes('تطبيق تواصل اجتماعي متكامل (Full Stack) مبني باستخدام'));
+  assert.equal(networking.title, 'منصة تواصل مهني');
+  assert.ok(arProfile.summary.includes('خبرة مثبتة في قيادة فرق هندسية') && !arProfile.summary.includes('سجل حافل'));
+  assert.ok(arExperience[0].groups.find((g) => g.id === 'quality')!.points.some((p) => p.includes('وحقّقتُ في الحوادث')));
+  // Lloyd's meta description carries her official title.
+  const lloyds = arProjects.find((p) => p.slug === 'lloyds-london-market')!;
+  assert.ok(lloyds.metaDescription.includes('مهندسة برمجيات أولى (Backend) وقائدة فريق'));
+  assert.doesNotMatch(lloyds.metaDescription, /Senior Backend Engineer/);
+});
+
+test('the conjunction و is followed by a no-break space (U+00A0) before any Latin term in Arabic copy', () => {
+  // Fails on "وAngular", "و.NET", "و7" (attached), on "و Angular" with a normal space (U+0020, which can break
+  // the line and strand the و), and on "و" + an isolate. Ordinary Arabic words starting with و are untouched.
+  const attached = /(?<![\u0600-\u06FF])\u0648(?=[A-Za-z0-9]|\.[A-Za-z]|<bdi|<span)/;
+  const normalSpace = /(?<![\u0600-\u06FF])\u0648 (?=[A-Za-z0-9]|\.[A-Za-z]|<bdi|<span)/;
+  for (const s of arStrings) {
+    assert.doesNotMatch(s, attached, s);
+    assert.doesNotMatch(s, normalSpace, s);
+  }
+  assert.ok(arStrings.some((s) => /\u0648\u00A0(Angular|AWS|Pair Programming|\.NET)/.test(s)));
+  // The checks themselves reject the bad forms.
+  assert.match('و Angular', normalSpace);
+  assert.match('وAngular', attached);
+  assert.doesNotMatch('و\u00A0Angular', normalSpace);
+  assert.doesNotMatch('و\u00A0Angular', attached);
+  // Generated Arabic assets: the manifest.
+  const manifest = readFileSync(new URL('../public/ar/site.webmanifest', import.meta.url), 'utf8');
+  assert.doesNotMatch(manifest, attached);
+  assert.doesNotMatch(manifest, normalSpace);
+  assert.match(manifest, /\u0648\u00A0AWS/);
+  // The approved phrase starts with an ordinary Arabic word and is left alone.
+  assert.ok(arStrings.some((s) => s.includes('وقلّل الأخطاء التي تؤثر على وظائف كانت تعمل سابقًا')));
 });
 
 /** Arabic renderings that must not come back: these terms stay in English. */
@@ -284,6 +320,13 @@ test('SEO strings fit their limits and differ per language', () => {
   assert.equal(ui.en.meta.defaultTitle, 'Shaimaa Adel | Senior Software Engineer & Team Lead | .NET & AWS');
   assert.notEqual(ui.en.meta.defaultTitle, ui.ar.meta.defaultTitle);
   assert.notEqual(ui.en.meta.homeDescription, ui.ar.meta.homeDescription);
+});
+
+test('the approved Regression phrase is present verbatim in the Arabic copy', () => {
+  const approved = 'وقلّل الأخطاء التي تؤثر على وظائف كانت تعمل سابقًا';
+  const quality = arExperience[0].groups.find((g) => g.id === 'quality')!;
+  assert.ok(quality.points[0].includes(approved), quality.points[0]);
+  assert.ok(arStrings.some((s) => s.includes(approved)));
 });
 
 test('Arabic copy uses Western digits and no tatweel padding', () => {

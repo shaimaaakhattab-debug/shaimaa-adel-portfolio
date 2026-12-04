@@ -33,7 +33,7 @@ function writeManifests() {
     'ar/site.webmanifest': {
       name: 'شيماء عادل',
       short_name: 'شيماء عادل',
-      description: 'الملف المهني لشيماء عادل، مهندسة برمجيات أولى. Backend Development باستخدام .NET وAWS.',
+      description: 'معرض أعمال شيماء عادل، مهندسة برمجيات أولى. Backend Development باستخدام .NET و\u00A0AWS.',
       lang: 'ar',
       dir: 'rtl',
       start_url: '/ar/',

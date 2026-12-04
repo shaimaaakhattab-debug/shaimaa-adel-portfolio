@@ -69,7 +69,7 @@ const roles = [
                     <summary>
                       <span class="n mono" aria-hidden="true">{pad(i)}</span>
                       <span class="gt"><Txt text={g.title} lang={lang} /></span>
-                      <span class="mono count muted">{t.sections.points(g.points.length)}</span>
+                      {lang !== 'ar' && <span class="mono count muted">{t.sections.points(g.points.length)}</span>}
                     </summary>
                     <ul>{g.points.map((p) => <li><Txt text={p} lang={lang} /></li>)}</ul>
                   </details>

@@ -142,10 +142,10 @@ export const en = {
 
 export const ar: typeof en = {
   meta: {
-    defaultTitle: 'شيماء عادل | مهندسة برمجيات أولى وقائدة فريق | .NET وAWS',
+    defaultTitle: 'شيماء عادل | مهندسة برمجيات أولى وقائدة فريق | .NET و\u00A0AWS',
     homeDescription:
-      'مهندسة برمجيات أولى بخبرة تزيد على 7 سنوات في بناء أنظمة Backend للمؤسسات باستخدام C# وASP.NET Core وMicroservices وAWS. متاحة لمشاريع العمل الحر.',
-    ogImageAlt: 'شيماء عادل، مهندسة برمجيات أولى. Backend Development باستخدام .NET وAWS وMicroservices.',
+      'مهندسة برمجيات أولى بخبرة تزيد على 7 سنوات في بناء أنظمة Backend للمؤسسات باستخدام C# و\u00A0ASP.NET Core و\u00A0Microservices و\u00A0AWS. متاحة لمشاريع العمل الحر.',
+    ogImageAlt: 'شيماء عادل، مهندسة برمجيات أولى. Backend Development باستخدام .NET و\u00A0AWS و\u00A0Microservices.',
     jobTitle: 'مهندسة برمجيات أولى',
     notFoundTitle: 'الصفحة غير موجودة',
     notFoundDescription: 'الصفحة المطلوبة غير موجودة.',
@@ -173,7 +173,7 @@ export const ar: typeof en = {
   },
   a11y: {
     themeToggle: 'تبديل الوضع الداكن',
-    section: 'القسم: ',
+    section: 'القسم ',
     newTab: '(يفتح في تبويب جديد)',
     breadcrumb: 'مسار التنقل',
     caseStudies: 'دراسات الحالة',
@@ -201,7 +201,7 @@ export const ar: typeof en = {
       contact: 'تواصل معي',
     },
     titles: {
-      about: 'أنظمة Backend والفرق التي تقف خلفها',
+      about: 'أنظمة Backend والفرق التي تبنيها',
       experience: 'الخبرة المهنية',
       projects: 'مشاريع مختارة',
       skills: 'Skills',
@@ -212,7 +212,8 @@ export const ar: typeof en = {
     profile: 'نبذة مهنية',
     background: 'الخلفية',
     now: 'الآن',
-    points: (n: number) => (n === 1 ? 'نقطة واحدة' : n === 2 ? 'نقطتان' : n <= 10 ? `${n} نقاط` : `${n} نقطة`),
+    // The point-count label is UI chrome; it is not rendered on the Arabic site (Experience.astro skips an empty label).
+    points: (_n: number) => '',
     waterfallItem: (company: string, start: string, end: string) => `${company}، ${start} \u2013 ${end}`,
     environment: 'التقنيات المستخدمة',
     readLloyds: 'قراءة دراسة حالة Lloyd\u2019s',
@@ -222,8 +223,8 @@ export const ar: typeof en = {
     languages: 'اللغات',
   },
   contact: {
-    lead: 'أرحّب بالتواصل بشأن أدوار Senior Backend وTeam Lead. يمكنكم مراسلتي عبر البريد الإلكتروني أو الهاتف أو LinkedIn.',
-    note: 'متاحة لمشاريع العمل الحر عن بُعد، والعمل بنظام العقود، وفرص الدوام الجزئي. يمكنني العمل مع عملاء في المملكة العربية السعودية ودوليًا. مقرّي القاهرة، مصر، وأعمل عن بُعد.',
+    lead: 'يسعدني التواصل بخصوص فرص العمل كمهندسة برمجيات أولى (Backend) أو قائدة فريق. يمكنكم مراسلتي عبر البريد الإلكتروني أو الهاتف أو LinkedIn.',
+    note: 'متاحة لمشاريع العمل الحر عن بُعد، والأعمال التعاقدية، وفرص الدوام الجزئي. يمكنني العمل مع عملاء في المملكة العربية السعودية ودوليًا. مقرّي في القاهرة، مصر، وأعمل عن بُعد.',
     email: 'البريد الإلكتروني',
     phone: 'الهاتف',
     location: 'الموقع',
@@ -249,7 +250,7 @@ export const ar: typeof en = {
     scope: 'المشكلة والنطاق',
     architecture: 'هندسة النظام',
     technologies: 'التقنيات',
-    built: 'ما قمتُ ببنائه',
+    built: 'ما بنيتُه',
     contribution: 'مساهمتي',
     responsive: 'التجاوب مع الشاشات ودعم RTL',
     screenshots: 'لقطات شاشة من الموقع المباشر',
@@ -267,8 +268,8 @@ export const ar: typeof en = {
   diagram: {
     topologyTitle: 'مخطط توضيحي للنظام',
     topologyDesc:
-      'يستدعي عميل بوابة Gateway وواجهة API، وهما تستدعيان الخدمات. تستخدم الخدمات طابورًا ومخازن بيانات. يعرض الشريط الزمني أدناه مقاطع متداخلة لطلب واحد.',
-    topologyMobileDesc: 'يستدعي عميل واجهة API، وهي تستدعي خدمات تستخدم طابورًا ومخازن بيانات.',
+      'يستدعي Client كلًا من Gateway و\u00A0API، وتستدعي API بدورها عدة Services تستخدم Queue ومخازن بيانات. ويعرض Trace Timeline أدناه Spans متداخلة لطلب واحد.',
+    topologyMobileDesc: 'يستدعي Client واجهة API، وهي تستدعي عدة Services تستخدم Queue ومخازن بيانات.',
     generic: 'عرض عام عالي المستوى',
   },
 };

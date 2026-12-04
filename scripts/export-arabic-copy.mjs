@@ -82,7 +82,7 @@ table([
   ['Section kicker', `${en.sections.kickerPrefix}${en.sections.labels.experience}`, `${ar.sections.kickerPrefix}${ar.sections.labels.experience}`],
   ['Section title', en.sections.titles.experience, ar.sections.titles.experience],
   ['Environment label', en.sections.environment, ar.sections.environment],
-  ['Points counter (3)', en.sections.points(3), ar.sections.points(3)],
+  ['Points counter (3)', en.sections.points(3), '(not shown on the Arabic site)'],
   ['Case study link', en.sections.readLloyds, ar.sections.readLloyds],
 ]);
 enExperience.forEach((e, i) => {

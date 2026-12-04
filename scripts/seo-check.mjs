@@ -29,7 +29,7 @@ const OG_FILE = { en: 'og-image.png', ar: 'og-image-ar.png' };
 const MANIFEST = { en: '/site.webmanifest', ar: '/ar/site.webmanifest' };
 const HOME_TITLE = {
   en: 'Shaimaa Adel | Senior Software Engineer & Team Lead | .NET & AWS',
-  ar: 'شيماء عادل | مهندسة برمجيات أولى وقائدة فريق | .NET وAWS',
+  ar: 'شيماء عادل | مهندسة برمجيات أولى وقائدة فريق | .NET و\u00A0AWS',
 };
 const url = (path) => new URL(path, SITE_URL).toString();
 const decode = (s) =>

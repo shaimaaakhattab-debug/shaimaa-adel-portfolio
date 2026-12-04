@@ -61,6 +61,45 @@ test('an attached Arabic conjunction stays outside the isolate', () => {
   assert.equal(isolateLatin('فAWS'), `ف${b('AWS')}`);
 });
 
+// The conjunction و takes a NO-BREAK SPACE (U+00A0) before a Latin term, so a line can never end with a stranded و.
+const NB = '\u00A0';
+const WAW_NORMAL_SPACE = /(?<![\u0600-\u06FF])\u0648 (?=<bdi|[A-Za-z0-9]|\.[A-Za-z])/;
+const WAW_ATTACHED = /(?<![\u0600-\u06FF])\u0648(?=<bdi|[A-Za-z0-9]|\.[A-Za-z])/;
+
+test('the conjunction و is followed by a no-break space (U+00A0), kept outside the isolate', () => {
+  assert.equal(isolateLatin(`و${NB}Pair Programming`), `و${NB}${b('Pair Programming')}`);
+  assert.equal(isolateLatin(`و${NB}Angular`), `و${NB}${b('Angular')}`);
+  assert.equal(isolateLatin(`و${NB}.NET`), `و${NB}${b('.NET')}`);
+  assert.equal(isolateLatin(`.NET و${NB}AWS`), `${b('.NET')} و${NB}${b('AWS')}`);
+  assert.equal(isolateLatin(`ASP.NET Core و${NB}Angular`), `${b('ASP.NET Core')} و${NB}${b('Angular')}`);
+  assert.equal(isolateLatin(`Cloud Computing و${NB}DevOps`), `${b('Cloud Computing')} و${NB}${b('DevOps')}`);
+  assert.equal(isolateLatin(`عبر و${NB}LinkedIn`), `عبر و${NB}${b('LinkedIn')}`);
+  // The no-break space is neither stripped, doubled, converted to a normal space nor moved into the isolate.
+  const html = isolateLatin(`و${NB}Angular`);
+  assert.doesNotMatch(html, /\u0648<bdi|<bdi[^>]*>\u00A0|\u0648[\s\u00A0]{2,}/);
+  assert.ok(html.startsWith(`\u0648${NB}<bdi`));
+  assert.match(isolateLatin(`باستخدام C# و${NB}Docker`), /<\/bdi> \u0648\u00A0<bdi/);
+  for (const ok of [html, isolateLatin(`ASP.NET Core و${NB}Angular`)]) {
+    assert.doesNotMatch(ok, WAW_NORMAL_SPACE);
+    assert.doesNotMatch(ok, WAW_ATTACHED);
+  }
+});
+
+test('a standalone و followed by a normal space (U+0020) or attached to a Latin term is rejected', () => {
+  // The helper keeps whatever space it is given, so the source copy rule is what catches these forms.
+  for (const bad of ['و Angular', 'و .NET', 'ASP.NET Core و Angular', 'عبر و LinkedIn']) {
+    assert.match(isolateLatin(bad), WAW_NORMAL_SPACE, bad);
+  }
+  for (const bad of ['وAngular', 'و.NET', '.NET وAWS', 'وAWS']) {
+    assert.match(isolateLatin(bad), WAW_ATTACHED, bad);
+  }
+  // Ordinary Arabic words that start with و are never flagged.
+  for (const fine of ['والتوثيق', 'وقلّل الأخطاء', 'وظائف Angular']) {
+    assert.doesNotMatch(isolateLatin(fine), WAW_NORMAL_SPACE, fine);
+    assert.doesNotMatch(isolateLatin(fine), WAW_ATTACHED, fine);
+  }
+});
+
 test('Arabic text and Arabic punctuation are never wrapped', () => {
   assert.equal(isolateLatin('الخدمات المصغّرة، والبرمجة.'), 'الخدمات المصغّرة، والبرمجة.');
   assert.equal(isolateLatin('خبرة 7+ سنوات في .NET.'), `خبرة ${b('7+')} سنوات في ${b('.NET')}.`);

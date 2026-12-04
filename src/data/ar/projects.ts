@@ -15,13 +15,13 @@ export const projects: Project[] = [
       'مسارات إدارة وثائق التأمين ومعالجة المطالبات وسداد الأقساط، متاحة عبر RESTful APIs.',
       'بوابة خدمة ذاتية للعملاء.',
       'خدمات أساسية للمنصة قابلة للنشر المستقل وعزل الأعطال والتوسع الأفقي.',
-      'مسارات عمل غير متزامنة وقنوات إشعارات بنمط Event-Driven.',
+      'مسارات عمل غير متزامنة وقنوات إشعارات تعمل وفق نهج Event-Driven.',
     ],
     architectureNote:
-      'نظرة عامة على النهج: Microservices Architecture مع RESTful APIs مبنية على ASP.NET Core، وخدمات Cloud-Native وServerless على AWS باستخدام Lambda وAPI Gateway. تدير SQS وSNS مسارات العمل غير المتزامنة بنمط Event-Driven وقنوات الإشعارات، مع تخزين البيانات في DynamoDB وElastiCache وSQL Server. المخطط عام، ويستبعد التفاصيل الداخلية عمدًا.',
+      'نظرة عامة على النهج: Microservices Architecture مع RESTful APIs مبنية على ASP.NET Core، وخدمات Cloud-Native و\u00A0Serverless على AWS باستخدام Lambda و\u00A0API Gateway. تتولى SQS و\u00A0SNS تشغيل مسارات العمل غير المتزامنة وقنوات الإشعارات وفق Event-Driven Architecture، مع تخزين البيانات في DynamoDB و\u00A0ElastiCache و\u00A0SQL Server. المخطط عام، ولا يتضمن التفاصيل الداخلية عن قصد.',
     diagram: 'lloyds',
     diagramLabel:
-      'مخطط عام لهندسة النظام: العميل، وAPI Gateway، وخدمات ASP.NET Core وLambda، ورسائل SQS وSNS، ومخازن البيانات (DynamoDB وElastiCache وSQL Server).',
+      'مخطط عام لهندسة النظام: العميل، و\u00A0API Gateway، وخدمات ASP.NET Core و\u00A0Lambda، ورسائل SQS و\u00A0SNS، ومخازن البيانات (DynamoDB و\u00A0ElastiCache و\u00A0SQL Server).',
     technologies: [
       'ASP.NET Core',
       'C#',
@@ -42,19 +42,19 @@ export const projects: Project[] = [
       'CI/CD',
     ],
     contribution: [
-      'عملت مهندسة برمجيات أولى (Backend) وقائدة فريق، وأسهمت في هندسة النظام وتطوير APIs وتسليم عمل الفريق.',
-      'قادت فريقًا هندسيًا متخصصًا في Backend يضم 6+ مطوّرين لأكثر من سنة ونصف، وتولّت قيادة تسليم ميزات معقدة لمنصة التأمين في مواعيدها المحددة.',
-      'شاركت في Architecture Reviews وأسهمت في اتخاذ القرارات التقنية.',
-      'صمّمت Microservices Architecture قابلة للتوسع، تتيح النشر المستقل للخدمات الأساسية في المنصة وعزل الأعطال والتوسع الأفقي.',
-      'بنت RESTful APIs باستخدام ASP.NET Core، ونفّذت المصادقة القائمة على JWT والتفويض حسب الأدوار عبر Microservices.',
-      'طوّرت خدمات Serverless على AWS، واستخدمت SQS/SNS لتطبيق Event-Driven Architecture في مسارات العمل غير المتزامنة وقنوات الإشعارات.',
-      'وثّقت APIs باستخدام Swagger / OpenAPI، مما قلّل زمن التكامل لدى فرق Frontend والجهات الخارجية.',
-      'نفّذت اختبارات آلية من نوع Unit Tests وIntegration Tests، وفرضت الجودة عبر SonarQube ضمن CI/CD، وراقبت بيئة الإنتاج باستخدام Kibana.',
+      'شغلتُ منصب مهندسة برمجيات أولى (Backend) وقائدة فريق، وأسهمتُ في هندسة النظام وتطوير APIs وتسليم أعمال الفريق.',
+      'قدتُ فريق Backend يضم 6+ مطوّرين لأكثر من سنة ونصف، وأدرتُ تسليم ميزات معقدة لمنصة التأمين في مواعيدها المحددة.',
+      'شاركتُ في Architecture Reviews، وأسهمتُ في القرارات التقنية.',
+      'صمّمتُ Microservices Architecture قابلة للتوسع، تتيح النشر المستقل للخدمات الأساسية في المنصة وعزل الأعطال والتوسع الأفقي.',
+      'بنيتُ RESTful APIs باستخدام ASP.NET Core، ونفّذتُ المصادقة القائمة على JWT والتفويض حسب الأدوار عبر Microservices.',
+      'طوّرتُ خدمات Serverless على AWS، واستخدمتُ SQS/SNS لتنفيذ Event-Driven Architecture في مسارات العمل غير المتزامنة وقنوات الإشعارات.',
+      'وثّقتُ APIs باستخدام Swagger / OpenAPI، مما قلّل زمن التكامل لدى فرق Frontend والجهات الخارجية.',
+      'نفّذتُ اختبارات آلية من نوع Unit Tests و\u00A0Integration Tests، وفرضتُ الجودة عبر SonarQube ضمن CI/CD، وراقبتُ بيئة الإنتاج باستخدام Kibana.',
     ],
     confidentialityNote:
-      'تُعرض تفاصيل هذا المشروع بشكل عام عمدًا احترامًا لسرية بيانات العميل. يمكن مناقشة مزيد من المعلومات عند الطلب.',
+      'تُعرض تفاصيل هذا المشروع بصورة عامة عن قصد، حفاظًا على سرية معلومات العميل. ويمكن مناقشة مزيد من التفاصيل عند الطلب.',
     metaDescription:
-      'دراسة حالة: منصة تأمين مؤسسية تخدم Lloyd\u2019s London Market، مبنية على Microservices باستخدام .NET وAWS بقيادة شيماء عادل، مهندسة برمجيات أولى وقائدة فريق.',
+      'دراسة حالة: منصة تأمين مؤسسية تخدم Lloyd\u2019s London Market على Microservices باستخدام .NET و\u00A0AWS، بقيادة شيماء عادل، مهندسة برمجيات أولى (Backend) وقائدة فريق.',
   },
   {
     slug: 'networking-platform',
@@ -62,26 +62,26 @@ export const projects: Project[] = [
     shortTitle: 'منصة التواصل المهني',
     role: 'تصميم وتنفيذ Backend',
     summary:
-      'منصة تواصل مهني متكاملة (Full Stack) مبنية باستخدام ASP.NET Core وAngular، وتضم علاقات المستخدمين وإدارة الأصدقاء والمراسلة الفورية.',
+      'تطبيق تواصل اجتماعي متكامل (Full Stack) مبني باستخدام ASP.NET Core و\u00A0Angular، ويضم علاقات المستخدمين وإدارة الأصدقاء والمراسلة الفورية.',
     context:
-      'منصة تواصل مهني متكاملة (Full Stack) مبنية باستخدام ASP.NET Core وAngular. تضم علاقات المستخدمين وإدارة الأصدقاء والمراسلة الفورية.',
+      'تطبيق تواصل اجتماعي متكامل (Full Stack) مبني باستخدام ASP.NET Core و\u00A0Angular. يضم علاقات المستخدمين وإدارة الأصدقاء والمراسلة الفورية.',
     scope: [
       'علاقات المستخدمين وإدارة الأصدقاء.',
       'مراسلة فورية بين المستخدمين.',
       'واجهة Backend API يستهلكها عميل Angular.',
     ],
     architectureNote:
-      'نظرة عامة: عميل Angular يستدعي ASP.NET Core API مدعومة بمخزن بيانات، وطبقة SignalR توفّر الاتصال الفوري (Real-time) للعملاء المتصلين.',
+      'نظرة عامة: يستدعي عميل Angular واجهة ASP.NET Core API مدعومة بمخزن بيانات، وتتولى طبقة SignalR الاتصال الفوري بالعملاء المتصلين.',
     diagram: 'networking',
-    diagramLabel: 'مخطط عام لهندسة النظام: عميل Angular، وASP.NET Core API، ومخزن بيانات، وطبقة SignalR للاتصال الفوري.',
+    diagramLabel: 'مخطط عام لهندسة النظام: عميل Angular، و\u00A0ASP.NET Core API، ومخزن بيانات، وطبقة SignalR للاتصال الفوري.',
     technologies: ['ASP.NET Core', 'C#', 'Angular', 'SignalR', 'REST APIs'],
     contribution: [
-      'صمّمت ونفّذت هندسة Backend API.',
-      'صمّمت ونفّذت نماذج البيانات.',
-      'صمّمت ونفّذت طبقة الاتصال الفوري المبنية على SignalR.',
+      'صمّمتُ ونفّذتُ هندسة Backend API.',
+      'صمّمتُ ونفّذتُ نماذج البيانات.',
+      'صمّمتُ ونفّذتُ طبقة الاتصال الفوري المبنية على SignalR.',
     ],
     metaDescription:
-      'دراسة حالة: منصة تواصل مهني باستخدام ASP.NET Core وAngular ومراسلة فورية عبر SignalR. تصميم Backend API ونماذج البيانات من تنفيذ شيماء عادل.',
+      'دراسة حالة: منصة تواصل مهني باستخدام ASP.NET Core و\u00A0Angular ومراسلة فورية عبر SignalR. تصميم Backend API ونماذج البيانات من تنفيذ شيماء عادل.',
   },
   {
     slug: 'core-audit',
@@ -98,14 +98,14 @@ export const projects: Project[] = [
     scope: [
       'الصفحة الرئيسية وصفحات من نحن والخدمات والتواصل، مع صفحة تفصيلية لكل خدمة.',
       'نموذج تواصل مع التحقق من البيانات على جهة الخادم ورسائل بالعربية، يرسل كل استفسار بالبريد الإلكتروني إلى الشركة.',
-      'تخطيط عربي بالأساس بنمط RTL يعمل على الهواتف وأجهزة سطح المكتب.',
-      'أساسيات SEO: عنوان ووصف لكل صفحة، وروابط canonical، ووسوم Open Graph، وStructured Data، وSitemap مولّد تلقائيًا.',
+      'تخطيط RTL عربي يعمل على الهواتف وأجهزة سطح المكتب.',
+      'أساسيات SEO: عنوان ووصف لكل صفحة، وروابط canonical، ووسوم Open Graph، و\u00A0Structured Data، و\u00A0Sitemap مولّد تلقائيًا.',
     ],
     architectureNote:
-      'تطبيق ASP.NET Core MVC يُعرض من جهة الخادم دون قاعدة بيانات. تعرض Controllers لكل من Home وAbout وServices وContact واجهات Razor Views مبنية من Razor Partials مشتركة للرأس والتذييل وبطاقات الخدمات ودعوة اتخاذ إجراء. تأتي نصوص الصفحات من ContentService مركزية، وتُربط بيانات العلامة التجارية والتواصل من appsettings.json بفئة SiteSettings من نوع Strongly Typed. ويتحقق Contact Controller من النموذج ثم يرسله عبر MailKit باستخدام SMTP مع SSL.',
+      'تطبيق ASP.NET Core MVC يُعرض من جهة الخادم دون قاعدة بيانات. تتولى Controllers الخاصة بصفحات Home و\u00A0About و\u00A0Services و\u00A0Contact عرض Razor Views المبنية من Razor Partials مشتركة للرأس والتذييل وبطاقات الخدمات ودعوة اتخاذ إجراء. تأتي نصوص الصفحات من ContentService مركزية، وتُربط بيانات العلامة التجارية والتواصل من appsettings.json بفئة SiteSettings من نوع Strongly Typed. ويتحقق Contact Controller من النموذج ثم يرسله عبر MailKit باستخدام SMTP مع SSL.',
     diagram: 'coreaudit',
     diagramLabel:
-      'مخطط لهندسة النظام: يستدعي المتصفح Controllers في ASP.NET Core MVC، وهي تعرض Razor Views وRazor Partials باستخدام ContentService وSiteSettings. ويُرسَل نموذج التواصل إلى Contact Controller الذي يرسل البريد الإلكتروني عبر MailKit وSMTP.',
+      'مخطط لهندسة النظام: يستدعي المتصفح Controllers في ASP.NET Core MVC، وهي تعرض Razor Views و\u00A0Razor Partials باستخدام ContentService و\u00A0SiteSettings. ويُرسَل نموذج التواصل إلى Contact Controller الذي يرسل البريد الإلكتروني عبر MailKit و\u00A0SMTP.',
     technologies: [
       'ASP.NET Core MVC',
       '.NET 8',
@@ -119,19 +119,19 @@ export const projects: Project[] = [
       'Moq',
     ],
     contribution: [
-      'طوّرت الموقع للعميل كمشروع عمل حر باستخدام ASP.NET Core MVC وRazor Views.',
-      'بنت Razor Partials قابلة لإعادة الاستخدام للرأس والتذييل وبطاقات الخدمات وأقسام دعوة اتخاذ إجراء.',
-      'جعلت ContentService مركزية لنصوص الصفحات العربية، وربطت بيانات العلامة التجارية والتواصل بإعدادات SiteSettings من نوع Strongly Typed.',
-      'نفّذت نموذج التواصل مع التحقق من البيانات على جهة الخادم ورسائل بالعربية وحماية antiforgery وحقل honeypot لمنع الرسائل المزعجة، مع إرسال الاستفسارات عبر MailKit باستخدام SMTP مع SSL.',
-      'نسّقت التصميم باستخدام Bootstrap 5 RTL وملف أنماط مخصص بالأزرق الداكن والذهبي من الشعار الرسمي، مع الخطين العربيين Cairo وTajawal.',
-      'أضفت تحسينات صغيرة باستخدام Vanilla JavaScript: زر العودة إلى الأعلى وسلوك قائمة التنقل على الجوال.',
-      'أضفت بيانات SEO لكل صفحة، ووسوم Open Graph، وStructured Data، وSitemap مولّد من مسارات الموقع.',
-      'كتبت Unit Tests باستخدام xUnit وMoq لمسار التواصل وخدمة المحتوى وخدمات إرسال البريد وSitemap.',
+      'طوّرتُ الموقع للعميل كمشروع عمل حر باستخدام ASP.NET Core MVC و\u00A0Razor Views.',
+      'بنيتُ Razor Partials قابلة لإعادة الاستخدام للرأس والتذييل وبطاقات الخدمات وأقسام دعوة اتخاذ إجراء.',
+      'جمعتُ نصوص الصفحات العربية في ContentService مركزية، وربطتُ بيانات العلامة التجارية والتواصل بإعدادات SiteSettings من نوع Strongly Typed.',
+      'نفّذتُ نموذج التواصل مع التحقق من البيانات على جهة الخادم ورسائل بالعربية وحماية antiforgery وحقل honeypot لمنع الرسائل المزعجة، مع إرسال الاستفسارات عبر MailKit باستخدام SMTP مع SSL.',
+      'نسّقتُ التصميم باستخدام Bootstrap 5 RTL وملف أنماط مخصص بالأزرق الداكن والذهبي من الشعار الرسمي، مع الخطين العربيين Cairo و\u00A0Tajawal.',
+      'أضفتُ تحسينات صغيرة باستخدام Vanilla JavaScript: زر العودة إلى الأعلى وسلوك قائمة التنقل على الجوال.',
+      'أضفتُ بيانات SEO لكل صفحة، ووسوم Open Graph، و\u00A0Structured Data، و\u00A0Sitemap مولّد من مسارات الموقع.',
+      'كتبتُ Unit Tests باستخدام xUnit و\u00A0Moq لمسار التواصل وخدمة المحتوى وخدمات إرسال البريد و\u00A0Sitemap.',
     ],
     responsive: [
-      'عربي بالأساس: تُقدَّم الصفحات بالسمتين lang="ar" وdir="rtl"، ويعتمد التخطيط على Bootstrap 5 RTL.',
-      'على الهواتف تتحول قائمة التنقل إلى قائمة تُغلق عند النقر على رابط أو خارج القائمة أو بمفتاح Escape، وتحافظ على تزامن aria-expanded.',
-      'رابط Skip to Content، وعناصر Semantic Landmarks، وتنقل قابل للوصول بلوحة المفاتيح.',
+      'عربي بالأساس: تُقدَّم الصفحات بالسمتين lang="ar" و\u00A0dir="rtl"، ويعتمد التخطيط على Bootstrap 5 RTL.',
+      'تتحول قائمة التنقل على الهواتف إلى قائمة تُغلق بالنقر على أحد الروابط أو خارجها أو بمفتاح Escape، مع الحفاظ على تزامن aria-expanded.',
+      'رابط skip-to-content، وعناصر semantic landmarks، وتنقل يمكن استخدامه بلوحة المفاتيح.',
     ],
     screenshots: [
       {
@@ -140,7 +140,7 @@ export const projects: Project[] = [
         height: 900,
         device: 'desktop',
         caption: 'الصفحة الرئيسية، سطح المكتب',
-        alt: 'الصفحة الرئيسية لموقع كور أوديت على سطح المكتب: واجهة رئيسية بالأزرق الداكن تعرض اسم الشركة بالعربية بالذهبي، وزرّين لدعوة اتخاذ إجراء، وأربع بطاقات مميزات.',
+        alt: 'الصفحة الرئيسية لموقع كور أوديت على سطح المكتب: قسم افتتاحي بالأزرق الداكن يعرض اسم الشركة بالعربية بالذهبي، وزرّين لدعوة اتخاذ إجراء، وأربع بطاقات مميزات.',
       },
       {
         src: '/images/projects/core-audit/services-desktop.webp',
