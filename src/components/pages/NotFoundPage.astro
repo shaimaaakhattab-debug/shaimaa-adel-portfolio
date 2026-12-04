@@ -1,0 +1,76 @@
+---
+// Shared 404 page for both languages. Both routes are noindex.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Button from '../ui/Button.astro';
+import Icon from '../ui/Icon.astro';
+import NotFoundArt from '../ui/NotFoundArt.astro';
+import type { Lang } from '../../i18n/config';
+import { localePath, useTranslations } from '../../i18n/utils';
+
+interface Props {
+  lang?: Lang;
+}
+const { lang = 'en' } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<BaseLayout lang={lang} title={t.meta.notFoundTitle} description={t.meta.notFoundDescription} noindex noAlternates>
+  <section class="nf container" aria-labelledby="nf-title">
+    <div class="text">
+      <p class="code" aria-hidden="true" dir="ltr">404</p>
+      <h1 id="nf-title">{t.notFound.heading}</h1>
+      <p class="muted">{t.notFound.body}</p>
+      <div class="actions">
+        <Button href={localePath(lang, '/')}><Icon name="arrow-left" flip /> {t.notFound.home}</Button>
+        <Button href={localePath(lang, '/#projects')} variant="secondary">{t.notFound.projects} <Icon name="arrow" flip /></Button>
+      </div>
+    </div>
+    <div class="art" dir="ltr" lang="en">
+      <NotFoundArt />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .nf {
+    display: grid;
+    gap: var(--space-7);
+    align-items: center;
+    padding-block: var(--space-8);
+    min-height: calc(100svh - var(--header-h) - 160px);
+  }
+  .text {
+    display: grid;
+    gap: var(--space-5);
+    justify-items: start;
+  }
+  .code {
+    font-family: var(--font-display);
+    font-size: clamp(6rem, 3rem + 14vw, 14rem);
+    font-weight: 800;
+    line-height: 0.85;
+    letter-spacing: -0.05em;
+    color: var(--accent);
+  }
+  h1 {
+    font-size: var(--step-3);
+    max-width: 18ch;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+  .art {
+    padding: var(--space-6) var(--space-3);
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    display: grid;
+    place-items: center;
+  }
+  @media (min-width: 960px) {
+    .nf {
+      grid-template-columns: 5fr 6fr;
+    }
+  }
+</style>

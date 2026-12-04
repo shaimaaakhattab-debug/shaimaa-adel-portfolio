@@ -8,10 +8,8 @@ export const SITE_URL = 'https://shaimaa-adel-portfolio.pages.dev';
 
 export const SITE_NAME = 'Shaimaa Adel';
 
-export const SITE_DESCRIPTION =
-  'Portfolio of Shaimaa Adel, Senior Software Engineer and Team Lead with 7+ years of experience building enterprise-scale, cloud-native systems with .NET and AWS.';
-
-export const OG_IMAGE = '/og-image.png';
+/** One social card per language. Page descriptions live in the UI dictionary (src/i18n/ui.ts). */
+export const OG_IMAGES = { en: '/og-image.png', ar: '/og-image-ar.png' } as const;
 
 export const CV_PATH = '/cv/Shaimaa-Adel-CV.pdf';
 
@@ -20,8 +18,8 @@ export const CV_PATH = '/cv/Shaimaa-Adel-CV.pdf';
  * An empty string hides the link everywhere (hero, footer, contact, JSON-LD).
  */
 export const socials = {
-  // NOTE: the CV only shows the word "LinkedIn". This URL comes from the earlier portfolio and must be confirmed.
-  linkedin: 'https://linkedin.com/in/shaimaa-adel-07a18a139',
+  // LinkedIn profile URL confirmed by the owner.
+  linkedin: 'https://www.linkedin.com/in/shaimaa-adel/',
   // Set the GitHub profile URL here once confirmed. Empty = hidden everywhere.
   github: '',
   // Published with the owner's explicit authorisation. Empty = hidden everywhere.

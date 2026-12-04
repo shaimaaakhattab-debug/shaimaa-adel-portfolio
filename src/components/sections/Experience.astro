@@ -1,20 +1,30 @@
 ---
-import { experience, profile, projects } from '../../data';
+import { getContent } from '../../data/content';
+import type { Lang } from '../../i18n/config';
+import { formatRange } from '../../i18n/format';
+import { localePath, useTranslations } from '../../i18n/utils';
 import Section from '../ui/Section.astro';
 import SectionHeading from '../ui/SectionHeading.astro';
 import Waterfall from '../ui/Waterfall.astro';
 import TeamGlyphs from '../ui/TeamGlyphs.astro';
 import Tag from '../ui/Tag.astro';
+import Txt from '../ui/Txt.astro';
 import Icon from '../ui/Icon.astro';
+
+interface Props {
+  lang?: Lang;
+}
+const { lang = 'en' } = Astro.props;
+const t = useTranslations(lang);
+const { experience, profile, projects } = getContent(lang);
 
 const dxc = experience.find((e) => e.id === 'dxc')!;
 const smart = experience.find((e) => e.id === 'smartlink')!;
-const lead = profile.quickFacts[1];
-const openGroups = new Set(['Leadership & Team Management', 'Architecture & System Design']);
+const leadValue = profile.quickFacts.find((f) => f.id === 'led')?.value ?? '';
 const lloyds = projects.find((p) => p.slug === 'lloyds-london-market');
 
 const year = (v: string) => v.match(/\d{4}/)?.[0] ?? v;
-const range = (e: { start: string; end: string }) => `${year(e.start)} \u2013 ${/\d{4}/.test(e.end) ? year(e.end) : 'Now'}`;
+const range = (e: { start: string; end: string }) => `${year(e.start)} \u2013 ${/\d{4}/.test(e.end) ? year(e.end) : t.sections.now}`;
 const pad = (i: number) => String(i + 1).padStart(2, '0');
 const roles = [
   { e: dxc, kind: 'dxc', id: 'dxc-role' },
@@ -23,8 +33,8 @@ const roles = [
 ---
 
 <Section id="experience" headingId="experience-title">
-  <SectionHeading index="02" label="experience" title="Experience" id="experience-title" />
-  <Waterfall />
+  <SectionHeading index="02" section="experience" id="experience-title" lang={lang} />
+  <Waterfall lang={lang} />
 
   <div class="roles">
     {
@@ -32,12 +42,12 @@ const roles = [
         <article class={`role ${kind} reveal`} aria-labelledby={id}>
           <header class="rail">
             <p class="yrs">{range(e)}</p>
-            <h3 id={id}>{e.role}</h3>
-            <p class="co">{e.company}</p>
+            <h3 id={id}><Txt text={e.role} lang={lang} /></h3>
+            <p class="co"><Txt text={e.company} lang={lang} /></p>
             <p class="mono when">
-              {e.start} &ndash; {e.end}
+              {formatRange(lang, e.start, e.end)}
               <br />
-              <span class="muted">{e.location}</span>
+              <span class="muted"><Txt text={e.location} lang={lang} /></span>
             </p>
           </header>
 
@@ -45,8 +55,8 @@ const roles = [
             {kind === 'dxc' && (
               <div class="lead-band">
                 <div class="big">
-                  <span class="val">{lead.value}</span>
-                  <span class="lbl mono">{lead.label}</span>
+                  <span class="val">{lang === 'ar' ? <bdi dir="ltr">{leadValue}</bdi> : leadValue}</span>
+                  <span class="lbl mono">{t.hero.factLed}</span>
                 </div>
                 <TeamGlyphs />
               </div>
@@ -55,34 +65,34 @@ const roles = [
             <div class="ledger">
               {e.groups.map((g, i) =>
                 kind === 'dxc' ? (
-                  <details class={`group ${g.title.startsWith('Leadership') ? 'is-lead' : ''}`} open={openGroups.has(g.title)}>
+                  <details class={`group ${g.id === 'leadership' ? 'is-lead' : ''}`} open={Boolean(g.openByDefault)}>
                     <summary>
                       <span class="n mono" aria-hidden="true">{pad(i)}</span>
-                      <span class="gt">{g.title}</span>
-                      <span class="mono count muted">{g.points.length} points</span>
+                      <span class="gt"><Txt text={g.title} lang={lang} /></span>
+                      {lang !== 'ar' && <span class="mono count muted">{t.sections.points(g.points.length)}</span>}
                     </summary>
-                    <ul>{g.points.map((p) => <li>{p}</li>)}</ul>
+                    <ul>{g.points.map((p) => <li><Txt text={p} lang={lang} /></li>)}</ul>
                   </details>
                 ) : (
                   <div class="group">
                     <div class="head">
                       <span class="n mono" aria-hidden="true">{pad(i)}</span>
-                      <p class="gt">{g.title}</p>
+                      <p class="gt"><Txt text={g.title} lang={lang} /></p>
                     </div>
-                    <ul>{g.points.map((p) => <li>{p}</li>)}</ul>
+                    <ul>{g.points.map((p) => <li><Txt text={p} lang={lang} /></li>)}</ul>
                   </div>
                 )
               )}
             </div>
 
             <div class="env">
-              <p class="mono muted">Environment</p>
-              <ul class="chips">{e.environment.map((t) => <li><Tag>{t}</Tag></li>)}</ul>
+              <p class="mono muted">{t.sections.environment}</p>
+              <ul class="chips">{e.environment.map((name) => <li><Tag text={name} lang={lang} /></li>)}</ul>
             </div>
             {
               kind === 'dxc' && lloyds && (
-                <a class="case" href={`/projects/${lloyds.slug}/`}>
-                  Read the Lloyd&rsquo;s case study <Icon name="arrow" size={16} />
+                <a class="case" href={localePath(lang, `/projects/${lloyds.slug}/`)}>
+                  <Txt text={t.sections.readLloyds} lang={lang} /> <Icon name="arrow" size={16} flip />
                 </a>
               )
             }
@@ -207,7 +217,7 @@ const roles = [
   summary {
     cursor: pointer;
     list-style: none;
-    padding-right: 28px;
+    padding-inline-end: 28px;
     position: relative;
   }
   summary::-webkit-details-marker {
@@ -216,7 +226,7 @@ const roles = [
   summary::after {
     content: '';
     position: absolute;
-    right: 4px;
+    inset-inline-end: 4px;
     top: 50%;
     width: 9px;
     height: 9px;
@@ -249,23 +259,23 @@ const roles = [
   }
   .count {
     font-size: var(--step--1);
-    margin-left: auto;
+    margin-inline-start: auto;
   }
   .group ul {
     display: grid;
     gap: 12px;
     margin-top: var(--space-3);
-    padding-left: calc(2ch + var(--space-3));
+    padding-inline-start: calc(2ch + var(--space-3));
   }
   .group li {
     position: relative;
-    padding-left: 22px;
+    padding-inline-start: 22px;
     line-height: 1.6;
   }
   .group li::before {
     content: '';
     position: absolute;
-    left: 0;
+    inset-inline-start: 0;
     top: 0.62em;
     width: 6px;
     height: 6px;

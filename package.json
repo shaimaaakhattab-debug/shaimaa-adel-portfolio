@@ -19,12 +19,14 @@
     "xbrowser": "node scripts/xbrowser.mjs",
     "lh": "node scripts/lh.mjs",
     "test": "node --test \"tests/**/*.test.ts\"",
-    "og": "node scripts/generate-og.mjs"
+    "og": "node scripts/generate-og.mjs",
+    "seo": "node scripts/seo-check.mjs"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@axe-core/playwright": "^4.14.1",
     "@fontsource-variable/bricolage-grotesque": "^5.3.0",
+    "@fontsource-variable/cairo": "^5.3.0",
     "@fontsource-variable/inter": "^5.3.0",
     "@fontsource-variable/jetbrains-mono": "^5.3.0",
     "playwright": "^1.65.1",

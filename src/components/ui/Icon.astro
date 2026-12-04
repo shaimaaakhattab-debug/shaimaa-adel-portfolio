@@ -11,8 +11,6 @@ type Name =
   | 'close'
   | 'arrow-up'
   | 'arrow-left'
-  | 'pause'
-  | 'play'
   | 'layers'
   | 'cloud'
   | 'check'
@@ -27,11 +25,14 @@ type Name =
 interface Props {
   name: Name;
   size?: number;
+  /** Mirror the icon in RTL (directional icons such as arrows). */
+  flip?: boolean;
 }
-const { name, size = 18 } = Astro.props;
+const { name, size = 18, flip = false } = Astro.props;
 ---
 
 <svg
+  class={flip ? 'icon-dir' : undefined}
   width={size}
   height={size}
   viewBox="0 0 24 24"
@@ -54,8 +55,6 @@ const { name, size = 18 } = Astro.props;
   {name === 'moon' && <path d="M20 14.500A8 8 0 019.500 4 8 8 0 1020 14.500z" />}
   {name === 'menu' && <path d="M4 7h16M4 12h16M4 17h16" />}
   {name === 'close' && <path d="M6 6l12 12M18 6L6 18" />}
-  {name === 'pause' && <path d="M8 5v14M16 5v14" />}
-  {name === 'play' && <path d="M7 5l12 7-12 7z" />}
   {name === 'layers' && <path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5" />}
   {name === 'cloud' && <path d="M7 18a4.500 4.500 0 01-.5-9A6 6 0 0118 10a4 4 0 010 8z" />}
   {name === 'check' && <path d="M5 12.500l4.500 4.500L19 7" />}

@@ -1,15 +1,24 @@
 ---
+import type { Lang } from '../../i18n/config';
+import { isolateLatin } from '../../i18n/bidi';
+import { useTranslations } from '../../i18n/utils';
+
 interface Props {
   index: string;
-  label: string;
-  title: string;
+  section: 'about' | 'experience' | 'projects' | 'skills' | 'leadership' | 'education';
   id: string;
+  lang?: Lang;
 }
-const { index, label, title, id } = Astro.props;
+const { index, section, id, lang = 'en' } = Astro.props;
+const t = useTranslations(lang);
+const label = t.sections.labels[section];
+const title = lang === 'ar' ? isolateLatin(t.sections.titles[section]) : t.sections.titles[section];
+// Some Arabic labels are English (the Skills section); isolate them so they read correctly inside the RTL line.
+const labelHtml = isolateLatin(label);
 ---
 
 <header class="section-heading reveal">
-  <p class="mono span"><span class="idx">{index}</span> <span class="sr-only">Section: </span>span / {label}</p>
+  <p class="mono span"><span class="idx">{index}</span> <span class="sr-only">{t.a11y.section}</span>{t.sections.kickerPrefix}{lang === 'ar' ? <Fragment set:html={labelHtml} /> : label}</p>
   <h2 id={id} set:html={title} />
 </header>
 
@@ -18,13 +27,13 @@ const { index, label, title, id } = Astro.props;
     margin-bottom: var(--space-7);
     display: grid;
     gap: var(--space-3);
-    padding-left: var(--space-4);
-    border-left: 3px solid var(--accent);
+    padding-inline-start: var(--space-4);
+    border-inline-start: 3px solid var(--accent);
   }
   @media (min-width: 1024px) {
     .section-heading {
-      padding-left: 0;
-      border-left: 0;
+      padding-inline-start: 0;
+      border-inline-start: 0;
     }
   }
   .span {
@@ -32,7 +41,7 @@ const { index, label, title, id } = Astro.props;
   }
   .idx {
     color: var(--accent);
-    margin-right: 0.5em;
+    margin-inline-end: 0.5em;
   }
   h2 {
     font-size: var(--step-4);

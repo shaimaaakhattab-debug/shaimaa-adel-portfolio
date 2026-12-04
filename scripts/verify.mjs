@@ -12,7 +12,7 @@ const sum = (f) => dist.filter(f).reduce((a, p) => a + statSync(p).size, 0);
 console.log('dist files:', dist.length, 'total bytes:', sum(() => true));
 console.log('JS bytes:', sum((p) => p.endsWith('.js')), 'CSS bytes:', sum((p) => p.endsWith('.css')), 'font bytes:', sum((p) => p.endsWith('.woff2')));
 console.log('HTML pages:', dist.filter((p) => p.endsWith('.html')).map((p) => relative(join(root, 'dist'), p)).join(', '));
-for (const f of ['index.html', 'projects/lloyds-london-market/index.html', 'projects/networking-platform/index.html', '404.html', 'sitemap-index.xml', 'sitemap-0.xml', 'robots.txt', 'favicon.svg', 'favicon.ico', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'site.webmanifest', 'og-image.png', 'cv/Shaimaa-Adel-CV.pdf', '_headers'])
+for (const f of ['index.html', 'projects/lloyds-london-market/index.html', 'projects/networking-platform/index.html', 'projects/core-audit/index.html', 'ar/index.html', 'ar/projects/lloyds-london-market/index.html', 'ar/projects/networking-platform/index.html', 'ar/projects/core-audit/index.html', '404.html', 'ar/404.html', 'sitemap-index.xml', 'sitemap-0.xml', 'robots.txt', 'favicon.svg', 'favicon.ico', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'site.webmanifest', 'ar/site.webmanifest', 'og-image.png', 'og-image-ar.png', 'cv/Shaimaa-Adel-CV.pdf', '_headers'])
   console.log(existsSync(join(root, 'dist', f)) ? 'OK     ' : 'MISSING', f);
 console.log('--- robots.txt\n' + readFileSync(join(root, 'dist', 'robots.txt'), 'utf8'));
 console.log('--- sitemap-0.xml\n' + readFileSync(join(root, 'dist', 'sitemap-0.xml'), 'utf8'));
@@ -32,9 +32,9 @@ const count = (files, re) => {
   }
   return `${n} ${hits.slice(0, 4).join(' ')}`;
 };
-const absent = ['linear-gradient', 'radial-gradient', 'conic-gradient', 'shaimaa-adel\\.pages\\.dev', 'DXC\\.LM\\.SDK', 'github\\.com'];
+const absent = ['linear-gradient', 'radial-gradient', 'conic-gradient', 'shaimaa-adel\\.pages\\.dev', 'DXC\\.LM\\.SDK', 'github\\.com', 'shaimaa-adel-07a18a139'];
 for (const a of absent) console.log(`ABSENT ${a}: dist=${count(distText, new RegExp(a, 'gi'))} | src=${count(srcFiles, new RegExp(a, 'gi'))}`);
-const present = ['Senior Software Engineer \\| Team Lead \\| \\.NET \\| AWS \\| Microservices', 'shaimaaakhattab@gmail\\.com', '\\+20 115 308 7285', 'tel:\\+201153087285', 'mailto:shaimaaakhattab@gmail\\.com', 'linkedin\\.com/in/shaimaa-adel-07a18a139'];
+const present = ['شيماء عادل', 'hreflang="ar"', 'og:locale" content="ar_AR"', 'Senior Software Engineer', 'Backend Development', 'Microservices', 'shaimaaakhattab@gmail\\.com', '\\+20 115 308 7285', 'tel:\\+201153087285', 'mailto:shaimaaakhattab@gmail\\.com', 'https://www\\.linkedin\\.com/in/shaimaa-adel/'];
 for (const p of present) console.log(`PRESENT ${p}: dist=${count(distText, new RegExp(p, 'g'))}`);
 const home = readFileSync(join(root, 'dist', 'index.html'), 'utf8');
 const edu = home.match(/<section[^>]*id="education"[\s\S]*?<\/section>/);

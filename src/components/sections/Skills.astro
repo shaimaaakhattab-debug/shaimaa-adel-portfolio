@@ -1,52 +1,68 @@
 ---
-import { skills } from '../../data';
+import { getContent } from '../../data/content';
+import type { SkillGroupId } from '../../data/types';
+import type { Lang } from '../../i18n/config';
+import { isLatinOnly } from '../../i18n/bidi';
+import { useTranslations } from '../../i18n/utils';
 import Section from '../ui/Section.astro';
 import SectionHeading from '../ui/SectionHeading.astro';
+import Txt from '../ui/Txt.astro';
 import Icon from '../ui/Icon.astro';
 
-const icon: Record<string, 'api' | 'compass' | 'cloud' | 'database' | 'check' | 'shield' | 'git' | 'chat'> = {
-  'Backend Engineering': 'api',
-  'Architecture & Design': 'compass',
-  'Cloud & DevOps': 'cloud',
-  Databases: 'database',
-  'Testing & Engineering Practices': 'check',
-  Security: 'shield',
-  'API & Documentation': 'git',
-  'Frontend (Supporting)': 'chat',
+interface Props {
+  lang?: Lang;
+}
+const { lang = 'en' } = Astro.props;
+const t = useTranslations(lang);
+const { skills } = getContent(lang);
+
+const icon: Record<SkillGroupId, 'api' | 'compass' | 'cloud' | 'database' | 'check' | 'shield' | 'git' | 'chat'> = {
+  backend: 'api',
+  architecture: 'compass',
+  cloud: 'cloud',
+  databases: 'database',
+  testing: 'check',
+  security: 'shield',
+  api: 'git',
+  frontend: 'chat',
 };
 const core = skills.filter((s) => !s.extra);
 const extra = skills.filter((s) => s.extra);
+// Latin-only skill names on Arabic pages keep their order and the mono face.
+const latin = (it: string) => lang === 'ar' && isLatinOnly(it);
+// The Skills section is English on the Arabic site too. A Latin-only heading is one left-to-right English span that
+// wraps like normal text (the short-term no-wrap rule for Latin inside Arabic sentences must not apply here).
 ---
 
 <Section id="skills" headingId="skills-title">
-  <SectionHeading index="04" label="skills" title="Skills" id="skills-title" />
+  <SectionHeading index="04" section="skills" id="skills-title" lang={lang} />
   <div class="lanes">
     {
       core.map((g, i) => (
         <section class={`lane reveal ${i < 2 ? 'big' : ''}`} aria-labelledby={`sk-${i}`}>
           <h3 id={`sk-${i}`}>
-            <span class="ic"><Icon name={icon[g.title] ?? 'check'} size={22} /></span>
-            {g.title}
+            <span class="ic"><Icon name={icon[g.id]} size={22} /></span>
+            {latin(g.title) ? <bdi dir="ltr" lang="en">{g.title}</bdi> : <Txt text={g.title} lang={lang} />}
           </h3>
           <ul class="items">
-            {g.items.map((it) => <li>{it}</li>)}
+            {g.items.map((it) => <li dir={latin(it) ? 'ltr' : undefined} lang={latin(it) ? 'en' : undefined}>{latin(it) ? it : <Txt text={it} lang={lang} />}</li>)}
           </ul>
         </section>
       ))
     }
   </div>
   <div class="also">
-    <p class="mono muted divider"><span>Also</span></p>
+    <p class="mono muted divider"><span dir={latin(t.sections.also) ? 'ltr' : undefined} lang={latin(t.sections.also) ? 'en' : undefined}>{t.sections.also}</span></p>
     <div class="lanes small">
       {
         extra.map((g, i) => (
           <section class="lane reveal" aria-labelledby={`sx-${i}`}>
             <h3 id={`sx-${i}`}>
-              <span class="ic"><Icon name={icon[g.title] ?? 'check'} size={20} /></span>
-              {g.title}
+              <span class="ic"><Icon name={icon[g.id]} size={20} /></span>
+              {latin(g.title) ? <bdi dir="ltr" lang="en">{g.title}</bdi> : <Txt text={g.title} lang={lang} />}
             </h3>
             <ul class="items">
-              {g.items.map((it) => <li>{it}</li>)}
+              {g.items.map((it) => <li dir={latin(it) ? 'ltr' : undefined} lang={latin(it) ? 'en' : undefined}>{latin(it) ? it : <Txt text={it} lang={lang} />}</li>)}
             </ul>
           </section>
         ))

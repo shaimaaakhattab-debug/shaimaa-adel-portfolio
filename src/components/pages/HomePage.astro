@@ -1,0 +1,39 @@
+---
+// Shared home page. src/pages/index.astro and src/pages/ar/index.astro are thin wrappers that pass the language.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Hero from '../sections/Hero.astro';
+import About from '../sections/About.astro';
+import Experience from '../sections/Experience.astro';
+import Projects from '../sections/Projects.astro';
+import Skills from '../sections/Skills.astro';
+import Leadership from '../sections/Leadership.astro';
+import Education from '../sections/Education.astro';
+import Contact from '../sections/Contact.astro';
+import Spine from '../ui/Spine.astro';
+import type { Lang } from '../../i18n/config';
+import { useTranslations } from '../../i18n/utils';
+import { personJsonLd, profilePageJsonLd, websiteJsonLd } from '../../utils/jsonld';
+
+interface Props {
+  lang?: Lang;
+}
+const { lang = 'en' } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<BaseLayout
+  lang={lang}
+  description={t.meta.homeDescription}
+  nav="home"
+  jsonLd={[personJsonLd(lang), websiteJsonLd(lang), profilePageJsonLd(lang)]}
+>
+  <Hero lang={lang} />
+  <Spine />
+  <About lang={lang} />
+  <Experience lang={lang} />
+  <Projects lang={lang} />
+  <Skills lang={lang} />
+  <Leadership lang={lang} />
+  <Education lang={lang} />
+  <Contact lang={lang} />
+</BaseLayout>

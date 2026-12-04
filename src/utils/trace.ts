@@ -2,14 +2,6 @@
  * Pure helpers for the "Trace" design. No imports, so they run under node --test.
  */
 
-export function headlineSegments(headline: string): string[] {
-  return headline.split(' | ');
-}
-
-export function sentences(text: string): string[] {
-  return text.split(/(?<=[.!?])\s+/);
-}
-
 const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
 
 /** Parses "Dec 2021" into { month: 0..11, year }. Throws on anything else. */

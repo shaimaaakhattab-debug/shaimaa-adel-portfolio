@@ -5,7 +5,7 @@ const items = Array.from(document.querySelectorAll<HTMLElement>('.reveal'));
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 try {
-  if (!reduce && root.getAttribute('data-motion') !== 'off' && 'IntersectionObserver' in window) {
+  if (!reduce && 'IntersectionObserver' in window) {
     const io = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {

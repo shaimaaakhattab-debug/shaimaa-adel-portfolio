@@ -1,20 +1,28 @@
 export interface QuickFact {
+  id: 'years' | 'led' | 'location';
   value: string;
   label: string;
 }
 
 export interface Profile {
   name: string;
+  /** The headline chips joined with ' | '. */
   headline: string;
+  headlineSegments: string[];
   location: string;
   intro: string;
+  /** The summary as its three sentences joined with a space. */
   summary: string;
+  summarySentences: [string, string, string];
   quickFacts: QuickFact[];
   strengths: string[];
   background: string;
 }
 
 export interface ExperienceGroup {
+  id: 'leadership' | 'architecture' | 'development' | 'quality' | 'highlights';
+  /** Rendered open in the expandable list. */
+  openByDefault?: boolean;
   title: string;
   points: string[];
 }
@@ -67,7 +75,18 @@ export interface Project {
   screenshots?: Screenshot[];
 }
 
+export type SkillGroupId =
+  | 'backend'
+  | 'architecture'
+  | 'cloud'
+  | 'databases'
+  | 'testing'
+  | 'security'
+  | 'api'
+  | 'frontend';
+
 export interface SkillGroup {
+  id: SkillGroupId;
   title: string;
   items: string[];
   extra?: boolean;

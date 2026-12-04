@@ -1,23 +1,35 @@
 ---
-import { SITE_NAME, socials } from '../../config/site';
-import { profile } from '../../data';
+import { socials } from '../../config/site';
+import { getContent } from '../../data/content';
+import type { Lang } from '../../i18n/config';
+import { useTranslations } from '../../i18n/utils';
 import Icon from '../ui/Icon.astro';
+import Txt from '../ui/Txt.astro';
 
+interface Props {
+  lang?: Lang;
+}
+const { lang = 'en' } = Astro.props;
+const t = useTranslations(lang);
+const { profile } = getContent(lang);
+const rtl = lang === 'ar';
+const name = t.brand.name;
 const year = new Date().getFullYear();
 ---
 
 <footer class="site-footer">
   <div class="container inner">
     <div class="who">
-      <p class="name">{SITE_NAME}</p>
-      <p class="muted small">{profile.location}</p>
+      <p class="name">{name}</p>
+      <p class="muted small"><Txt text={profile.location} lang={lang} /></p>
+      <p class="muted small">{t.footer.availability}</p>
     </div>
     <ul class="links">
       {
         socials.linkedin && (
           <li>
             <a href={socials.linkedin} target="_blank" rel="noopener noreferrer">
-              <Icon name="linkedin" size={16} /> LinkedIn
+              <Icon name="linkedin" size={16} /> <Txt text={t.footer.linkedin} lang={lang} />
             </a>
           </li>
         )
@@ -26,7 +38,7 @@ const year = new Date().getFullYear();
         socials.email && (
           <li>
             <a href={`mailto:${socials.email}`}>
-              <Icon name="mail" size={16} /> Email
+              <Icon name="mail" size={16} /> {t.footer.email}
             </a>
           </li>
         )
@@ -34,7 +46,7 @@ const year = new Date().getFullYear();
       {
         socials.phone && (
           <li>
-            <a href={`tel:${socials.phoneTel}`}>
+            <a href={`tel:${socials.phoneTel}`} dir={rtl ? 'ltr' : undefined}>
               <Icon name="phone" size={16} /> {socials.phone}
             </a>
           </li>
@@ -42,8 +54,8 @@ const year = new Date().getFullYear();
       }
     </ul>
     <div class="end">
-      <p class="muted small">&copy; {year} {SITE_NAME}</p>
-      <a class="top" href="#top">Back to top <Icon name="arrow-up" size={16} /></a>
+      <p class="muted small">&copy; {year} {name}</p>
+      <a class="top" href="#top">{t.footer.backToTop} <Icon name="arrow-up" size={16} /></a>
     </div>
   </div>
 </footer>

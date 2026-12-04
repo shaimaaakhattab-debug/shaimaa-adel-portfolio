@@ -1,10 +1,17 @@
 ---
 import Icon from '../ui/Icon.astro';
+import Button from '../ui/Button.astro';
+import LangSwitcher from './LangSwitcher.astro';
+import type { Lang } from '../../i18n/config';
+import { useTranslations } from '../../i18n/utils';
 
 interface Props {
   links: { href: string; label: string }[];
+  lang?: Lang;
+  hire: string;
 }
-const { links } = Astro.props;
+const { links, lang = 'en', hire } = Astro.props;
+const t = useTranslations(lang);
 ---
 
 <div class="mobile-nav" data-mobile-nav>
@@ -13,13 +20,15 @@ const { links } = Astro.props;
     class="menu-btn"
     aria-expanded="false"
     aria-controls="mobile-menu"
-    aria-label="Menu"
+    aria-label={t.nav.menu}
+    data-label-open={t.nav.menu}
+    data-label-close={t.nav.closeMenu}
     data-menu-btn
   >
     <span class="i-open"><Icon name="menu" /></span>
     <span class="i-close"><Icon name="close" /></span>
   </button>
-  <nav id="mobile-menu" class="panel" aria-label="Mobile" data-menu-panel>
+  <nav id="mobile-menu" class="panel" aria-label={t.nav.mobile} data-menu-panel>
     <ul>
       {
         links.map((l, i) => (
@@ -32,6 +41,12 @@ const { links } = Astro.props;
         ))
       }
     </ul>
+    <div class="panel-hire">
+      <Button href={hire}>{t.cta.hire}</Button>
+    </div>
+    <div class="panel-lang">
+      <LangSwitcher lang={lang} />
+    </div>
   </nav>
 </div>
 
@@ -66,8 +81,7 @@ const { links } = Astro.props;
   /* Without JS the panel is a normal, wrapping link list below the bar. */
   .panel {
     position: absolute;
-    left: 0;
-    right: 0;
+    inset-inline: 0;
     top: 100%;
     background: var(--bg);
     border-bottom: 1px solid var(--hairline);
@@ -77,8 +91,7 @@ const { links } = Astro.props;
     position: fixed;
     top: var(--header-h);
     bottom: 0;
-    left: 0;
-    right: 0;
+    inset-inline: 0;
     overflow-y: auto;
     padding: var(--space-5) var(--gutter) var(--space-7);
   }
@@ -90,7 +103,7 @@ const { links } = Astro.props;
     max-width: var(--container);
     margin-inline: auto;
   }
-  .panel a {
+  .panel li a {
     display: flex;
     align-items: baseline;
     gap: var(--space-4);
@@ -107,10 +120,23 @@ const { links } = Astro.props;
     color: var(--accent);
     font-size: var(--step--1);
   }
-  .panel a[aria-current='true'] {
+  .panel li a[aria-current='true'] {
     color: var(--accent);
   }
-  @media (min-width: 1000px) {
+  .panel-hire {
+    display: flex;
+    max-width: var(--container);
+    margin: var(--space-5) auto 0;
+  }
+  .panel-hire :global(.btn) {
+    flex: 1;
+  }
+  .panel-lang {
+    display: flex;
+    max-width: var(--container);
+    margin: var(--space-3) auto 0;
+  }
+  @media (min-width: 1100px) {
     .mobile-nav {
       display: none;
     }
@@ -125,7 +151,7 @@ const { links } = Astro.props;
   if (root && btn && panel) {
     const setOpen = (open: boolean, restoreFocus = false) => {
       btn.setAttribute('aria-expanded', String(open));
-      btn.setAttribute('aria-label', open ? 'Close menu' : 'Menu');
+      btn.setAttribute('aria-label', (open ? btn.dataset.labelClose : btn.dataset.labelOpen) ?? '');
       panel.hidden = !open;
       document.body.style.overflow = open ? 'hidden' : '';
       if (open) {
@@ -142,7 +168,7 @@ const { links } = Astro.props;
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') setOpen(false, true);
     });
-    const mq = window.matchMedia('(min-width: 1000px)');
+    const mq = window.matchMedia('(min-width: 1100px)');
     mq.addEventListener('change', () => {
       if (mq.matches) setOpen(false);
     });

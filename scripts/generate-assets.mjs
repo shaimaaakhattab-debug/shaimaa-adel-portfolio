@@ -13,6 +13,46 @@ const INK = '#16202B';
 const ACCENT = '#AE3418';
 const BG = '#F4EFE6';
 
+// One manifest per language. Icon paths are absolute so both manifests share the same files.
+function writeManifests() {
+  const icons = [
+    { src: '/icon-192.png', sizes: '192x192', type: 'image/png' },
+    { src: '/icon-512.png', sizes: '512x512', type: 'image/png' },
+  ];
+  const base = { display: 'standalone', background_color: BG, theme_color: BG, icons };
+  const manifests = {
+    'site.webmanifest': {
+      name: 'Shaimaa Adel',
+      short_name: 'Shaimaa Adel',
+      description: 'Portfolio of Shaimaa Adel, Senior Software Engineer. Backend development with .NET and AWS.',
+      lang: 'en',
+      dir: 'ltr',
+      start_url: '/',
+      ...base,
+    },
+    'ar/site.webmanifest': {
+      name: 'شيماء عادل',
+      short_name: 'شيماء عادل',
+      description: 'معرض أعمال شيماء عادل، مهندسة برمجيات أولى. Backend Development باستخدام .NET و\u00A0AWS.',
+      lang: 'ar',
+      dir: 'rtl',
+      start_url: '/ar/',
+      ...base,
+    },
+  };
+  mkdirSync(join(pub, 'ar'), { recursive: true });
+  for (const [file, data] of Object.entries(manifests)) {
+    writeFileSync(join(pub, file), JSON.stringify(data, null, 2) + '\n');
+    console.log('wrote public/' + file);
+  }
+}
+
+// `node scripts/generate-assets.mjs manifests` writes only the two manifests (icons and grain stay untouched).
+if (process.argv[2] === 'manifests') {
+  writeManifests();
+  process.exit(0);
+}
+
 // SA monogram paths on a 64x64 grid (same geometry as src/components/ui/Monogram.astro).
 const sPath = 'M28 21C28 15 12 15 12 24C12 33 29 31 29 40C29 49 12 49 12 43';
 const aPath = 'M34 48L46 16L58 48';
@@ -87,24 +127,5 @@ await sharp(raw, { raw: { width: N, height: N, channels: 4 } })
   .webp({ quality: 70, alphaQuality: 80 })
   .toFile(join(pub, 'textures', 'grain.webp'));
 
-writeFileSync(
-  join(pub, 'site.webmanifest'),
-  JSON.stringify(
-    {
-      name: 'Shaimaa Adel',
-      short_name: 'Shaimaa Adel',
-      description: 'Portfolio of Shaimaa Adel, Senior Software Engineer and Team Lead.',
-      start_url: '/',
-      display: 'standalone',
-      background_color: BG,
-      theme_color: BG,
-      icons: [
-        { src: '/icon-192.png', sizes: '192x192', type: 'image/png' },
-        { src: '/icon-512.png', sizes: '512x512', type: 'image/png' },
-      ],
-    },
-    null,
-    2
-  ) + '\n'
-);
+writeManifests();
 console.log('grain bytes', statSync(join(pub, 'textures', 'grain.webp')).size);

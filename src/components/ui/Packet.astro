@@ -1,6 +1,6 @@
 ---
 // A packet that travels along a polyline with a CSS transform animation (no SMIL).
-// Without motion (reduced motion, pause toggle, no JS) it rests at the middle of its path.
+// Without motion (reduced motion, no JS) it rests at the middle of its path.
 import { packetCss, pointAt, type Pt } from '../../utils/trace';
 
 interface Props {
@@ -17,10 +17,12 @@ interface Props {
 const { name, points, dur, r = 5, accent = false, bounce = false, end = 100, delay = 0, rest = 0.5 } = Astro.props;
 const [rx, ry] = pointAt(points, rest);
 const css = packetCss(name, points, { bounce, end });
+// The packet runs once. Delay plus run time stays within 5 s so the motion ends on its own (WCAG 2.2.2).
+const run = Math.max(1.5, Math.min(dur, 5 - delay));
 ---
 
 <style is:inline set:html={css}></style>
-<g class="dg-pk" style={`transform:translate(${rx}px,${ry}px);--pk:${name};--dur:${dur}s;--delay:${delay}s`}>
+<g class="dg-pk" style={`transform:translate(${rx}px,${ry}px);--pk:${name};--dur:${run}s;--delay:${delay}s`}>
   {accent && <circle class="dg-halo" r={r * 2.6}></circle>}
   <circle class={`dg-packet${accent ? ' dg-packet--accent' : ''}`} r={r}></circle>
 </g>

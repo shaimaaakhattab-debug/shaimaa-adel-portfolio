@@ -1,0 +1,12 @@
+---
+import type { GetStaticPaths } from 'astro';
+import CaseStudyPage from '../../../components/pages/CaseStudyPage.astro';
+import { getProjectPair, projectSlugs } from '../../../data/content';
+
+// Same slug list as the English route, so both languages always have the same case-study pages.
+export const getStaticPaths = (() => projectSlugs.map((slug) => ({ params: { slug } }))) satisfies GetStaticPaths;
+
+const { project, other } = getProjectPair('ar', Astro.params.slug!);
+---
+
+<CaseStudyPage lang="ar" project={project} other={other} />

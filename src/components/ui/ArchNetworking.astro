@@ -1,15 +1,19 @@
 ---
 // Generic, high-level view only.
 import Packet from './Packet.astro';
+import type { Lang } from '../../i18n/config';
+import { useTranslations } from '../../i18n/utils';
 import { sampleCubic } from '../../utils/trace';
 interface Props {
   label: string;
+  lang?: Lang;
 }
-const { label } = Astro.props;
+const { label, lang = 'en' } = Astro.props;
+const t = useTranslations(lang);
 ---
 
-<figure class="arch">
-  <svg class="land" viewBox="0 0 1000 360" role="img" aria-label={label} data-animated preserveAspectRatio="xMidYMid meet">
+<figure class="arch" dir="ltr" lang="en">
+  <svg class="land" viewBox="0 0 1000 360" role="img" aria-label={label} lang={lang} data-animated preserveAspectRatio="xMidYMid meet">
     <defs>
       <marker id="net-ah" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto-start-reverse">
         <path d="M0 0L10 5L0 10z" fill="var(--accent)"></path>
@@ -39,7 +43,7 @@ const { label } = Astro.props;
     <Packet name="pk-net-3" points={sampleCubic([150, 198], [150, 20], [500, 20], [500, 198])} dur={4} r={6} bounce />
   </svg>
 
-  <svg class="port" viewBox="0 0 360 480" role="img" aria-label={label} data-animated preserveAspectRatio="xMidYMid meet">
+  <svg class="port" viewBox="0 0 360 480" role="img" aria-label={label} lang={lang} data-animated preserveAspectRatio="xMidYMid meet">
     <defs>
       <marker id="net-m-ah" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto-start-reverse">
         <path d="M0 0L10 5L0 10z" fill="var(--accent)"></path>
@@ -68,7 +72,7 @@ const { label } = Astro.props;
     <Packet name="pk-net-m2" points={[[120, 224], [120, 316]]} dur={3} r={5} accent />
     <Packet name="pk-net-m3" points={sampleCubic([195, 60], [345, 60], [345, 200], [195, 200])} dur={4} r={5} bounce />
   </svg>
-  <figcaption class="dg-caption mono">Generic, high-level view</figcaption>
+  <figcaption class="dg-caption mono" lang={lang} dir={lang === 'ar' ? 'rtl' : undefined}>{t.diagram.generic}</figcaption>
 </figure>
 
 <style>

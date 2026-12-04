@@ -1,0 +1,55 @@
+/* Arabic / RTL overrides. English pages are unaffected.
+   Fonts: only html[lang='ar'] puts the Arabic family in the stacks, so English pages never request it.
+   Elements marked lang="en" (technical diagrams, not-yet-translated sections) keep their own language. */
+
+html[lang='ar'] {
+  --font-display: 'Cairo', 'Bricolage', 'Bricolage Fallback', system-ui, sans-serif;
+  --font-body: 'Cairo', 'Inter', 'Inter Fallback', system-ui, sans-serif;
+  /* Arabic labels never use JetBrains Mono: its wide space made words look gappy. */
+  --font-mono: 'Cairo', 'Inter', 'Inter Fallback', system-ui, sans-serif;
+}
+
+/* Latin-language wrappers (diagrams, tags) keep the mono face. */
+html[lang='ar'] [lang='en'] {
+  --font-mono: 'JetBrains Mono', 'JetBrains Mono Fallback', ui-monospace, monospace;
+}
+
+/* Arabic captions and titles inside those Latin wrappers go back to the Arabic stack. */
+html[lang='ar'] [lang='en'] [lang='ar'] {
+  --font-mono: 'Cairo', 'Inter', 'Inter Fallback', system-ui, sans-serif;
+}
+
+/* Letter-spacing breaks Arabic joining; uppercase has no meaning. Diagram SVG text keeps its Latin styling. */
+*:lang(ar):not(svg, svg *) {
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+/* Reading-direction multiplier for transforms (tokens.css sets 1). */
+html[dir='rtl'] {
+  --dir: -1;
+}
+
+html[lang='ar'] body {
+  line-height: 1.75;
+}
+html :is(h1, h2, h3, h4):lang(ar) {
+  line-height: 1.35;
+}
+
+/* Latin technology names, numbers, emails and phone numbers inside Arabic text. */
+.ltr {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+/* Short isolated terms ("Cloud Computing", "Event-Driven Architecture") never break internally. The conjunction
+   prefix (و, ب) is Arabic text directly before the isolate and no line break opportunity exists between them. */
+bdi.nb {
+  white-space: nowrap;
+}
+
+/* Directional icons point along the reading direction. `scale` composes with any transform on the icon. */
+html[dir='rtl'] .icon-dir {
+  scale: -1 1;
+}

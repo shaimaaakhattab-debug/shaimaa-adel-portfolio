@@ -68,21 +68,6 @@ try {
           check(`${p.url} packets move over 1s`, a.length > 0 && a.join() !== b.join(), `${a.length} packets`);
         }
 
-        const tog = page.locator('[data-motion-toggle]');
-        if ((await tog.count()) && (await tog.first().isVisible())) {
-          await tog.first().click();
-          const m1 = await page.evaluate(() => document.documentElement.getAttribute('data-motion'));
-          await page.reload({ waitUntil: 'networkidle' });
-          const m2 = await page.evaluate(() => document.documentElement.getAttribute('data-motion'));
-          check(`${p.url} motion pause persists`, m1 === 'off' && m2 === 'off', `${m1}/${m2}`);
-          if (hasPackets) {
-            await page.waitForTimeout(500);
-            const a = await packetPos(page);
-            await page.waitForTimeout(1000);
-            const b = await packetPos(page);
-            check(`${p.url} packets static when paused`, a.join() === b.join());
-          }
-        } else check(`${p.url} motion toggle visible`, false);
         check(`${p.url} no console errors (desktop)`, errors.length === 0, errors.join(' | '));
         await ctx.close();
       });

@@ -1,14 +1,24 @@
 ---
-import { projects } from '../../data';
+import { getContent } from '../../data/content';
+import type { Lang } from '../../i18n/config';
+import { localePath, useTranslations } from '../../i18n/utils';
 import Section from '../ui/Section.astro';
 import SectionHeading from '../ui/SectionHeading.astro';
 import ProjectArt from '../ui/ProjectArt.astro';
 import Tag from '../ui/Tag.astro';
+import Txt from '../ui/Txt.astro';
 import Icon from '../ui/Icon.astro';
+
+interface Props {
+  lang?: Lang;
+}
+const { lang = 'en' } = Astro.props;
+const t = useTranslations(lang);
+const { projects } = getContent(lang);
 ---
 
 <Section id="projects" headingId="projects-title">
-  <SectionHeading index="03" label="projects" title="Selected projects" id="projects-title" />
+  <SectionHeading index="03" section="projects" id="projects-title" lang={lang} />
   <div class="rows">
     {
       projects.map((p, i) => (
@@ -21,17 +31,17 @@ import Icon from '../ui/Icon.astro';
             )}
           </div>
           <div class="body">
-            <p class="mono kind">{String(i + 1).padStart(2, '0')} / Case study</p>
-            {p.category && <p class="mono category">{p.category}</p>}
+            <p class="mono kind">{String(i + 1).padStart(2, '0')} / {t.sections.caseStudy}</p>
+            {p.category && <p class="mono category"><Txt text={p.category} lang={lang} /></p>}
             <h3>
-              <a class="stretch" href={`/projects/${p.slug}/`}>{p.title}</a>
+              <a class="stretch" href={localePath(lang, `/projects/${p.slug}/`)}><Txt text={p.title} lang={lang} /></a>
             </h3>
-            <p class="sum">{p.summary}</p>
+            <p class="sum"><Txt text={p.summary} lang={lang} /></p>
             <ul class="chips">
-              {p.technologies.slice(0, 4).map((t) => <li><Tag>{t}</Tag></li>)}
+              {p.technologies.slice(0, 4).map((name) => <li><Tag text={name} lang={lang} /></li>)}
             </ul>
             <span class="btn btn--secondary go" aria-hidden="true">
-              Read case study <Icon name="arrow" size={16} />
+              {t.sections.readCaseStudy} <Icon name="arrow" size={16} flip />
             </span>
           </div>
         </article>

@@ -52,7 +52,7 @@ if (main && spine && nodes.length) {
   const update = () => {
     ticking = false;
     if (!mq.matches) return;
-    if (reduce.matches || document.documentElement.getAttribute('data-motion') === 'off') {
+    if (reduce.matches) {
       spine.style.setProperty('--fill', '1');
       nodes.forEach((n) => n.classList.add('is-lit'));
       return;
