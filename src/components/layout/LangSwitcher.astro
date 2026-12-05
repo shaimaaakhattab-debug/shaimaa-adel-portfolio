@@ -8,20 +8,21 @@ import { alternatePath, otherLang, useTranslations } from '../../i18n/utils';
 interface Props {
   lang: Lang;
   class?: string;
+  compact?: boolean;
 }
-const { lang, class: className = '' } = Astro.props;
+const { lang, class: className = '', compact = false } = Astro.props;
 const t = useTranslations(lang);
 const target = otherLang(lang);
 const href = alternatePath(Astro.url.pathname);
 ---
 
 <a
-  class:list={['lang-switch', className]}
+  class:list={['lang-switch', { compact }, className]}
   href={href}
   hreflang={LANG_META[target].hreflang}
   rel="alternate"
   aria-label={t.lang.switchAria}
-  data-lang-switch={target}><span lang={LANG_META[target].htmlLang}>{t.lang.switchLabel}</span></a
+  data-lang-switch={target}><span lang={LANG_META[target].htmlLang}>{compact ? target.toUpperCase() : t.lang.switchLabel}</span></a
 >
 
 <style>
@@ -53,5 +54,16 @@ const href = alternatePath(Astro.url.pathname);
       padding: 0 0.6rem;
       font-size: 0.85rem;
     }
+  }
+  /* Mobile header bar: a round-button-height pill (44px) with the short code only. */
+  .lang-switch.compact {
+    height: 44px;
+    min-height: 44px;
+    padding: 0 0.5rem;
+    font-size: 0.85rem;
+  }
+  .lang-switch.compact span {
+    unicode-bidi: isolate;
+    direction: ltr;
   }
 </style>

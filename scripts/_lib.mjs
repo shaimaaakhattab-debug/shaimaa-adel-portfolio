@@ -40,16 +40,35 @@ export const pages = [
 export const viewports = [320, 360, 390, 414, 768, 1100, 1440];
 export const is404 = (url) => url.includes('does-not-exist');
 
+// The preview this process started. waitUp() only returns once *this* server answers, so a previous step's
+// server that is still shutting down on the same port can never be mistaken for ours.
+let ownPreview = null;
+const spawnPreview = () =>
+  spawn(process.execPath, [join(root, 'node_modules', 'astro', 'bin', 'astro.mjs'), 'preview', '--port', String(PORT)], { cwd: root, stdio: 'ignore' });
+
 export function startPreview() {
   if (process.env.BASE_URL) return null;
-  return spawn(process.execPath, [join(root, 'node_modules', 'astro', 'bin', 'astro.mjs'), 'preview', '--port', String(PORT)], { cwd: root, stdio: 'ignore' });
+  ownPreview = spawnPreview();
+  // Callers hold this object and call kill() in their finally block; it always targets the live child.
+  return { kill: () => ownPreview?.kill() };
 }
 
 export async function waitUp() {
-  for (let i = 0; i < 60; i++) {
+  for (let i = 0; i < 120; i++) {
+    // Port still held by an older server: our child exits at once. Respawn once the port frees up.
+    if (ownPreview && ownPreview.exitCode !== null) {
+      await new Promise((r) => setTimeout(r, 500));
+      ownPreview = spawnPreview();
+      continue;
+    }
     try {
       const r = await fetch(base + '/');
-      if (r.ok) return;
+      if (r.ok && (!ownPreview || ownPreview.exitCode === null)) {
+        // Give a port-clash exit a moment to surface before trusting the answer.
+        await new Promise((r) => setTimeout(r, 1500));
+        if (!ownPreview || ownPreview.exitCode === null) return;
+        continue;
+      }
     } catch {}
     await new Promise((r) => setTimeout(r, 500));
   }
