@@ -35,6 +35,9 @@ const decode = (s) =>
 
 function textOf(file) {
   const html = readFileSync(file, 'utf8')
+    // The mobile header AR/EN pill (UI language code, not copy) postdates the baseline. Skip only that element,
+    // and only when its visible text is exactly "AR"; anything else stays in and is compared.
+    .replace(/<span class="bar-lang-m"[^>]*>(<a\b[^>]*><span\b[^>]*>([^<]*)<\/span><\/a\s*>)<\/span>/gi, (m, _a, label) => (label.trim() === 'AR' ? ' ' : m))
     .replace(/<script\b[\s\S]*?<\/script>/gi, ' ')
     .replace(/<style\b[\s\S]*?<\/style>/gi, ' ')
     .replace(/<[^>]+>/g, ' ');

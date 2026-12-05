@@ -171,6 +171,23 @@ try {
     for (const hp of homes) {
       const L = hp.lang;
       const { ctx, page } = await open(hp.url, { w: 390, h: 844 });
+      // Mobile header bar: skip link, brand, compact AR/EN switcher, theme, menu; the switcher shows a focus ring.
+      const mob = [];
+      let mobRing = false;
+      for (let i = 0; i < 5; i++) {
+        await page.keyboard.press('Tab');
+        const s = await page.evaluate(() => {
+          const a = document.activeElement;
+          const cs = getComputedStyle(a);
+          const kind = a.matches('.skip-link') ? 'skip' : a.matches('.brand') ? 'brand' : a.closest('.bar-lang-m') ? 'switcher' : a.matches('[data-theme-toggle]') ? 'theme' : a.matches('[data-menu-btn]') ? 'menu' : 'other';
+          return { kind, ring: cs.outlineStyle !== 'none' && parseFloat(cs.outlineWidth) > 0 };
+        });
+        mob.push(s.kind);
+        if (s.kind === 'switcher') mobRing = s.ring;
+      }
+      check(`[${L}] mobile Tab order: skip, brand, AR/EN switcher, theme, menu`, mob.join() === 'skip,brand,switcher,theme,menu', mob.join(','));
+      check(`[${L}] mobile AR/EN switcher shows a focus ring`, mobRing);
+      await page.evaluate(() => document.activeElement?.blur?.());
       const btn = page.locator('[data-menu-btn]');
       await btn.focus();
       await page.keyboard.press('Enter');

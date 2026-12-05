@@ -46,6 +46,7 @@ const links = [
     <div class="actions">
       <a class="hire" href={`${base}#contact`}>{t.cta.hire}</a>
       <span class="bar-lang"><LangSwitcher lang={lang} /></span>
+      <span class="bar-lang-m"><LangSwitcher lang={lang} compact /></span>
       <ThemeToggle lang={lang} />
       <MobileNav links={links} lang={lang} hire={`${base}#contact`} />
     </div>
@@ -136,6 +137,10 @@ const links = [
   .bar-lang {
     display: none;
   }
+  /* Compact AR / EN pill beside the menu button on mobile; the desktop switcher takes over at 1100px. */
+  .bar-lang-m {
+    display: inline-flex;
+  }
   @media (max-width: 479px) {
     .bar {
       gap: var(--space-2);
@@ -156,6 +161,9 @@ const links = [
     }
     .bar-lang {
       display: inline-flex;
+    }
+    .bar-lang-m {
+      display: none;
     }
   }
   /* Tighter links at 1100-1279px so the wider Arabic labels stay on one line. */

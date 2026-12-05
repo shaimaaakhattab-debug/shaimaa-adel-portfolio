@@ -60,8 +60,10 @@ try {
           if (e.matches('.brand')) return 'brand';
           if (e.matches('.primary a')) return 'nav';
           if (e.matches('.hire')) return 'hire';
+          if (e.closest('.bar-lang-m')) return 'mobile-switcher';
           if (e.matches('[data-lang-switch]')) return 'switcher';
           if (e.matches('[data-menu-btn]')) return 'menu';
+          if (e.matches('[data-theme-toggle]')) return 'theme';
           return e.getAttribute('aria-label') || e.tagName.toLowerCase();
         });
         if (t === null) break;
@@ -88,9 +90,11 @@ try {
           fail(`desktop order should be ${expect.join(', ')}, then theme`);
         }
       } else {
-        if (has('hire') || has('switcher')) fail('hire/switcher focusable in the bar below 1100px');
+        // Below 1100px the bar holds exactly: brand (name), the compact AR/EN switcher, theme, menu.
+        // Hire me and the desktop switcher stay unfocusable in the bar (they live in the menu panel).
+        if (has('hire') || has('switcher')) fail('hire/desktop switcher focusable in the bar below 1100px');
         if (!has('menu')) fail('menu button not in tab order');
-        if (order.length < 3) fail('expected brand, theme and menu stops');
+        if (order.join() !== 'brand,mobile-switcher,theme,menu') fail(`mobile order should be brand, mobile-switcher, theme, menu; got ${order.join(', ')}`);
       }
       await ctx.close();
     }
